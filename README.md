@@ -110,7 +110,7 @@ Redis — лише черга задач; усе джерело правди в 
 
 ## Етап 2 (правила з 01.03.2027)
 
-Перехід описано в [ADR 0010](docs/adr/0010-stage-two-transition.md).
+Перехід описано в [ADR 0012](docs/adr/0012-stage-two-transition.md).
 
 - `POST /kiosk/{pointId}/punches` приймає `punch: "break"`: відмітка початку перерви.
 - `GET /points/{pointId}/timesheet` віддає `breakAt` і `autoBreak` (вираховано без відмітки).
