@@ -101,3 +101,34 @@ export async function callApi<R extends Route>(
   }
   return { ok: true, data: parsed.data as DataOf<R>, cookies: response.headers.getSetCookie() }
 }
+
+/** A file of the API, streamed on without being held in memory. */
+export async function download(
+  route: Route,
+  input: CallInput,
+  fileName: string,
+  token: string | undefined,
+): Promise<Response> {
+  const requestId = randomUUID()
+  const headers = new Headers({ [requestIdHeader]: requestId })
+  if (token) headers.set('cookie', `${sessionCookie}=${token}`)
+  const note = { requestId, method: route.method, route: route.path }
+  let response: Response
+  try {
+    response = await fetch(addressOf(loadConfig().API_URL, route, input), {
+      headers,
+      cache: 'no-store',
+    })
+  } catch {
+    log().error(note, 'api is unreachable')
+    return new Response(null, { status: 503 })
+  }
+  log().info({ ...note, status: response.status }, 'api call')
+  if (!response.ok) return new Response(null, { status: response.status })
+  return new Response(response.body, {
+    headers: {
+      'content-type': 'text/csv; charset=utf-8',
+      'content-disposition': `attachment; filename="${fileName}"`,
+    },
+  })
+}
