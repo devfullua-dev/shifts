@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+coverage/
+reports/
+.stryker-tmp/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/settings.local.json

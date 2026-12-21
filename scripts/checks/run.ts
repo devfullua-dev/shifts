@@ -1,0 +1,26 @@
+import { listRepoFiles, readRepoFile } from './repo.ts'
+import {
+  checkLockedPackages,
+  checkLockfiles,
+  checkManifest,
+  checkRootManifest,
+  type Manifest,
+} from './versions.ts'
+
+const root = process.cwd()
+const files = listRepoFiles(root)
+const readManifest = (file: string): Manifest => JSON.parse(readRepoFile(root, file)) as Manifest
+
+const errors = [
+  ...checkRootManifest(readManifest('package.json')),
+  ...checkLockfiles(files),
+  ...checkLockedPackages(readRepoFile(root, 'pnpm-lock.yaml')),
+  ...files
+    .filter((file) => /(^|\/)package\.json$/.test(file))
+    .flatMap((file) => checkManifest(file, readManifest(file))),
+]
+
+if (errors.length > 0) {
+  console.error(errors.join('\n'))
+  process.exitCode = 1
+}

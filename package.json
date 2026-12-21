@@ -1,0 +1,21 @@
+{
+  "name": "shifts",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=24.0.0 <25.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p scripts/tsconfig.json",
+    "check": "node scripts/checks/run.ts",
+    "test": "vitest run",
+    "verify": "pnpm typecheck && pnpm check && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}
