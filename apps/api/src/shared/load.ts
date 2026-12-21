@@ -3,6 +3,7 @@ import {
   points,
   rules,
   shifts,
+  type Cache,
   type Executor,
 } from '@shifts/db'
 import {
@@ -14,14 +15,31 @@ import {
   type Shift,
   type Violation,
 } from '@shifts/domain'
-import type { LocalDate } from '@shifts/contracts'
+import { ruleSchema, type LocalDate } from '@shifts/contracts'
 import { and, eq, isNull, type SQL } from 'drizzle-orm'
 
+export const rulesKey = 'rules'
+/** A rule changes by a data migration, so a minute of delay after a release is within what is allowed. */
+export const rulesTtlSeconds = 60
+let rulesCache: Cache | undefined
+
+/** Where the rules are kept between requests; without one every request reads them from the database. */
+export const cacheRulesIn = (cache: Cache | undefined): void => {
+  rulesCache = cache
+}
+
 export const loadRulebook = async (db: Executor): Promise<Rulebook> => {
-  const rows = await db.select().from(rules)
-  return createRulebook(
-    rows.map(({ kind, country, validFrom, value }) => ({ kind, country, validFrom, value })),
-  )
+  const read = async () =>
+    (await db.select().from(rules)).map(({ kind, country, validFrom, value }) => ({
+      kind,
+      country,
+      validFrom,
+      value,
+    }))
+  const rows = rulesCache
+    ? await rulesCache.remember(rulesKey, ruleSchema.array(), rulesTtlSeconds, read)
+    : await read()
+  return createRulebook(rows)
 }
 
 const shiftColumns = {

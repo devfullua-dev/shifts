@@ -3,6 +3,7 @@ import { Controller, Module, type INestApplication, type ModuleMetadata } from '
 import { NestFactory } from '@nestjs/core'
 import type { NestExpressApplication } from '@nestjs/platform-express'
 import { apiRoutes } from '@shifts/contracts'
+import type { Cache } from '@shifts/db'
 import { AuthController } from './auth/auth-controller.js'
 import { AuthGuard } from './auth/auth-guard.js'
 import { ManagerController } from './manager/manager-controller.js'
@@ -13,6 +14,7 @@ import { TimeOffController } from './time-off/time-off-controller.js'
 import { AttendanceController } from './attendance/attendance-controller.js'
 import { PayrollController } from './payroll/payroll-controller.js'
 import { depsToken, type Deps } from './shared/deps.js'
+import { cacheRulesIn } from './shared/load.js'
 import { ContractInterceptor } from './http/contract-interceptor.js'
 import { Endpoint } from './http/endpoint.js'
 import { ProblemFilter, sendProblem } from './http/problem-filter.js'
@@ -30,10 +32,13 @@ class HealthController {
 export interface AppParts extends Deps {
   controllers?: NonNullable<ModuleMetadata['controllers']>
   providers?: NonNullable<ModuleMetadata['providers']>
+  /** Keeps the rules between requests; without it they are read from the database every time. */
+  cache?: Cache
 }
 
 export async function createApp(parts: AppParts): Promise<INestApplication> {
   const { logger } = parts
+  cacheRulesIn(parts.cache)
   class AppModule {}
   Module({
     controllers: [
