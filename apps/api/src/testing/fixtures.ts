@@ -1,4 +1,15 @@
-import { employeePoints, employees, points, rates, users, type Database } from '@shifts/db'
+import {
+  assignments,
+  employeePoints,
+  employees,
+  points,
+  rates,
+  shifts,
+  users,
+  weeks,
+  type Database,
+} from '@shifts/db'
+import { and, eq } from 'drizzle-orm'
 import type { Position, Role } from '@shifts/contracts'
 import { randomUUID } from 'node:crypto'
 
@@ -32,5 +43,40 @@ export async function addEmployee(
   })
   await db.insert(employeePoints).values({ employeeId: id, pointId })
   await db.insert(rates).values({ employeeId: id, position, validFrom: '2020-01-01', perHour: 10000 })
+  return id
+}
+
+/** A shift of a published or draft week; the week row is made when it is missing. */
+export async function addShift(
+  db: Database,
+  pointId: string,
+  starts: string,
+  ends: string,
+  options: { weekStart: string; status?: 'draft' | 'published'; employeeId?: string },
+) {
+  await db
+    .insert(weeks)
+    .values({
+      id: randomUUID(),
+      pointId,
+      weekStart: options.weekStart,
+      status: options.status ?? 'published',
+    })
+    .onConflictDoNothing()
+  const [week] = await db
+    .select()
+    .from(weeks)
+    .where(and(eq(weeks.pointId, pointId), eq(weeks.weekStart, options.weekStart)))
+  const id = randomUUID()
+  const startsAt = Date.parse(starts)
+  const endsAt = Date.parse(ends)
+  await db
+    .insert(shifts)
+    .values({ id, weekId: week!.id, pointId, position: 'barista', startsAt, endsAt, urgent: false })
+  if (options.employeeId) {
+    await db
+      .insert(assignments)
+      .values({ shiftId: id, employeeId: options.employeeId, startsAt, endsAt, assignedAt: startsAt })
+  }
   return id
 }
