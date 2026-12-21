@@ -74,7 +74,7 @@ export async function viewShifts(db: Executor, where: SQL | undefined): Promise<
 
 export const violationViews = (
   found: readonly Violation[],
-  employeeId: string,
+  employeeId: string | null,
   involved: readonly Shift[],
 ): ViolationView[] =>
   found.map(({ code, shiftId }) => {

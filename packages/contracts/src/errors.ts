@@ -34,7 +34,8 @@ export const problemType = (code: ProblemCode): string => `urn:shifts:problem:${
 export const violationSchema = z.strictObject({
   code: violationCodeSchema,
   shiftId: z.string(),
-  employeeId: z.string(),
+  /** `null` for a fault of an empty shift, such as its length. */
+  employeeId: z.string().nullable(),
   pointId: z.string(),
   position: positionSchema,
   startsAt: z.iso.datetime(),

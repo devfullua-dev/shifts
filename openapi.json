@@ -9162,7 +9162,10 @@
                   "type": "string"
                 },
                 "employeeId": {
-                  "type": "string"
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 },
                 "pointId": {
                   "type": "string"
