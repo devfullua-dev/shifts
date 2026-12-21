@@ -1,4 +1,5 @@
 import type { Rulebook } from '../rules.js'
+import { dailyOvertime } from './daily-overtime.js'
 import { minute, weekStart, type Interval } from '../time.js'
 import type { Piece } from './pieces.js'
 
@@ -21,7 +22,7 @@ export const weeklyOvertime: OvertimeSource = (pieces, rules) => {
   })
 }
 
-export const overtimeSources: readonly OvertimeSource[] = [weeklyOvertime]
+export const overtimeSources: readonly OvertimeSource[] = [weeklyOvertime, dailyOvertime]
 
 /** Splits pieces so that each one is either overtime as a whole or not at all. */
 export function markOvertime(
