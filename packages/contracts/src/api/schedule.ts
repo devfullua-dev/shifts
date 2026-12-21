@@ -1,6 +1,5 @@
 import { z } from 'zod'
 import {
-  emptySchema,
   idSchema,
   instantSchema,
   localDateSchema,
@@ -14,6 +13,7 @@ export const swapStatusSchema = z.enum([
   'offered',
   'accepted',
   'approved',
+  'rejected',
   'declined',
   'cancelled',
   'expired',
@@ -32,7 +32,7 @@ export const swapSchema = z.strictObject({
   expiresAt: instantSchema,
 })
 
-export const timeOffStatusSchema = z.enum(['pending', 'approved', 'declined', 'cancelled'])
+export const timeOffStatusSchema = z.enum(['pending', 'approved', 'rejected'])
 
 export const timeOffSchema = z.strictObject({
   id: idSchema,
@@ -121,14 +121,6 @@ export const scheduleRoutes = {
     response: timeOffSchema,
     problems: ['time_off_state'],
     idempotent: true,
-  }),
-  cancelTimeOff: defineRoute({
-    method: 'delete',
-    path: '/time-off/{timeOffId}',
-    access: 'employee',
-    params: z.strictObject({ timeOffId: idSchema }),
-    response: emptySchema,
-    problems: ['not_found', 'time_off_state'],
   }),
 }
 

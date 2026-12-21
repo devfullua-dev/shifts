@@ -10,7 +10,8 @@ export type TimeZone = z.infer<typeof timeZoneSchema>
 export type Position = z.infer<typeof positionSchema>
 export type LocalDate = z.infer<typeof localDateSchema>
 
-export const idSchema = z.string().regex(/^[A-Za-z0-9_-]{1,100}$/)
+/** Ids are uuids; anything else never reaches the database. */
+export const idSchema = z.guid()
 export const instantSchema = z.iso.datetime()
 export const localTimeSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)
 export const monthSchema = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)

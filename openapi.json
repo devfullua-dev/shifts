@@ -72,7 +72,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "name": {
                             "type": "string"
@@ -139,7 +140,8 @@
                 "properties": {
                   "userId": {
                     "type": "string",
-                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                   }
                 },
                 "required": [
@@ -160,7 +162,8 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "name": {
                       "type": "string"
@@ -187,7 +190,11 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                          },
+                          "code": {
+                            "type": "string"
                           },
                           "name": {
                             "type": "string"
@@ -195,6 +202,7 @@
                         },
                         "required": [
                           "id",
+                          "code",
                           "name"
                         ],
                         "additionalProperties": false
@@ -273,7 +281,8 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "name": {
                       "type": "string"
@@ -300,7 +309,11 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                          },
+                          "code": {
+                            "type": "string"
                           },
                           "name": {
                             "type": "string"
@@ -308,6 +321,7 @@
                         },
                         "required": [
                           "id",
+                          "code",
                           "name"
                         ],
                         "additionalProperties": false
@@ -474,7 +488,8 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "name": {
                       "type": "string"
@@ -501,7 +516,11 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+                          },
+                          "code": {
+                            "type": "string"
                           },
                           "name": {
                             "type": "string"
@@ -509,6 +528,7 @@
                         },
                         "required": [
                           "id",
+                          "code",
                           "name"
                         ],
                         "additionalProperties": false
@@ -604,11 +624,13 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointId": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointName": {
                             "type": "string"
@@ -651,7 +673,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -772,11 +795,13 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointId": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointName": {
                             "type": "string"
@@ -819,7 +844,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -931,7 +957,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -954,11 +981,13 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointName": {
                       "type": "string"
@@ -1001,7 +1030,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -1135,7 +1165,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "status": {
                             "type": "string",
@@ -1143,6 +1174,7 @@
                               "offered",
                               "accepted",
                               "approved",
+                              "rejected",
                               "declined",
                               "cancelled",
                               "expired"
@@ -1153,11 +1185,13 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "pointId": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "pointName": {
                                 "type": "string"
@@ -1200,7 +1234,8 @@
                                     "properties": {
                                       "id": {
                                         "type": "string",
-                                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                        "format": "uuid",
+                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                       },
                                       "name": {
                                         "type": "string"
@@ -1249,7 +1284,8 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "name": {
                                 "type": "string"
@@ -1268,7 +1304,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -1292,7 +1329,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -1316,11 +1354,13 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "pointId": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "pointName": {
                                     "type": "string"
@@ -1363,7 +1403,8 @@
                                         "properties": {
                                           "id": {
                                             "type": "string",
-                                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                            "format": "uuid",
+                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                           },
                                           "name": {
                                             "type": "string"
@@ -1438,7 +1479,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "status": {
                             "type": "string",
@@ -1446,6 +1488,7 @@
                               "offered",
                               "accepted",
                               "approved",
+                              "rejected",
                               "declined",
                               "cancelled",
                               "expired"
@@ -1456,11 +1499,13 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "pointId": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "pointName": {
                                 "type": "string"
@@ -1503,7 +1548,8 @@
                                     "properties": {
                                       "id": {
                                         "type": "string",
-                                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                        "format": "uuid",
+                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                       },
                                       "name": {
                                         "type": "string"
@@ -1552,7 +1598,8 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "name": {
                                 "type": "string"
@@ -1571,7 +1618,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -1595,7 +1643,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -1619,11 +1668,13 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "pointId": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "pointName": {
                                     "type": "string"
@@ -1666,7 +1717,8 @@
                                         "properties": {
                                           "id": {
                                             "type": "string",
-                                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                            "format": "uuid",
+                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                           },
                                           "name": {
                                             "type": "string"
@@ -1741,7 +1793,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "name": {
                             "type": "string"
@@ -1834,13 +1887,15 @@
                 "properties": {
                   "shiftId": {
                     "type": "string",
-                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                   },
                   "toEmployeeId": {
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                       },
                       {
                         "type": "null"
@@ -1867,7 +1922,8 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "status": {
                       "type": "string",
@@ -1875,6 +1931,7 @@
                         "offered",
                         "accepted",
                         "approved",
+                        "rejected",
                         "declined",
                         "cancelled",
                         "expired"
@@ -1885,11 +1942,13 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointId": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointName": {
                           "type": "string"
@@ -1932,7 +1991,8 @@
                               "properties": {
                                 "id": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "name": {
                                   "type": "string"
@@ -1981,7 +2041,8 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "name": {
                           "type": "string"
@@ -2000,7 +2061,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -2024,7 +2086,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -2048,11 +2111,13 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "pointId": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "pointName": {
                               "type": "string"
@@ -2095,7 +2160,8 @@
                                   "properties": {
                                     "id": {
                                       "type": "string",
-                                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                     },
                                     "name": {
                                       "type": "string"
@@ -2253,7 +2319,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -2277,7 +2344,8 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                       },
                       {
                         "type": "null"
@@ -2303,7 +2371,8 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "status": {
                       "type": "string",
@@ -2311,6 +2380,7 @@
                         "offered",
                         "accepted",
                         "approved",
+                        "rejected",
                         "declined",
                         "cancelled",
                         "expired"
@@ -2321,11 +2391,13 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointId": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointName": {
                           "type": "string"
@@ -2368,7 +2440,8 @@
                               "properties": {
                                 "id": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "name": {
                                   "type": "string"
@@ -2417,7 +2490,8 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "name": {
                           "type": "string"
@@ -2436,7 +2510,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -2460,7 +2535,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -2484,11 +2560,13 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "pointId": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "pointName": {
                               "type": "string"
@@ -2531,7 +2609,8 @@
                                   "properties": {
                                     "id": {
                                       "type": "string",
-                                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                     },
                                     "name": {
                                       "type": "string"
@@ -2689,7 +2768,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -2712,7 +2792,8 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "status": {
                       "type": "string",
@@ -2720,6 +2801,7 @@
                         "offered",
                         "accepted",
                         "approved",
+                        "rejected",
                         "declined",
                         "cancelled",
                         "expired"
@@ -2730,11 +2812,13 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointId": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointName": {
                           "type": "string"
@@ -2777,7 +2861,8 @@
                               "properties": {
                                 "id": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "name": {
                                   "type": "string"
@@ -2826,7 +2911,8 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "name": {
                           "type": "string"
@@ -2845,7 +2931,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -2869,7 +2956,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -2893,11 +2981,13 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "pointId": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "pointName": {
                               "type": "string"
@@ -2940,7 +3030,8 @@
                                   "properties": {
                                     "id": {
                                       "type": "string",
-                                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                     },
                                     "name": {
                                       "type": "string"
@@ -3097,14 +3188,16 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "employee": {
                             "type": "object",
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "name": {
                                 "type": "string"
@@ -3137,8 +3230,7 @@
                             "enum": [
                               "pending",
                               "approved",
-                              "declined",
-                              "cancelled"
+                              "rejected"
                             ]
                           }
                         },
@@ -3272,14 +3364,16 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "employee": {
                       "type": "object",
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "name": {
                           "type": "string"
@@ -3312,8 +3406,7 @@
                       "enum": [
                         "pending",
                         "approved",
-                        "declined",
-                        "cancelled"
+                        "rejected"
                       ]
                     }
                   },
@@ -3393,101 +3486,6 @@
         }
       }
     },
-    "/time-off/{timeOffId}": {
-      "delete": {
-        "operationId": "cancelTimeOff",
-        "security": [
-          {
-            "session": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "timeOffId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {},
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "urn:shifts:problem:validation",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "urn:shifts:problem:unauthenticated",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "urn:shifts:problem:forbidden",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "urn:shifts:problem:not_found",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "urn:shifts:problem:time_off_state",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "urn:shifts:problem:internal",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/points/{pointId}/weeks/{weekStart}": {
       "get": {
         "operationId": "getWeek",
@@ -3503,7 +3501,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -3527,7 +3526,8 @@
                   "properties": {
                     "pointId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointName": {
                       "type": "string"
@@ -3551,11 +3551,13 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointId": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointName": {
                             "type": "string"
@@ -3598,7 +3600,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -3651,7 +3654,8 @@
                               "properties": {
                                 "employeeId": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "codes": {
                                   "type": "array",
@@ -3709,7 +3713,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "name": {
                             "type": "string"
@@ -3881,7 +3886,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -3936,7 +3942,8 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                       },
                       {
                         "type": "null"
@@ -3966,7 +3973,8 @@
                   "properties": {
                     "pointId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointName": {
                       "type": "string"
@@ -3990,11 +3998,13 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointId": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointName": {
                             "type": "string"
@@ -4037,7 +4047,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -4090,7 +4101,8 @@
                               "properties": {
                                 "employeeId": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "codes": {
                                   "type": "array",
@@ -4148,7 +4160,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "name": {
                             "type": "string"
@@ -4340,7 +4353,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -4349,7 +4363,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           }
         ],
@@ -4385,7 +4400,8 @@
                     "anyOf": [
                       {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                       },
                       {
                         "type": "null"
@@ -4415,11 +4431,13 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointName": {
                       "type": "string"
@@ -4462,7 +4480,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -4595,7 +4614,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -4604,7 +4624,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           }
         ],
@@ -4699,7 +4720,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -4732,7 +4754,8 @@
                   "properties": {
                     "pointId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointName": {
                       "type": "string"
@@ -4756,11 +4779,13 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointId": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointName": {
                             "type": "string"
@@ -4803,7 +4828,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -4856,7 +4882,8 @@
                               "properties": {
                                 "employeeId": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "codes": {
                                   "type": "array",
@@ -4914,7 +4941,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "name": {
                             "type": "string"
@@ -5096,7 +5124,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -5129,7 +5158,8 @@
                   "properties": {
                     "pointId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointName": {
                       "type": "string"
@@ -5153,11 +5183,13 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointId": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointName": {
                             "type": "string"
@@ -5200,7 +5232,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -5253,7 +5286,8 @@
                               "properties": {
                                 "employeeId": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "codes": {
                                   "type": "array",
@@ -5311,7 +5345,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "name": {
                             "type": "string"
@@ -5493,7 +5528,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -5516,7 +5552,8 @@
                 "properties": {
                   "employeeId": {
                     "type": "string",
-                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                   },
                   "confirmed": {
                     "type": "boolean"
@@ -5541,7 +5578,8 @@
                   "properties": {
                     "pointId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointName": {
                       "type": "string"
@@ -5565,11 +5603,13 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointId": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointName": {
                             "type": "string"
@@ -5612,7 +5652,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -5665,7 +5706,8 @@
                               "properties": {
                                 "employeeId": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "codes": {
                                   "type": "array",
@@ -5723,7 +5765,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "name": {
                             "type": "string"
@@ -5915,7 +5958,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -5952,7 +5996,8 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "name": {
                                 "type": "string"
@@ -5974,7 +6019,8 @@
                           },
                           "shiftId": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           }
                         },
                         "required": [
@@ -6063,7 +6109,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           }
         ],
@@ -6082,7 +6129,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "status": {
                             "type": "string",
@@ -6090,6 +6138,7 @@
                               "offered",
                               "accepted",
                               "approved",
+                              "rejected",
                               "declined",
                               "cancelled",
                               "expired"
@@ -6100,11 +6149,13 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "pointId": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "pointName": {
                                 "type": "string"
@@ -6147,7 +6198,8 @@
                                     "properties": {
                                       "id": {
                                         "type": "string",
-                                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                        "format": "uuid",
+                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                       },
                                       "name": {
                                         "type": "string"
@@ -6196,7 +6248,8 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "name": {
                                 "type": "string"
@@ -6215,7 +6268,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -6239,7 +6293,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -6263,11 +6318,13 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "pointId": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "pointName": {
                                     "type": "string"
@@ -6310,7 +6367,8 @@
                                         "properties": {
                                           "id": {
                                             "type": "string",
-                                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                            "format": "uuid",
+                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                           },
                                           "name": {
                                             "type": "string"
@@ -6385,14 +6443,16 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "employee": {
                             "type": "object",
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "name": {
                                 "type": "string"
@@ -6425,8 +6485,7 @@
                             "enum": [
                               "pending",
                               "approved",
-                              "declined",
-                              "cancelled"
+                              "rejected"
                             ]
                           }
                         },
@@ -6519,7 +6578,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -6528,7 +6588,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -6570,7 +6631,8 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "status": {
                       "type": "string",
@@ -6578,6 +6640,7 @@
                         "offered",
                         "accepted",
                         "approved",
+                        "rejected",
                         "declined",
                         "cancelled",
                         "expired"
@@ -6588,11 +6651,13 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointId": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointName": {
                           "type": "string"
@@ -6635,7 +6700,8 @@
                               "properties": {
                                 "id": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "name": {
                                   "type": "string"
@@ -6684,7 +6750,8 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "name": {
                           "type": "string"
@@ -6703,7 +6770,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -6727,7 +6795,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -6751,11 +6820,13 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "pointId": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "pointName": {
                               "type": "string"
@@ -6798,7 +6869,8 @@
                                   "properties": {
                                     "id": {
                                       "type": "string",
-                                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                     },
                                     "name": {
                                       "type": "string"
@@ -6956,7 +7028,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -6965,7 +7038,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -7007,14 +7081,16 @@
                   "properties": {
                     "id": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "employee": {
                       "type": "object",
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "name": {
                           "type": "string"
@@ -7047,8 +7123,7 @@
                       "enum": [
                         "pending",
                         "approved",
-                        "declined",
-                        "cancelled"
+                        "rejected"
                       ]
                     }
                   },
@@ -7148,7 +7223,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -7311,7 +7387,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -7353,11 +7430,13 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "pointId": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "pointName": {
                                 "type": "string"
@@ -7400,7 +7479,8 @@
                                     "properties": {
                                       "id": {
                                         "type": "string",
-                                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                        "format": "uuid",
+                                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                       },
                                       "name": {
                                         "type": "string"
@@ -7517,7 +7597,8 @@
                                 "properties": {
                                   "id": {
                                     "type": "string",
-                                    "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                   },
                                   "name": {
                                     "type": "string"
@@ -7555,7 +7636,8 @@
                                   "properties": {
                                     "id": {
                                       "type": "string",
-                                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                     },
                                     "name": {
                                       "type": "string"
@@ -7671,7 +7753,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -7699,11 +7782,13 @@
                       },
                       "shiftId": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                       },
                       "employeeId": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                       },
                       "reason": {
                         "type": "string",
@@ -7747,11 +7832,13 @@
                       },
                       "shiftId": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                       },
                       "employeeId": {
                         "type": "string",
-                        "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                       },
                       "reason": {
                         "type": "string",
@@ -7785,11 +7872,13 @@
                       "properties": {
                         "id": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointId": {
                           "type": "string",
-                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                         },
                         "pointName": {
                           "type": "string"
@@ -7832,7 +7921,8 @@
                               "properties": {
                                 "id": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "name": {
                                   "type": "string"
@@ -7949,7 +8039,8 @@
                           "properties": {
                             "id": {
                               "type": "string",
-                              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                             },
                             "name": {
                               "type": "string"
@@ -7987,7 +8078,8 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "name": {
                                 "type": "string"
@@ -8125,7 +8217,8 @@
                         "properties": {
                           "pointId": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "pointName": {
                             "type": "string"
@@ -8231,7 +8324,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -8254,7 +8348,8 @@
                   "properties": {
                     "pointId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointName": {
                       "type": "string"
@@ -8299,7 +8394,8 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "name": {
                                 "type": "string"
@@ -8340,7 +8436,8 @@
                                   "anyOf": [
                                     {
                                       "type": "string",
-                                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                     },
                                     {
                                       "type": "null"
@@ -8454,7 +8551,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -8486,7 +8584,8 @@
                   "properties": {
                     "pointId": {
                       "type": "string",
-                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                     },
                     "pointName": {
                       "type": "string"
@@ -8531,7 +8630,8 @@
                             "properties": {
                               "id": {
                                 "type": "string",
-                                "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                               },
                               "name": {
                                 "type": "string"
@@ -8572,7 +8672,8 @@
                                   "anyOf": [
                                     {
                                       "type": "string",
-                                      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                     },
                                     {
                                       "type": "null"
@@ -8696,7 +8797,8 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^[A-Za-z0-9_-]{1,100}$"
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
             }
           },
           {
@@ -8797,7 +8899,8 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                           },
                           "type": {
                             "type": "string",
@@ -8828,11 +8931,13 @@
                               "properties": {
                                 "id": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "pointId": {
                                   "type": "string",
-                                  "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                  "format": "uuid",
+                                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                 },
                                 "pointName": {
                                   "type": "string"
@@ -8875,7 +8980,8 @@
                                       "properties": {
                                         "id": {
                                           "type": "string",
-                                          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+                                          "format": "uuid",
+                                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
                                         },
                                         "name": {
                                           "type": "string"
