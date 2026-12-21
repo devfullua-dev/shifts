@@ -11,6 +11,15 @@ interface FormSpec {
   fields: Record<string, Kind>
 }
 
+/** Creating and editing a shift send the same fields. */
+const shiftFields = {
+  position: 'text',
+  date: 'text',
+  startTime: 'text',
+  endTime: 'text',
+  employeeId: 'optional',
+} satisfies Record<string, Kind>
+
 /** Every form of the site: the API route it calls and the fields it may send. */
 export const forms = {
   signIn: { route: 'signIn', fields: { userId: 'text' } },
@@ -22,8 +31,8 @@ export const forms = {
   acceptSwap: { route: 'acceptSwap', fields: { returnShiftId: 'optional' } },
   cancelSwap: { route: 'cancelSwap', fields: {} },
   requestTimeOff: { route: 'requestTimeOff', fields: { from: 'text', to: 'text' } },
-  createShift: { route: 'createShift', fields: { position: 'text', date: 'text', startTime: 'text', endTime: 'text', employeeId: 'optional' } },
-  updateShift: { route: 'updateShift', fields: { position: 'text', date: 'text', startTime: 'text', endTime: 'text', employeeId: 'optional' } },
+  createShift: { route: 'createShift', fields: shiftFields },
+  updateShift: { route: 'updateShift', fields: shiftFields },
   deleteShift: { route: 'deleteShift', fields: {} },
   fillWeek: { route: 'fillWeek', fields: {} },
   publishWeek: { route: 'publishWeek', fields: {} },

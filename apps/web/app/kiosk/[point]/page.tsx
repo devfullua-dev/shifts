@@ -25,31 +25,31 @@ export default async function Kiosk({ params }: { params: Promise<{ point: strin
       <h1>{t('kiosk.title')}</h1>
       {place.ok && <p>{place.data.name}</p>}
       <Connection notice={t('kiosk.offline')}>
-      <Form
-        target={{
-          form: 'kioskPunch',
-          params: { pointId: point.data },
-          topics: ['timesheet', 'payroll', 'shifts'],
-          points: [point.data],
-          ...(place.ok ? { zone: place.data.timeZone } : {}),
-        }}
-        idempotent
-      >
-        <Field
-          name="pin"
-          label={t('kiosk.pin')}
-          masked
-          inputMode="numeric"
-          autoComplete="off"
-          maxLength={4}
-        />
-        <button type="submit" name="punch" value="in">
-          {t('kiosk.in')}
-        </button>
-        <button type="submit" name="punch" value="out">
-          {t('kiosk.out')}
-        </button>
-      </Form>
+        <Form
+          target={{
+            form: 'kioskPunch',
+            params: { pointId: point.data },
+            topics: ['timesheet', 'payroll', 'shifts'],
+            points: [point.data],
+            ...(place.ok ? { zone: place.data.timeZone } : {}),
+          }}
+          idempotent
+        >
+          <Field
+            name="pin"
+            label={t('kiosk.pin')}
+            masked
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={4}
+          />
+          <button type="submit" name="punch" value="in">
+            {t('kiosk.in')}
+          </button>
+          <button type="submit" name="punch" value="out">
+            {t('kiosk.out')}
+          </button>
+        </Form>
       </Connection>
       <Script src="/register-sw.js" />
     </div>
