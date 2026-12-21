@@ -81,14 +81,22 @@
 - [x] ESLint: `web` не бачить `db` і `domain`; `api` і `worker` — одне одного; `domain` — лише `contracts` і бібліотеки дат
 - [x] Заборони: `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `any`, `.skip/.only/.todo`, `test.fixme`, `new Date()`/`Date.now()` поза годинником, `process.env` поза конфігом
 - [x] Файли kebab-case (виняток — `README.md`, `Dockerfile`), default export лише там, де вимагають Next.js або інструменти (ADR 0001)
-- [x] `pnpm verify`: typecheck, lint, версії, файли, `test-changes.md`, тести
+- [x] `pnpm verify`: typecheck, lint, версії, файли, `test-changes.md`, ADR, пошук заборонених конструкцій у тексті, тести
 - [ ] `verify`: OpenAPI (1.4), міграції (1.3), `uk`/`pl` (1.6) — разом з артефактами
 - [ ] `verify` до 6 хвилин на 4 ядрах і 8 ГБ (зараз секунди; заміряти в 1.7)
 - [x] Конфіг `api` і `worker` через Zod при старті, повний `.env.example`, pino JSON з `requestId`
 - [ ] Конфіг `web` (1.6), передавання `requestId` web → api → задачі (1.4–1.6)
 
-**Створені файли:** `package.json`, `pnpm-lock.yaml`, `tsconfig*.json`, `vitest.config.ts`, `eslint.config.js`, `scripts/checks/{run,repo,versions,files,test-changes}.ts` з тестами, `scripts/eslint-rules.test.ts`, `apps/*/{package.json,tsconfig.json,src}`, `packages/*/{package.json,tsconfig.json,src}`, `apps/{api,worker}/src/config.ts`, `packages/db/src/{clock,logger,env}.ts`, `.env.example`, `docs/test-changes.md`, `docs/adr/{0001,0002}-*.md`.
+**Створені файли:** `package.json`, `pnpm-lock.yaml`, `tsconfig*.json`, `vitest.config.ts`, `eslint.config.js`, `scripts/checks/{run,repo,versions,files,banned-text,exceptions,adr,test-changes}.ts` з тестами, `scripts/eslint-rules.test.ts`, `apps/*/{package.json,tsconfig.json,src}`, `packages/*/{package.json,tsconfig.json,src}`, `apps/{api,worker}/src/config.ts`, `packages/db/src/{clock,logger,env}.ts`, `.env.example`, `docs/test-changes.md`, `docs/adr/{0001,0002}-*.md`.
 
 **Перевірки (21.12.2026):** `pnpm verify` пройшов на кожному коміті в окремому чистому клоні; `api` і `worker` стартують і без змінних оточення падають з явною помилкою.
+- [ ] `@date-fns/tz` імпортується лише в одному модулі часу домену
+- [ ] Покриття `domain` ≥ 90% перевіряється всередині `verify`; тести домену імпортують `src` напряму
+- [ ] `verify` перевіряє останній коміт: Conventional Commits, до 500 рядків (без lockfile, міграцій, OpenAPI), автор як у першому коміті
+- [ ] `verify`: `sql` лише в `packages/db/src/sql/`, `ioredis` лише в модулі Redis, гроші без `float`/`numeric`, час лише `timestamptz`/`date`
+- [ ] Конфіг drizzle-kit: без default export або доповнення ADR 0001
+- [ ] BullMQ `Queue` лише в одному модулі `api`
+- [ ] BullMQ `Worker` лише в `worker`
+- [ ] `verify`: без `useEffect` для даних, без рядків у JSX, однакові ключі `uk`/`pl`; групи маршрутів `(x)` проходять перевірку імен
 
 

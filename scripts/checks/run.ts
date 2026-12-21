@@ -1,3 +1,4 @@
+import { checkDecisionRecord } from './adr.ts'
 import { checkBannedText } from './banned-text.ts'
 import { checkFileNames, checkStructure, checkSuppressions } from './files.ts'
 import { listRepoFiles, readRepoFile } from './repo.ts'
@@ -20,6 +21,7 @@ const errors = [
   ...files.flatMap((file) => checkSuppressions(file, readRepoFile(root, file))),
   ...files.flatMap((file) => checkBannedText(file, readRepoFile(root, file))),
   ...checkTestChanges(root),
+  ...files.flatMap((file) => checkDecisionRecord(file, readRepoFile(root, file))),
   ...checkRootManifest(readManifest('package.json')),
   ...checkLockfiles(files),
   ...checkLockedPackages(readRepoFile(root, 'pnpm-lock.yaml')),
