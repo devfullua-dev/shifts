@@ -1,5 +1,4 @@
 import type { INestApplication } from '@nestjs/common'
-import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql'
 import {
   apiRoutes,
   idempotencyKeyHeader,
@@ -8,12 +7,11 @@ import {
   type Route,
 } from '@shifts/contracts'
 import {
-  createDatabase,
   createLogger,
-  migrateDatabase,
   systemClock,
   type Database,
 } from '@shifts/db'
+import { createTestDatabase } from '@shifts/db/testing'
 import { createApp } from '../app.js'
 
 export interface Call {
@@ -39,14 +37,10 @@ export interface TestApi {
   stop: () => Promise<void>
 }
 
-/** A real API over a real PostgreSQL with a clock the test sets. Any 5xx fails the test. */
+/** A real API over its own database of a real PostgreSQL with a clock the test sets. Any 5xx fails the test. */
 export async function startApi(startAt: string): Promise<TestApi> {
-  const container: StartedPostgreSqlContainer = await new PostgreSqlContainer(
-    'postgres:17.10-alpine',
-  ).start()
-  const connection = createDatabase(container.getConnectionUri())
-  const db: Database = connection.db
-  await migrateDatabase(db)
+  const database = await createTestDatabase()
+  const db: Database = database.db
   let time = Date.parse(startAt)
   const clock = {
     now: () => {
@@ -98,8 +92,7 @@ export async function startApi(startAt: string): Promise<TestApi> {
       (await call(apiRoutes.signIn, { body: { userId } })).cookie,
     stop: async () => {
       await app.close()
-      await connection.close()
-      await container.stop()
+      await database.drop()
     },
   }
 }
