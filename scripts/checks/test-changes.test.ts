@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { checkTestChanges, hasChangedExpectations } from './test-changes.ts'
 
 const spec = (value: number): string => `it('sum', () => { expect(sum()).toBe(${value}) })`
@@ -30,6 +30,7 @@ function createRepository(): void {
 }
 
 afterEach(() => {
+  vi.unstubAllEnvs()
   if (repository) rmSync(repository, { recursive: true, force: true })
   repository = ''
 })
@@ -57,6 +58,20 @@ describe('expectation changes', () => {
     expect(checkTestChanges(repository)).toHaveLength(1)
     commit({})
     expect(checkTestChanges(repository)).toHaveLength(1)
+  })
+
+  it('leaves the repository named by an inherited GIT_DIR alone', () => {
+    const victim = mkdtempSync(join(tmpdir(), 'test-changes-victim-'))
+    execFileSync('git', ['init', '-q', victim])
+    vi.stubEnv('GIT_DIR', join(victim, '.git'))
+    createRepository()
+    expect(checkTestChanges(repository)).toEqual([])
+    vi.unstubAllEnvs()
+    const git = (...args: string[]) =>
+      execFileSync('git', args, { cwd: victim, encoding: 'utf8' }).trim()
+    expect(git('rev-list', '--all', '--count')).toBe('0')
+    expect(git('config', 'core.bare')).toBe('false')
+    rmSync(victim, { recursive: true, force: true })
   })
 
   it('accepts a change committed together with the journal entry', () => {
