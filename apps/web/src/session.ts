@@ -16,7 +16,8 @@ export const currentUser = cache(async (): Promise<Me | null> => {
   if (!token) return null
   const answer = await callApi(apiRoutes.me, {}, { token })
   if (answer.ok) return answer.data
-  if (answer.problem.code === 'unauthenticated') return null
+  // Without the API nobody can be told apart: the sign-in page then says it is unreachable.
+  if (['unauthenticated', 'unavailable'].includes(answer.problem.code)) return null
   throw new Error('The API did not say who is signed in')
 })
 
