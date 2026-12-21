@@ -1,6 +1,6 @@
 import { assignments, overtimeApprovals, shifts, weeks, lockScheduleRows } from '@shifts/db'
 import { addDays, checkSchedule, fillDraft, openPlaces, type Shift } from '@shifts/domain'
-import { and, eq, inArray } from 'drizzle-orm'
+import { and, eq, gt, inArray } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { ProblemError } from '../http/problem.js'
 import { announceFree, notify } from '../shared/notify.js'
@@ -35,19 +35,46 @@ const holdersOf = async ({ tx }: Change, data: WeekData) => {
   return new Map(rows.map((row) => [row.shiftId, row.employeeId]))
 }
 
-/** Checks the whole week and lists every fault of every shift; one of them blocks it. */
-export async function publishWeek(change: Change, weekStart: string): Promise<void> {
-  const { tx, now } = change
-  const { week, data } = await draftWeek(change, weekStart)
-  const holders = await holdersOf(change, data)
+/** What the people who hold shifts of the week break by holding them. */
+function heldViolations(data: WeekData, holders: ReadonlyMap<string, string>) {
   const own = new Set(data.shifts.map((shift) => shift.id))
-  const violations = data.people.flatMap((person) => {
+  return data.people.flatMap((person) => {
     const id = person.employee.id
     const found = checkSchedule(person.employee, person.shifts, data.rulebook).filter(
       (item) => own.has(item.shiftId) && holders.get(item.shiftId) === id,
     )
     return violationViews(found, id, person.shifts)
   })
+}
+
+/**
+ * Faults of the shifts still ahead in the published weeks of the point. Publishing lets none
+ * through, so they appear when rules change; nothing is moved, the manager has to fix them.
+ */
+async function standingViolations(change: Change) {
+  const { tx, point, now } = change
+  const published = await tx
+    .selectDistinct({ weekStart: weeks.weekStart })
+    .from(weeks)
+    .innerJoin(shifts, eq(shifts.weekId, weeks.id))
+    .where(and(eq(weeks.pointId, point.id), eq(weeks.status, 'published'), gt(shifts.startsAt, now)))
+    .orderBy(weeks.weekStart)
+  const found = []
+  for (const { weekStart } of published) {
+    const data = await loadWeek(tx, point, weekStart)
+    const ahead = new Set(data.shifts.filter((shift) => shift.start > now).map((shift) => shift.id))
+    const faults = heldViolations(data, await holdersOf(change, data))
+    found.push(...faults.filter((item) => ahead.has(item.shiftId)))
+  }
+  return found
+}
+
+/** Checks the whole week and lists every fault of every shift; one of them blocks it. */
+export async function publishWeek(change: Change, weekStart: string): Promise<void> {
+  const { tx, now } = change
+  const { week, data } = await draftWeek(change, weekStart)
+  const holders = await holdersOf(change, data)
+  const violations = [...(await standingViolations(change)), ...heldViolations(data, holders)]
   const empty = data.shifts.filter((shift) => !holders.has(shift.id))
   for (const shift of empty) {
     violations.push(

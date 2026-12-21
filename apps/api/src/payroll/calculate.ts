@@ -17,6 +17,7 @@ import {
   calculatePay,
   dayStart,
   localDate,
+  deductBreak,
   monthDates,
   paidInterval,
   weekStart,
@@ -83,6 +84,7 @@ export async function workedBy(
     span.map((shift) => shift.id),
   )
   const { first, last } = monthDates(month)
+  const rules = await loadRulebook(db)
   const worked: WorkedInterval[] = []
   const unfinished: string[] = []
   for (const shift of span) {
@@ -98,7 +100,10 @@ export async function workedBy(
       earlyApproved: arrived?.earlyApproved ?? false,
     })
     const { id, pointId, country, zone, position } = shift
-    if (paid) worked.push({ shiftId: id, pointId, country, zone, position, ...paid })
+    if (!paid) continue
+    for (const part of deductBreak(shift, paid, rules).parts) {
+      worked.push({ shiftId: id, pointId, country, zone, position, ...part })
+    }
   }
   return { worked, unfinished }
 }
