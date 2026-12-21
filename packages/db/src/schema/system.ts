@@ -55,6 +55,8 @@ export const idempotencyKeys = pgTable(
     userId: userId(),
     key: text().notNull(),
     route: text().notNull(),
+    /** Hash of the request body: the same key with another body is a conflict, not a replay. */
+    fingerprint: text().notNull(),
     status: integer().notNull(),
     response: jsonb().notNull(),
     createdAt: instant().notNull(),
