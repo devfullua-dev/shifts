@@ -37,6 +37,7 @@ describe('lint boundaries and bans', { timeout: 60_000 }, () => {
     [api, `import { it } from 'vitest'\nit.concurrent.${skip}('x', () => {})`, 'no-restricted-syntax'],
     [api, `import { describe } from 'vitest'\ndescribe.sequential.${only}('x', () => {})`, 'no-restricted-syntax'],
     [api, `import { test } from 'vitest'\ntest.describe.serial.${only}('x', () => {})`, 'no-restricted-syntax'],
+    ['e2e/support/server-errors.ts', "export const a = (page) => page.locator('a')", 'no-restricted-syntax'],
   ])('%s rejects %s', async (filePath, code, rule) => {
     expect(await rulesFor(filePath, code)).toContain(rule)
   })

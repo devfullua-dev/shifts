@@ -7,17 +7,20 @@
     "node": ">=24.0.0 <25.0.0"
   },
   "scripts": {
-    "typecheck": "tsc -b && tsc -p apps/web && tsc -p scripts",
+    "typecheck": "tsc -b && tsc -p apps/web && tsc -p scripts && tsc -p e2e",
     "check": "node scripts/checks/run.ts",
     "openapi": "tsc -b packages/contracts && node scripts/write-openapi.ts",
     "test": "vitest run --coverage",
     "verify": "pnpm typecheck && pnpm lint && pnpm check && pnpm test",
     "lint": "eslint . --max-warnings 0",
     "mutation": "tsc -b packages/contracts && stryker run",
-    "db:generate": "tsc -b packages/contracts && pnpm --filter @shifts/db exec drizzle-kit generate --dialect postgresql --schema ./src/schema --out ./src/sql/migrations --casing snake_case"
+    "db:generate": "tsc -b packages/contracts && pnpm --filter @shifts/db exec drizzle-kit generate --dialect postgresql --schema ./src/schema --out ./src/sql/migrations --casing snake_case",
+    "e2e": "docker compose -p shifts-e2e down --volumes && docker compose -p shifts-e2e up --build --detach --wait && playwright test -c e2e/playwright.config.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
     "@stryker-mutator/core": "10.2.0",
     "@stryker-mutator/vitest-runner": "10.2.0",
     "@types/node": "24.19.5",

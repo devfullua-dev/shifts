@@ -23,6 +23,15 @@ const testSyntax = [
   },
 ]
 
+/** The assignment: the e2e scenario finds elements only by role and accessible name. */
+const otherLocators = '/^(locator|frameLocator|getByText|getByTestId|getByLabel|getByPlaceholder|getByTitle|getByAltText|waitForSelector|evaluate|\\$|\\$\\$)$/'
+const locatorSyntax = [
+  {
+    selector: `CallExpression[callee.property.name=${otherLocators}]`,
+    message: 'Find elements by role and accessible name only.',
+  },
+]
+
 const clockProperty = { object: 'Date', property: 'now', message: 'Use the clock module.' }
 const envProperty = { object: 'process', property: 'env', message: 'Use the config module.' }
 
@@ -67,6 +76,10 @@ export default tseslint.config(
     },
   },
   { files: configFiles, rules: { 'no-restricted-properties': ['error', clockProperty] } },
+  {
+    files: ['e2e/**/*.ts'],
+    rules: { 'no-restricted-syntax': ['error', ...clockSyntax, ...testSyntax, ...locatorSyntax] },
+  },
   {
     files: defaultExportFiles,
     rules: { 'import-x/no-default-export': 'off' },
