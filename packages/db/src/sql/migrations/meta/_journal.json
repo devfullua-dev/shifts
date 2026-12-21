@@ -36,6 +36,13 @@
       "when": 1797853569382,
       "tag": "0004_request-fingerprint",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797893244291,
+      "tag": "0005_drop-job-outbox",
+      "breakpoints": true
     }
   ]
 }

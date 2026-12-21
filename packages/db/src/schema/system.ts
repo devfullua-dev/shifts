@@ -39,16 +39,6 @@ export const freeShiftNotices = pgTable(
   (t) => [unique('free_shift_notices_once').on(t.userId, t.shiftId, t.releasedAt)],
 )
 
-/** Jobs written in the transaction that causes them, so a lost Redis loses nothing. */
-export const jobOutbox = pgTable('job_outbox', {
-  id: id(),
-  name: text().notNull(),
-  payload: jsonb().notNull(),
-  requestId: text().notNull(),
-  createdAt: instant().notNull(),
-  processedAt: instant(),
-})
-
 export const idempotencyKeys = pgTable(
   'idempotency_keys',
   {
