@@ -1,3 +1,4 @@
+import { checkFileNames, checkStructure, checkSuppressions } from './files.ts'
 import { listRepoFiles, readRepoFile } from './repo.ts'
 import {
   checkLockedPackages,
@@ -12,6 +13,9 @@ const files = listRepoFiles(root)
 const readManifest = (file: string): Manifest => JSON.parse(readRepoFile(root, file)) as Manifest
 
 const errors = [
+  ...checkFileNames(files),
+  ...checkStructure(files),
+  ...files.flatMap((file) => checkSuppressions(file, readRepoFile(root, file))),
   ...checkRootManifest(readManifest('package.json')),
   ...checkLockfiles(files),
   ...checkLockedPackages(readRepoFile(root, 'pnpm-lock.yaml')),
