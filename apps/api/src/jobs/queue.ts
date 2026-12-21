@@ -1,4 +1,10 @@
-import { jobOptions, jobQueueName, jobSchedulers, schedulerRefreshMs } from '@shifts/contracts'
+import {
+  jobDataSchemas,
+  jobOptions,
+  jobQueueName,
+  jobSchedulers,
+  schedulerRefreshMs,
+} from '@shifts/contracts'
 import { createRedis, queuePrefix } from '@shifts/db'
 import { Queue } from 'bullmq'
 import type { Logger } from 'pino'
@@ -18,7 +24,7 @@ export function startJobs(redisUrl: string, logger: Logger, refreshMs = schedule
   async function schedule(): Promise<void> {
     try {
       for (const { name, every } of jobSchedulers) {
-        await queue.upsertJobScheduler(name, { every }, { name, data: {}, opts: jobOptions })
+        await queue.upsertJobScheduler(name, { every }, { name, data: jobDataSchemas[name].parse({}), opts: jobOptions })
       }
     } catch (error) {
       report(error)
