@@ -46,7 +46,10 @@ async function addLateShift(grid: Page, week: string, now: number) {
       return { ...person, row, lateFrom: start + lateMs }
     }
   }
-  throw new Error('No barista may take a shift that has just started')
+  throw new Error(
+    'No barista may take a shift that has just started: the evening shifts of the seed keep everybody ' +
+      'resting until about eleven in the morning, so the scenario needs the daytime of the point',
+  )
 }
 
 async function publish(grid: Page, week: string): Promise<void> {
