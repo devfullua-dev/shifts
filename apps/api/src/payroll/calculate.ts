@@ -16,6 +16,7 @@ import {
 import {
   calculatePay,
   dayStart,
+  localDate,
   monthDates,
   paidInterval,
   weekStart,
@@ -82,12 +83,16 @@ export async function workedBy(
     db,
     span.map((shift) => shift.id),
   )
+  const { first, last } = monthDates(month)
   const worked: WorkedInterval[] = []
   const unfinished: string[] = []
   for (const shift of span) {
     const arrived = journal.of(shift.id, employeeId, 'in')
     const left = journal.of(shift.id, employeeId, 'out')
-    if (arrived && !left) unfinished.push(shift.id)
+    // The span reaches into the neighbours of the month for the weeks of overtime; only the shifts
+    // that begin in the month itself keep it from closing.
+    const day = localDate(shift.start, shift.zone)
+    if (arrived && !left && day >= first && day <= last) unfinished.push(shift.id)
     const paid = paidInterval(shift, {
       ...(arrived && { in: arrived.at }),
       ...(left && { out: left.at }),
