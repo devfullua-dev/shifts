@@ -39,6 +39,7 @@ describe('lint boundaries and bans', { timeout: 60_000 }, () => {
 
   it('accepts allowed imports', async () => {
     expect(await rulesFor(web, "import '@shifts/contracts'")).toEqual([])
+    expect(await rulesFor('packages/db/src/clock.ts', `export const a = new ${date}()`)).toEqual([])
     expect(await rulesFor(domain, "import '@shifts/contracts'")).toEqual([])
   })
 })

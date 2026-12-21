@@ -5,6 +5,7 @@
   "dependencies": {
     "@shifts/contracts": "workspace:*",
     "@shifts/db": "workspace:*",
-    "@shifts/domain": "workspace:*"
+    "@shifts/domain": "workspace:*",
+    "zod": "4.6.7"
   }
 }
