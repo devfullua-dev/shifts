@@ -39,7 +39,9 @@
     "done": {
       "in": "{name}: wejście zapisane {time}",
       "out": "{name}: wyjście zapisane {time}"
-    }
+    },
+    "offline": "Brak połączenia",
+    "offlineHint": "Bez połączenia odbicia nie są przyjmowane: czas liczy tylko serwer. Spróbuj później."
   },
   "problem": {
     "validation": "Dane są wypełnione błędnie",
@@ -192,5 +194,20 @@
       "overtime": "Nadgodziny",
       "correction": "Korekta"
     }
+  },
+  "notice": {
+    "schedule_published": "Grafik opublikowany",
+    "schedule_changed": "Twój grafik się zmienił",
+    "free_shifts": "Nowe wolne zmiany",
+    "no_show": "Pracownik nie przyszedł na zmianę",
+    "swap_offered": "Ktoś proponuje Ci zamianę",
+    "swap_accepted": "Zamiana czeka na decyzję",
+    "swap_approved": "Zamiana zatwierdzona",
+    "swap_declined": "Zamiana odrzucona",
+    "swap_expired": "Termin zamiany minął",
+    "time_off_approved": "Wolne zatwierdzone",
+    "time_off_declined": "Odmówiono wolnego",
+    "shifts_released": "Zmiany zwolnione z powodu wolnego",
+    "new": "Nowe powiadomienia"
   }
 }
