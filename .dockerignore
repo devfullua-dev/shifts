@@ -1,0 +1,17 @@
+# Build artifacts and local state: the images install and build everything themselves.
+.git
+.claude
+**/node_modules
+**/dist
+**/.next
+**/coverage
+**/*.tsbuildinfo
+reports
+.stryker-tmp
+test-results
+playwright-report
+e2e
+docs
+**/.env
+**/.env.*
+**/*.log

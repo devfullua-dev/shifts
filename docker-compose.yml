@@ -1,0 +1,109 @@
+# The whole system: `docker compose up --build`, then http://localhost:3000.
+# The project and volume names are fixed: `upgrade-check` of stage 2 starts HEAD over the data
+# written by v1.0.0.
+name: shifts
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgres://shifts:shifts@postgres:5432/shifts
+  REDIS_URL: redis://redis:6379
+  LOG_LEVEL: info
+
+x-api: &api
+  image: shifts-api
+  pull_policy: never
+  environment:
+    <<: *backend-env
+    API_PORT: '3001'
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_started
+  healthcheck:
+    test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:3001/health']
+    interval: 5s
+    timeout: 3s
+    retries: 12
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:17.10-alpine
+    environment:
+      POSTGRES_USER: shifts
+      POSTGRES_PASSWORD: shifts
+      POSTGRES_DB: shifts
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'shifts', '-d', 'shifts']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  redis:
+    image: redis:8.4-alpine
+    command: ['redis-server', '--appendonly', 'yes']
+    volumes:
+      - redisdata:/data
+    restart: unless-stopped
+
+  # One-shot: applies the migrations and seeds an empty database, then exits.
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: shifts-api
+    command: ['node', 'packages/db/dist/cli.js', 'postgres://shifts:shifts@postgres:5432/shifts']
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api-1: *api
+  api-2: *api
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    image: shifts-worker
+    environment: *backend-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    deploy:
+      replicas: 2
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: shifts-web
+    environment:
+      API_URL: http://lb:8080
+      LOG_LEVEL: info
+    restart: unless-stopped
+
+  # The only entry: rate limits for clients and the balancer of the two API copies.
+  lb:
+    image: nginx:1.29.4-alpine
+    volumes:
+      - ./infra/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - '3000:80'
+    depends_on:
+      api-1:
+        condition: service_healthy
+      api-2:
+        condition: service_healthy
+      web:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
