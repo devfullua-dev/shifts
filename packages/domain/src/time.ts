@@ -22,11 +22,29 @@ const calendar = (date: LocalDate): TZDate => {
   return new TZDate(Date.UTC(year!, month! - 1, dayOfMonth), 'UTC')
 }
 
-export const addDays = (date: LocalDate, days: number): LocalDate =>
-  format(addCalendarDays(calendar(date), days), 'yyyy-MM-dd')
+/** The rules are checked thousands of times over the same few dates of a schedule. */
+function remember<T>(compute: (key: string) => T): (key: string) => T {
+  const known = new Map<string, T>()
+  return (key) => {
+    let value = known.get(key)
+    if (value === undefined) {
+      value = compute(key)
+      if (known.size >= 10_000) known.clear()
+      known.set(key, value)
+    }
+    return value
+  }
+}
+
+const shifted = remember((key) => {
+  const [date = '', days] = key.split('|')
+  return format(addCalendarDays(calendar(date), Number(days)), 'yyyy-MM-dd')
+})
+
+export const addDays = (date: LocalDate, days: number): LocalDate => shifted(`${date}|${days}`)
 
 /** 1 is Monday, 7 is Sunday. */
-export const weekday = (date: LocalDate): number => getISODay(calendar(date))
+export const weekday: (date: LocalDate) => number = remember((date) => getISODay(calendar(date)))
 
 export const weekStart = (date: LocalDate): LocalDate => addDays(date, 1 - weekday(date))
 
