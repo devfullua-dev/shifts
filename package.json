@@ -12,7 +12,8 @@
     "test": "vitest run --coverage",
     "verify": "pnpm typecheck && pnpm lint && pnpm check && pnpm test",
     "lint": "eslint . --max-warnings 0",
-    "mutation": "tsc -b packages/contracts && stryker run"
+    "mutation": "tsc -b packages/contracts && stryker run",
+    "db:generate": "tsc -b packages/contracts && pnpm --filter @shifts/db exec drizzle-kit generate --dialect postgresql --schema ./src/schema --out ./src/sql/migrations --casing snake_case"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

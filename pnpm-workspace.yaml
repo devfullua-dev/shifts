@@ -4,3 +4,11 @@ packages:
 
 savePrefix: ''
 engineStrict: true
+
+# Native and postinstall steps of transitive packages are not needed: esbuild ships its binary as
+# an optional dependency, the rest are optional accelerations of the test containers client.
+allowBuilds:
+  cpu-features: false
+  esbuild: false
+  protobufjs: false
+  ssh2: false

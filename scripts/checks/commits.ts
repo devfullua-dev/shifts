@@ -8,7 +8,9 @@ const uncounted = [
   /^packages\/db\/src\/sql\/migrations\/meta\//,
   /(^|\/)openapi\.json$/,
 ]
-const generatedMarker = '-- drizzle-kit generated'
+const migrations = 'packages/db/src/sql/migrations/'
+/** drizzle-kit writes no header of its own except into the files meant for hand-written SQL. */
+const customHeader = '-- Custom SQL migration file'
 
 export interface Commit {
   subject: string
@@ -16,6 +18,9 @@ export interface Commit {
   rootIdentity: string
   changes: { file: string; lines: number; generated: boolean }[]
 }
+
+export const isGeneratedMigration = (file: string, content: string): boolean =>
+  file.startsWith(migrations) && !content.startsWith(customHeader)
 
 export function checkCommit(commit: Commit): string[] {
   const errors: string[] = []
@@ -46,8 +51,7 @@ export function readHeadCommit(root: string): Commit {
     .map((line) => {
       const [added, removed, file = ''] = line.split('\t')
       const generated =
-        file.startsWith('packages/db/src/sql/migrations/') &&
-        git(root, ['show', `HEAD:${file}`]).startsWith(generatedMarker)
+        file.startsWith(migrations) && isGeneratedMigration(file, git(root, ['show', `HEAD:${file}`]))
       return { file, lines: (Number(added) || 0) + (Number(removed) || 0), generated }
     })
   return {

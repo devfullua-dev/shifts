@@ -8,7 +8,17 @@
   "dependencies": {
     "@shifts/contracts": "workspace:*",
     "@shifts/domain": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "ioredis": "6.1.1",
+    "pg": "8.23.1",
     "pino": "10.4.0",
     "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@testcontainers/postgresql": "12.2.3",
+    "@testcontainers/redis": "12.2.3",
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11",
+    "testcontainers": "12.2.3"
   }
 }

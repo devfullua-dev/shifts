@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkCommit, type Commit } from './commits.ts'
+import { checkCommit, isGeneratedMigration, type Commit } from './commits.ts'
 
 const identity = 'a <a@localhost>|a <a@localhost>'
 const commit = (patch: Partial<Commit>): Commit => ({
@@ -27,6 +27,13 @@ describe('commit checks', () => {
     expect(checkCommit(commit({ changes }))).toEqual(['commit changes 501 lines, limit 500'])
     const generated = [{ file: 'm.sql', lines: 900, generated: true }]
     expect(checkCommit(commit({ changes: generated }))).toEqual([])
+  })
+
+  it('counts hand-written migrations and not the ones drizzle-kit generated', () => {
+    const file = 'packages/db/src/sql/migrations/0001_x.sql'
+    expect(isGeneratedMigration(file, 'CREATE TABLE "a" ();')).toBe(true)
+    expect(isGeneratedMigration(file, '-- Custom SQL migration file, put your code below! --')).toBe(false)
+    expect(isGeneratedMigration('packages/db/src/sql/lock.sql', 'SELECT 1')).toBe(false)
   })
 
   it('requires the author of the first commit', () => {
