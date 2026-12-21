@@ -1,12 +1,21 @@
 import { Controller, Inject } from '@nestjs/common'
 import { apiRoutes, type RouteInput } from '@shifts/contracts'
-import { employeePoints, swaps, users, type Database, type Transaction } from '@shifts/db'
+import {
+  employeePoints,
+  shifts,
+  swaps,
+  users,
+  type Database,
+  type Transaction,
+} from '@shifts/db'
 import { and, asc, eq, inArray, isNull, ne, or } from 'drizzle-orm'
 import { CurrentUser } from '../auth/auth-guard.js'
 import type { SessionUser } from '../auth/session.js'
 import { Endpoint, IdempotencyKey, Input } from '../http/endpoint.js'
 import { managedPoint } from '../manager/week-data.js'
 import { depsToken, nowOf, type Deps } from '../shared/deps.js'
+import { fittingShifts } from '../shared/fit.js'
+import { loadRulebook, loadShifts } from '../shared/load.js'
 import { once } from '../shared/once.js'
 import { acceptSwap, cancelSwap, decideSwap, offerSwap } from './change.js'
 import { viewSwaps } from './views.js'
@@ -50,14 +59,40 @@ export class SwapsController {
     const { db } = this.deps
     const colleagues = await colleaguesOf(db, user.id)
     const around = colleagues.map((item) => item.id)
-    const toEverybody = and(
-      isNull(swaps.toEmployeeId),
-      eq(swaps.status, 'offered'),
-      inArray(swaps.fromEmployeeId, around.length > 0 ? around : [user.id]),
-      ne(swaps.fromEmployeeId, user.id),
+    const offered = await db
+      .select({ id: swaps.id, shiftId: swaps.shiftId })
+      .from(swaps)
+      .where(
+        and(
+          isNull(swaps.toEmployeeId),
+          eq(swaps.status, 'offered'),
+          inArray(swaps.fromEmployeeId, around.length > 0 ? around : [user.id]),
+          ne(swaps.fromEmployeeId, user.id),
+        ),
+      )
+    // Like a free shift, an offer to everybody is shown to those who could take it.
+    const fits = new Set(
+      offered.length > 0
+        ? await fittingShifts(
+            db,
+            user.id,
+            await loadShifts(
+              db,
+              inArray(
+                shifts.id,
+                offered.map((row) => row.shiftId),
+              ),
+            ),
+            await loadRulebook(db),
+          )
+        : [],
     )
+    const takeable = offered.filter((row) => fits.has(row.shiftId)).map((row) => row.id)
     return {
-      incoming: await viewSwaps(db, or(eq(swaps.toEmployeeId, user.id), toEverybody)),
+      incoming: await viewSwaps(
+        db,
+        or(eq(swaps.toEmployeeId, user.id), takeable.length > 0 ? inArray(swaps.id, takeable) : undefined),
+      ),
       outgoing: await viewSwaps(db, eq(swaps.fromEmployeeId, user.id)),
       colleagues,
     }
