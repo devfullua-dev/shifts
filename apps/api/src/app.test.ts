@@ -41,7 +41,7 @@ let url = ''
 
 beforeAll(async () => {
   // Nothing here reads the database, so the pool never connects.
-  const { db } = createDatabase('postgres://nobody@127.0.0.1:1/none')
+  const { db } = createDatabase('postgres://nobody@127.0.0.1:1/none', () => undefined)
   app = await createApp({ logger, db, clock: systemClock, jobs: { notifyFreeShifts: () => undefined }, controllers: [ProbeController] })
   await app.listen(0, '127.0.0.1')
   url = await app.getUrl()

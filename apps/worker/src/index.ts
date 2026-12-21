@@ -6,7 +6,9 @@ import { startWorker } from './jobs/start-worker.js'
 
 const config = loadConfig()
 const logger = createLogger({ service: 'worker', level: config.LOG_LEVEL })
-const database = createDatabase(config.DATABASE_URL)
+const database = createDatabase(config.DATABASE_URL, (error) =>
+  logger.warn({ error: describeError(error) }, 'database'),
+)
 const redis = createWorkerRedis(config.REDIS_URL, (error) => {
   logger.error({ error: describeError(error) }, 'redis error')
 })

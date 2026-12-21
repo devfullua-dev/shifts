@@ -17,10 +17,13 @@ export async function createTestDatabase() {
   const name = `test_${randomUUID().replaceAll('-', '')}`
   await createDatabaseNamed(adminUrl, name, templateDatabase)
   const url = urlOf(adminUrl, name)
-  const database = createDatabase(url)
+  // A server that goes away while a test runs shows up as an error of the pool, kept for the test.
+  const poolErrors: Error[] = []
+  const database = createDatabase(url, (error) => poolErrors.push(error))
   return {
     ...database,
     url,
+    poolErrors,
     drop: async () => {
       await database.close()
       await dropDatabaseNamed(adminUrl, name)

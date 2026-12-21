@@ -15,7 +15,9 @@ export async function setup(project: TestProject): Promise<() => Promise<void>> 
   ])
   const adminUrl = postgres.getConnectionUri()
   await createDatabaseNamed(adminUrl, templateDatabase)
-  const template = createDatabase(urlOf(adminUrl, templateDatabase))
+  const template = createDatabase(urlOf(adminUrl, templateDatabase), (error) => {
+    throw error
+  })
   await migrateDatabase(template.db)
   await template.close()
   project.provide('postgresUrl', adminUrl)

@@ -12,6 +12,10 @@ import { createDatabaseNamed, dropDatabaseNamed } from './sql/test-database.js'
 import './testing/index.js'
 import { urlOf } from './testing/url.js'
 
+const rethrow = (error: Error): never => {
+  throw error
+}
+
 const journalSchema = z.looseObject({ entries: z.array(z.looseObject({ idx: z.int() })) })
 
 describe('migrations', () => {
@@ -19,7 +23,7 @@ describe('migrations', () => {
     const adminUrl = inject('postgresUrl')
     const name = `empty_${randomUUID().replaceAll('-', '')}`
     await createDatabaseNamed(adminUrl, name)
-    const copies = [1, 2, 3, 4].map(() => createDatabase(urlOf(adminUrl, name)))
+    const copies = [1, 2, 3, 4].map(() => createDatabase(urlOf(adminUrl, name), rethrow))
     try {
       await Promise.all(copies.map((copy) => migrateDatabase(copy.db)))
       expect(await loadRules(copies[0]!.db)).toHaveLength(26)
@@ -40,7 +44,7 @@ describe('migrations', () => {
     const entries = journal.entries.filter((entry) => entry.idx <= 4)
     writeFileSync(journalFile, JSON.stringify({ ...journal, entries }))
     await createDatabaseNamed(adminUrl, name)
-    const database = createDatabase(urlOf(adminUrl, name))
+    const database = createDatabase(urlOf(adminUrl, name), rethrow)
     try {
       await migrate(database.db, { migrationsFolder: stageOne })
       await migrateDatabase(database.db)

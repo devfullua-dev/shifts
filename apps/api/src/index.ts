@@ -5,7 +5,9 @@ import { startJobs } from './jobs/queue.js'
 
 const config = loadConfig()
 const logger = createLogger({ service: 'api', level: config.LOG_LEVEL })
-const { db } = createDatabase(config.DATABASE_URL)
+const { db } = createDatabase(config.DATABASE_URL, (error) =>
+  logger.warn({ err: error }, 'database'),
+)
 const jobs = startJobs(config.REDIS_URL, logger)
 const redis = createRedis(config.REDIS_URL, (error) => logger.warn({ err: error }, 'redis'))
 const cache = createCache(redis, (error) => logger.warn({ err: error }, 'cache'))
