@@ -12,7 +12,7 @@ import { anchorWeek, planSchedule, seedLeaves, seedUnavailability } from './sche
 
 export { anchorWeek }
 
-const asked = Date.parse('2026-12-18T09:00:00Z')
+const seedRequestedAt = Date.parse('2026-12-18T09:00:00Z')
 
 async function insertPeople(tx: Transaction) {
   await tx.insert(t.points).values(seedPoints.map((point) => ({ id: pointId(point.code), ...point })))
@@ -60,9 +60,9 @@ async function insertPeople(tx: Transaction) {
       fromDate: from,
       toDate: to,
       status,
-      requestedAt: asked,
+      requestedAt: seedRequestedAt,
       decidedBy: status === 'approved' ? seedId('staff:Ірина Мельник') : null,
-      decidedAt: status === 'approved' ? asked : null,
+      decidedAt: status === 'approved' ? seedRequestedAt : null,
     })),
   )
 }
@@ -92,7 +92,7 @@ async function insertSchedule(tx: Transaction) {
               employeeId: shift.employeeId,
               startsAt: shift.start,
               endsAt: shift.end,
-              assignedAt: shift.publishedAt ?? asked,
+              assignedAt: shift.publishedAt ?? seedRequestedAt,
             },
           ]
         : [],

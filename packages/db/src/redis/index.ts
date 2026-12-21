@@ -2,12 +2,13 @@
  * The only module that talks to Redis. Nothing here is a source of truth: after `FLUSHALL` or
  * during an outage everything is rebuilt from PostgreSQL.
  */
+import { jobQueuePrefix } from '@shifts/contracts'
 import { Redis, type RedisOptions } from 'ioredis'
 import type { z } from 'zod'
 
 export const cachePrefix = 'shifts:cache:'
 /** BullMQ appends `:<queue>:...`, so queue keys stay under `shifts:bull:`. */
-export const queuePrefix = 'shifts:bull'
+export const queuePrefix = jobQueuePrefix
 
 export type OnRedisError = (error: Error) => void
 type Limits = Pick<RedisOptions, 'maxRetriesPerRequest' | 'commandTimeout'>
