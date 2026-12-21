@@ -2,4 +2,5 @@ export { createDatabase, migrateDatabase, type Database, type Executor, type Tra
 export { fixedClock, systemClock, type Clock } from './clock.js'
 export { backendEnvShape, parseEnv } from './env.js'
 export { createLogger, currentRequestId, withRequestId, type LoggerOptions } from './logger.js'
+export * from './redis/index.js'
 export * from './schema.js'
