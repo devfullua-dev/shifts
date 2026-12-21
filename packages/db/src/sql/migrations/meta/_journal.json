@@ -15,6 +15,20 @@
       "when": 1797851184264,
       "tag": "0001_timesheet-and-pay",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797851420125,
+      "tag": "0002_protections",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797851428488,
+      "tag": "0003_stage-one-rules",
+      "breakpoints": true
     }
   ]
 }
