@@ -1,5 +1,5 @@
 import type { TimeOffView } from '@shifts/contracts'
-import { assignments, shifts, timeOff, users, weeks, type Executor } from '@shifts/db'
+import { assignments, punches, shifts, timeOff, users, weeks, type Executor } from '@shifts/db'
 import { lockScheduleRows } from '@shifts/db'
 import type { Transaction } from '@shifts/db'
 import { addDays, checkSchedule, dayStart } from '@shifts/domain'
@@ -74,7 +74,23 @@ async function release(change: Change, employeeId: string, from: string, to: str
       .filter((item) => item.code === 'unavailable_leave')
       .map((item) => item.shiftId),
   )
-  const candidates = person.shifts.filter((shift) => overlapping.has(shift.id) && shift.end > now)
+  const ahead = person.shifts.filter((shift) => overlapping.has(shift.id) && shift.end > now)
+  // Worked time hangs on the shift: one with a punch stays, as when a manager removes a shift.
+  const punched = ahead.length
+    ? await tx
+        .select({ shiftId: punches.shiftId })
+        .from(punches)
+        .where(
+          and(
+            inArray(
+              punches.shiftId,
+              ahead.map((shift) => shift.id),
+            ),
+            eq(punches.employeeId, employeeId),
+          ),
+        )
+    : []
+  const candidates = ahead.filter((shift) => !punched.some((row) => row.shiftId === shift.id))
   if (candidates.length === 0) return
   const published = await tx
     .select({ id: shifts.id, weekId: weeks.id })
