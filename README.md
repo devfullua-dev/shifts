@@ -76,6 +76,12 @@ pnpm e2e
    docker compose logs | Select-String "<request_id>"
    ```
 
+3. Сповіщення, які породив запит (обом учасникам обміну):
+
+   ```powershell
+   docker compose exec postgres psql -U shifts -c "select kind, user_id from notifications where request_id = '<request_id>'"
+   ```
+
 ## Без Redis
 
 Redis — лише кеш і черга задач; усе джерело правди в PostgreSQL.
