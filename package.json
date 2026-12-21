@@ -15,6 +15,7 @@
     "lint": "eslint . --max-warnings 0",
     "mutation": "tsc -b packages/contracts && stryker run",
     "db:generate": "tsc -b packages/contracts && pnpm --filter @shifts/db exec drizzle-kit generate --dialect postgresql --schema ./src/schema --out ./src/sql/migrations --casing snake_case",
+    "upgrade-check": "node scripts/upgrade-check.ts",
     "e2e": "docker compose -p shifts-e2e down --volumes && docker compose -p shifts-e2e up --build --detach --wait && playwright test -c e2e/playwright.config.ts"
   },
   "devDependencies": {
