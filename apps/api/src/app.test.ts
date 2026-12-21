@@ -97,12 +97,12 @@ describe('api shell', () => {
   })
 
   it('turns an answer outside its contract into 500 and logs it without the address', async () => {
-    const response = await fetch(`${url}/broken?pin=1234`)
+    const response = await fetch(`${url}/broken?pin=secret-in-address`)
     expect(response.status).toBe(500)
     expect((await problemOf(response)).type).toBe('urn:shifts:problem:internal')
     const log = lines.join('')
     expect(log).toContain('response does not match its contract')
-    expect(log).not.toContain('1234')
+    expect(log).not.toContain('secret-in-address')
     expect(log).not.toContain('leak')
   })
 })
