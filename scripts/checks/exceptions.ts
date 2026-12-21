@@ -5,6 +5,7 @@ export const defaultExportFiles = [
   'eslint.config.js',
   'vitest.config.ts',
   'vitest.mutation.config.ts',
+  'vitest.timing.config.ts',
   'e2e/playwright.config.ts',
   'e2e/support/server-errors.ts',
   'apps/web/next.config.ts',

@@ -8,7 +8,7 @@ Testcontainers і Stryker транзитивно тягнуть окремі п�
 
 ## Решение
 
-- Експорт за замовчуванням дозволений також у `vitest.config.ts`, `vitest.mutation.config.ts` та `eslint.config.js`.
+- Експорт за замовчуванням дозволений також у `vitest.config.ts`, `vitest.mutation.config.ts`, `vitest.timing.config.ts`, `eslint.config.js`, `e2e/playwright.config.ts` та `e2e/support/server-errors.ts` (Playwright вимагає його для конфігурації й для підключення перевірки 5xx).
 - Заборонені прямі й транзитивні `lodash` та `lodash-es`; пакети виду `lodash.<метод>`
   допускаються лише як транзитивні. Пряма залежність від них не додається.
 

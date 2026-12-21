@@ -7,6 +7,8 @@ export default defineConfig({
     // Database and git tests are slow on a busy machine; speed requirements set their own limit.
     testTimeout: 30_000,
     include: ['scripts/**/*.test.ts', 'packages/*/src/**/*.test.ts', 'apps/*/src/**/*.test.ts'],
+    // The time limit of filling a draft is measured alone, by `vitest.timing.config.ts`.
+    exclude: ['**/fill-timing.test.ts', '**/node_modules/**'],
     coverage: {
       include: ['packages/domain/src/**/*.ts'],
       exclude: ['**/*.test.ts'],

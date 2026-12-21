@@ -10,7 +10,7 @@
     "typecheck": "tsc -b && tsc -p apps/web && tsc -p scripts && tsc -p e2e",
     "check": "node scripts/checks/run.ts",
     "openapi": "tsc -b packages/contracts && node scripts/write-openapi.ts",
-    "test": "vitest run --coverage",
+    "test": "vitest run --coverage && vitest run --config vitest.timing.config.ts",
     "verify": "pnpm typecheck && pnpm lint && pnpm check && pnpm test",
     "lint": "eslint . --max-warnings 0",
     "mutation": "tsc -b packages/contracts && stryker run",

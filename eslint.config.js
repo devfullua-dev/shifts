@@ -47,7 +47,12 @@ export default tseslint.config(
   {
     languageOptions: {
       parserOptions: {
-        projectService: { allowDefaultProject: ['vitest.config.ts', 'vitest.mutation.config.ts', 'eslint.config.js'] },
+        projectService: { allowDefaultProject: [
+          'vitest.config.ts',
+          'vitest.mutation.config.ts',
+          'vitest.timing.config.ts',
+          'eslint.config.js',
+        ] },
         tsconfigRootDir: import.meta.dirname,
       },
     },

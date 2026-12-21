@@ -6,5 +6,5 @@
     "erasableSyntaxOnly": true,
     "types": ["node"]
   },
-  "include": ["**/*.ts", "../vitest.config.ts", "../vitest.mutation.config.ts"]
+  "include": ["**/*.ts", "../vitest.config.ts", "../vitest.mutation.config.ts", "../vitest.timing.config.ts"]
 }
