@@ -5,6 +5,7 @@ import { Flash, type Search } from '@/components/flash'
 import { Form } from '@/components/form'
 import { NamedButton } from '@/components/named-button'
 import { shiftText } from '@/components/shift-line'
+import { todayIn } from '@/clock'
 import { formatDay, formatInstant } from '@/dates'
 import { getT } from '@/i18n'
 import { read } from '@/read'
@@ -33,6 +34,10 @@ export default async function Schedule({ searchParams }: { searchParams: Search 
       .map((swap) => swap.shift.id),
   )
 
+  // Past shifts cannot be traded; today's ones are left to the API to judge.
+  const today = todayIn(zone)
+  const ahead = mine.shifts.filter((shift) => shift.date >= today)
+
   const swapItem = (swap: SwapView, incoming: boolean) => (
     <li key={swap.id}>
       <p id={`swap-${swap.id}`}>
@@ -58,7 +63,7 @@ export default async function Schedule({ searchParams }: { searchParams: Search 
         >
           <Field name="returnShiftId" label={t('swap.returnShift')}>
             <option value="">{t('swap.nothing')}</option>
-            {mine.shifts.map((shift) => (
+            {ahead.map((shift) => (
               <option key={shift.id} value={shift.id}>
                 {text(shift)}
               </option>
@@ -99,7 +104,7 @@ export default async function Schedule({ searchParams }: { searchParams: Search 
         {mine.shifts.map((shift) => (
           <li key={shift.id}>
             <p id={`mine-${shift.id}`}>{text(shift)}</p>
-            {!offered.has(shift.id) && (
+            {shift.date >= today && !offered.has(shift.id) && (
               <Form
                 target={{
                   form: 'offerSwap',
