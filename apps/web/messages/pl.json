@@ -154,5 +154,43 @@
     "swaps": "Zamiany",
     "approve": "Zatwierdź",
     "reject": "Odrzuć"
+  },
+  "timesheet": {
+    "show": "Pokaż",
+    "badRange": "Błędny zakres dat",
+    "late": "Spóźnienie",
+    "noShow": "Nieobecność",
+    "needsReview": "Wymaga sprawdzenia",
+    "earlyApproved": "Wcześniejsze przyjście zatwierdzone",
+    "source": {
+      "kiosk": "tablet",
+      "auto": "automatycznie",
+      "correction": "korekta"
+    },
+    "correct": "Popraw",
+    "punch": "Odbicie",
+    "reason": "Powód",
+    "save": "Dodaj korektę",
+    "earlyReason": "Powód wcześniejszego przyjścia",
+    "approveEarly": "Zatwierdź wcześniejsze przyjście"
+  },
+  "payroll": {
+    "status": {
+      "open": "Otwarty",
+      "closed": "Zamknięty"
+    },
+    "csv": "Pobierz CSV",
+    "close": "Zamknij okres",
+    "line": "Pozycja",
+    "hours": "Godziny",
+    "amount": "Kwota",
+    "total": "Razem",
+    "category": {
+      "base": "Podstawa",
+      "night": "Nocne",
+      "holiday": "Świąteczne",
+      "overtime": "Nadgodziny",
+      "correction": "Korekta"
+    }
   }
 }

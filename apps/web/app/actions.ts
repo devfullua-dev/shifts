@@ -43,13 +43,16 @@ async function keepSession(name: FormName, answer: Answer<unknown>): Promise<voi
   if (token) jar.set(sessionCookie, token, { ...cookieOptions, maxAge: monthSeconds })
 }
 
+const withQuery = (path: string, query: string): string =>
+  `${path}${path.includes('?') ? '&' : '?'}${query}`
+
 /** Where a successful form leads, if it does not stay. */
 function nextPage(target: Target, answer: Answer<unknown>): string | undefined {
   if (target.form === 'signOut') return '/'
   if (target.form === 'signIn' && answer.ok) {
     return homeOf(answer.data as Parameters<typeof homeOf>[0])
   }
-  return target.back ? `${target.back}?done=${target.form}` : undefined
+  return target.back ? withQuery(target.back, `done=${target.form}`) : undefined
 }
 
 async function doneText(target: Target, data: unknown): Promise<string | null> {
@@ -89,7 +92,7 @@ export async function runForm(
     const codes: ViolationCode[] = violations.map((violation) => violation.code)
     if (target.refusalsThere && target.back && code !== 'unavailable') {
       const list = [...new Set(codes)].join(',')
-      redirect(`${target.back}?error=${code}${list && `&v=${list}`}`)
+      redirect(withQuery(target.back, `error=${code}${list && `&v=${list}`}`))
     }
     const locale = await currentLocale()
     const zone = target.zone ?? 'Europe/Kyiv'

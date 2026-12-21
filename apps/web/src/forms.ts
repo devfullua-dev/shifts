@@ -30,6 +30,19 @@ export const forms = {
   confirmOvertime: { route: 'confirmOvertime', fields: { employeeId: 'text', confirmed: 'boolean' } },
   decideSwap: { route: 'decideSwap', fields: { approve: 'boolean' } },
   decideTimeOff: { route: 'decideTimeOff', fields: { approve: 'boolean' } },
+  correctAttendance: {
+    route: 'correctAttendance',
+    fields: {
+      kind: 'text',
+      shiftId: 'text',
+      employeeId: 'text',
+      reason: 'text',
+      punch: 'text',
+      date: 'text',
+      time: 'text',
+    },
+  },
+  closePeriod: { route: 'closePeriod', fields: {} },
 } satisfies Record<string, FormSpec>
 
 export type FormName = keyof typeof forms
