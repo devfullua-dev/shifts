@@ -9,8 +9,8 @@ async function rulesFor(filePath: string, code: string): Promise<string[]> {
 }
 
 // Banned constructs are assembled so that the raw text scan does not flag this file.
-const [only, now, env, anyType, date, exportDefault] = [
-  'only', 'now', 'env', 'any', 'Date', 'default',
+const [only, skip, now, env, anyType, date, exportDefault] = [
+  'only', 'skip', 'now', 'env', 'any', 'Date', 'default',
 ]
 
 const domain = 'packages/domain/src/index.ts'
@@ -33,6 +33,9 @@ describe('lint boundaries and bans', { timeout: 60_000 }, () => {
     [api, `export const a: ${anyType} = 1`, '@typescript-eslint/no-explicit-any'],
     [api, `export ${exportDefault} 1`, 'import-x/no-default-export'],
     [api, `import { it } from 'vitest'\nit.${only}('x', () => {})`, 'no-restricted-syntax'],
+    [api, `import { it } from 'vitest'\nit.concurrent.${skip}('x', () => {})`, 'no-restricted-syntax'],
+    [api, `import { describe } from 'vitest'\ndescribe.sequential.${only}('x', () => {})`, 'no-restricted-syntax'],
+    [api, `import { test } from 'vitest'\ntest.describe.serial.${only}('x', () => {})`, 'no-restricted-syntax'],
   ])('%s rejects %s', async (filePath, code, rule) => {
     expect(await rulesFor(filePath, code)).toContain(rule)
   })

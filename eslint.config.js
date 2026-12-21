@@ -17,10 +17,13 @@ const clockSyntax = [
 ]
 
 const skippedTests = '/^(skip|skipIf|runIf|only|todo|fixme)$/'
+const testRoot = 'Identifier[name=/^(it|test|describe|suite)$/]'
 const testSyntax = [
-  `MemberExpression[object.name=/^(it|test|describe|suite)$/][property.name=${skippedTests}]`,
-  `MemberExpression[object.object.name='test'][property.name=${skippedTests}]`,
-].map((selector) => ({ selector, message: 'Skipped or focused tests are forbidden.' }))
+  {
+    selector: `MemberExpression[property.name=${skippedTests}]:has(${testRoot})`,
+    message: 'Skipped or focused tests are forbidden.',
+  },
+]
 
 const clockProperty = { object: 'Date', property: 'now', message: 'Use the clock module.' }
 const envProperty = { object: 'process', property: 'env', message: 'Use the config module.' }
