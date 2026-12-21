@@ -1,5 +1,5 @@
 import { apiRoutes, type WeekView } from '@shifts/contracts'
-import { demandTemplates, notifications } from '@shifts/db'
+import { demandTemplates, notifications, freeShiftNotices } from '@shifts/db'
 import { randomUUID } from 'node:crypto'
 import { eq } from 'drizzle-orm'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
@@ -77,6 +77,15 @@ describe('the week of a point', () => {
       'schedule_changed',
       'schedule_published',
     ])
+  })
+
+  it('adds a job with the request id only for a request that released shifts', async () => {
+    const body = { ...shift('08:00', '16:00', null), date: '2026-12-31' }
+    await api.call(apiRoutes.createShift, { params: week(), body, cookie })
+    const released = await api.db.select().from(freeShiftNotices)
+    const ids = new Set(released.map((row) => row.requestId))
+    expect(ids.size).toBeGreaterThan(0)
+    expect(new Set(api.jobRequests)).toEqual(ids)
   })
 
   it('does not show another point to a manager', async () => {

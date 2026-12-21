@@ -35,6 +35,8 @@ export interface TestApi {
   setTime: (value: string) => void
   signIn: (userId: string) => Promise<string>
   stop: () => Promise<void>
+  /** Request ids of the free-shift jobs the API asked for. */
+  jobRequests: string[]
 }
 
 /** A real API over its own database of a real PostgreSQL with a clock the test sets. Any 5xx fails the test. */
@@ -48,7 +50,9 @@ export async function startApi(startAt: string): Promise<TestApi> {
     { service: 'api', level: 'error' },
     { write: (line) => errors.push(line) },
   )
-  const app: INestApplication = await createApp({ db, clock, logger })
+  const jobRequests: string[] = []
+  const jobs = { notifyFreeShifts: (requestId: string) => void jobRequests.push(requestId) }
+  const app: INestApplication = await createApp({ db, clock, logger, jobs })
   await app.listen(0, '127.0.0.1')
   const url = await app.getUrl()
 
@@ -79,6 +83,7 @@ export async function startApi(startAt: string): Promise<TestApi> {
   return {
     db,
     call,
+    jobRequests,
     setTime: (value: string) => {
       time = Date.parse(value)
     },

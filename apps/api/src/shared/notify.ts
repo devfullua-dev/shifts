@@ -10,6 +10,7 @@ import {
 import type { Rulebook, Shift } from '@shifts/domain'
 import { eq, inArray } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
+import type { Deps } from './deps.js'
 import { brokenBy, loadPeople } from './load.js'
 
 export interface Notice {
@@ -48,6 +49,20 @@ export async function notifyManagers(
       dedupeKey: `${notice.dedupeKey}:${id}`,
     })),
   )
+}
+
+/**
+ * Called after the commit: a request that released shifts adds the job that tells about them,
+ * so its `requestId` reaches the worker.
+ */
+export async function spawnFreeShiftsJob({ db, jobs }: Deps): Promise<void> {
+  const requestId = currentRequestId()
+  const [released] = await db
+    .select({ id: freeShiftNotices.id })
+    .from(freeShiftNotices)
+    .where(eq(freeShiftNotices.requestId, requestId))
+    .limit(1)
+  if (released) jobs.notifyFreeShifts(requestId)
 }
 
 /** Queues released shifts for everyone who may take them; the worker groups them. */

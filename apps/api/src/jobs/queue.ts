@@ -11,8 +11,9 @@ import type { Logger } from 'pino'
 import { describeError } from '../http/problem-filter.js'
 
 /**
- * The only producer of jobs (ADR 0008). The worker's jobs are sweeps over PostgreSQL, so `api`
- * only keeps their schedules alive: `FLUSHALL` removes them, and no request waits for Redis.
+ * The only producer of jobs (ADR 0008). The worker's jobs are sweeps over PostgreSQL: `api`
+ * keeps their schedules alive, since `FLUSHALL` removes them, and adds a run for a request that
+ * released shifts. No request waits for Redis.
  */
 export function startJobs(redisUrl: string, logger: Logger, refreshMs = schedulerRefreshMs) {
   const report = (error: unknown) =>
@@ -34,9 +35,16 @@ export function startJobs(redisUrl: string, logger: Logger, refreshMs = schedule
   void schedule()
   const timer = setInterval(() => void schedule(), refreshMs)
 
-  return async (): Promise<void> => {
-    clearInterval(timer)
-    redis.disconnect()
-    await queue.close().catch(report)
+  return {
+    notifyFreeShifts(requestId: string): void {
+      const name = 'notify-free-shifts'
+      const data = jobDataSchemas[name].parse({ requestId })
+      void queue.add(name, data, jobOptions).catch(report)
+    },
+    async stop(): Promise<void> {
+      clearInterval(timer)
+      redis.disconnect()
+      await queue.close().catch(report)
+    },
   }
 }

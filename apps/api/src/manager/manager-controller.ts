@@ -6,6 +6,7 @@ import { CurrentUser } from '../auth/auth-guard.js'
 import type { SessionUser } from '../auth/session.js'
 import { Endpoint, IdempotencyKey, Input } from '../http/endpoint.js'
 import { depsToken, nowOf, type Deps } from '../shared/deps.js'
+import { spawnFreeShiftsJob } from '../shared/notify.js'
 import { once } from '../shared/once.js'
 import { isoOf, viewShifts } from '../shared/views.js'
 import { confirmOvertime, fillWeek, publishWeek } from './publish.js'
@@ -26,14 +27,16 @@ export class ManagerController {
   constructor(@Inject(depsToken) private readonly deps: Deps) {}
 
   /** Every change of a manager: own point, one transaction, once per key. */
-  private change<T>(request: Request, run: (change: Change) => Promise<T>): Promise<T> {
+  private async change<T>(request: Request, run: (change: Change) => Promise<T>): Promise<T> {
     const { user, pointId, key, route, input } = request
     const now = nowOf(this.deps)
     const attempt = { userId: user.id, key, route, input, now }
-    return once(this.deps.db, attempt, async (tx: Transaction) => {
+    const result = await once(this.deps.db, attempt, async (tx: Transaction) => {
       const point = await managedPoint(tx, user, pointId)
       return run({ tx, user, point, now })
     })
+    await spawnFreeShiftsJob(this.deps)
+    return result
   }
 
   @Endpoint(apiRoutes.getWeek)

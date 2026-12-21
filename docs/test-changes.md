@@ -7,3 +7,4 @@
 | `fills a week with %i people within two seconds` (`fill-draft.test.ts`) | у файлі тестів поведінки | той самий тест і ті самі очікування у `fill-timing.test.ts` | інструментування Stryker спотворює ліміт часу |
 | `moves only when a whole number of milliseconds is configured` (`runtime.test.ts`) | перевіряв `offsetClock` і `TEST_CLOCK_OFFSET_MS` | тест видалено | тестовий годинник прибрано: e2e обходяться без нього |
 | `turns an answer outside its contract into 500 and logs it without the address` (`app.test.ts`) | у лозі немає `1234` | у лозі немає `secret-in-address` | `1234` випадково траплявся у `requestId` і валив тест |
+| `does not fail while Redis is away` (`queue.test.ts`) | `stop()` завершується | `jobs.stop()` завершується, а постановка задачі не кидає | `startJobs` повертає об’єкт із постановкою задачі |
