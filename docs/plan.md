@@ -73,4 +73,22 @@
 1. **CSR суперечить ТЗ:** дані сторінок читаються в Server Components, завантаження через `useEffect` заборонені, форми (крім сітки) і e2e працюють без JavaScript. Чистий CSR без JS показує порожню сторінку. Пропоную таблицю вище.
 2. **Офлайн-планшет:** час відмітки — тільки серверний, тому відмітки офлайн не приймаються й не ставляться в чергу.
 3. **Автор комітів:** ТЗ вимагає одного автора, тому без `Co-Authored-By`. Вирішено: один автор із глобального git-конфігу, на всю історію.
-4. **Середовище:** Docker daemon не запущений (без нього не пройде `verify`). Проєкт лежить в OneDrive: синхронізація `node_modules` часто дає помилки pnpm; краще перенести, наприклад у `C:\dev\shifts`.
+4. **Середовище:** Docker daemon не запущений (без нього не пройде `verify`). Проєкт лежить в OneDrive: синхронізація `node_modules` часто дає помилки pnpm; краще перенести, наприклад у `C:\dev\shifts`.### 1.1 Каркас і `verify` — виконано
+
+**Мета:** репозиторій, у якому кожна угода перевіряється автоматично.
+
+- [x] Лише `apps/{web,api,worker}`, `packages/{contracts,domain,db}`; точні версії, `packageManager`, `engines`, один lockfile
+- [x] ESLint: `web` не бачить `db` і `domain`; `api` і `worker` — одне одного; `domain` — лише `contracts` і бібліотеки дат
+- [x] Заборони: `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `any`, `.skip/.only/.todo`, `test.fixme`, `new Date()`/`Date.now()` поза годинником, `process.env` поза конфігом
+- [x] Файли kebab-case (виняток — `README.md`, `Dockerfile`), default export лише там, де вимагають Next.js або інструменти (ADR 0001)
+- [x] `pnpm verify`: typecheck, lint, версії, файли, `test-changes.md`, тести
+- [ ] `verify`: OpenAPI (1.4), міграції (1.3), `uk`/`pl` (1.6) — разом з артефактами
+- [ ] `verify` до 6 хвилин на 4 ядрах і 8 ГБ (зараз секунди; заміряти в 1.7)
+- [x] Конфіг `api` і `worker` через Zod при старті, повний `.env.example`, pino JSON з `requestId`
+- [ ] Конфіг `web` (1.6), передавання `requestId` web → api → задачі (1.4–1.6)
+
+**Створені файли:** `package.json`, `pnpm-lock.yaml`, `tsconfig*.json`, `vitest.config.ts`, `eslint.config.js`, `scripts/checks/{run,repo,versions,files,test-changes}.ts` з тестами, `scripts/eslint-rules.test.ts`, `apps/*/{package.json,tsconfig.json,src}`, `packages/*/{package.json,tsconfig.json,src}`, `apps/{api,worker}/src/config.ts`, `packages/db/src/{clock,logger,env}.ts`, `.env.example`, `docs/test-changes.md`, `docs/adr/{0001,0002}-*.md`.
+
+**Перевірки (21.12.2026):** `pnpm verify` пройшов на кожному коміті в окремому чистому клоні; `api` і `worker` стартують і без змінних оточення падають з явною помилкою.
+
+
