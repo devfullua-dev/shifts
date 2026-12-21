@@ -1,5 +1,7 @@
 {
-  "app": { "name": "Zmiany" },
+  "app": {
+    "name": "Zmiany"
+  },
   "nav": {
     "label": "Menu główne",
     "schedule": "Mój grafik",
@@ -9,16 +11,35 @@
     "payroll": "Rozliczenia",
     "notifications": "Powiadomienia"
   },
-  "language": { "uk": "Українською", "pl": "Po polsku" },
-  "auth": { "title": "Logowanie", "signInAs": "Zaloguj jako {name}", "signOut": "Wyloguj" },
-  "role": { "employee": "pracownik", "manager": "kierownik", "accountant": "księgowość" },
-  "form": { "invalid": "Sprawdź to pole", "saved": "Zapisano" },
+  "language": {
+    "uk": "Українською",
+    "pl": "Po polsku"
+  },
+  "auth": {
+    "title": "Logowanie",
+    "signInAs": "Zaloguj jako {name}",
+    "signOut": "Wyloguj"
+  },
+  "role": {
+    "employee": "pracownik",
+    "manager": "kierownik",
+    "accountant": "księgowość"
+  },
+  "form": {
+    "invalid": "Sprawdź to pole",
+    "saved": "Zapisano",
+    "from": "Od daty",
+    "to": "Do daty"
+  },
   "kiosk": {
     "title": "Tablet do odbić",
     "pin": "Kod PIN",
     "in": "Wejście",
     "out": "Wyjście",
-    "done": { "in": "{name}: wejście zapisane {time}", "out": "{name}: wyjście zapisane {time}" }
+    "done": {
+      "in": "{name}: wejście zapisane {time}",
+      "out": "{name}: wyjście zapisane {time}"
+    }
   },
   "problem": {
     "validation": "Dane są wypełnione błędnie",
@@ -55,5 +76,83 @@
     "unavailable_leave": "Wolne w tym dniu",
     "minor_night": "Niepełnoletni nie mogą pracować w nocy",
     "minor_day_limit": "Niepełnoletni nie mogą pracować ponad 8 godzin na dobę"
+  },
+  "position": {
+    "barista": "barista",
+    "senior_barista": "starszy barista",
+    "cashier": "kasjer"
+  },
+  "schedule": {
+    "mine": "Moje zmiany",
+    "open": "Wolne zmiany",
+    "none": "Nic tu nie ma",
+    "claim": "Weź zmianę",
+    "urgent": "Pilne:"
+  },
+  "swap": {
+    "incoming": "Zamiany przychodzące",
+    "outgoing": "Zamiany wychodzące",
+    "colleague": "Komu oddać",
+    "anyone": "każdemu, kto może",
+    "offer": "Zaproponuj zamianę",
+    "accept": "Zgadzam się",
+    "decline": "Odmawiam",
+    "cancel": "Anuluj",
+    "returnShift": "Zmiana w zamian",
+    "nothing": "bez zmiany w zamian",
+    "inReturn": "w zamian",
+    "expires": "Ważna do",
+    "status": {
+      "offered": "Zaproponowana",
+      "accepted": "Czeka na kierownika",
+      "approved": "Zatwierdzona",
+      "rejected": "Odrzucona przez kierownika",
+      "declined": "Kolega odmówił",
+      "cancelled": "Anulowana",
+      "expired": "Termin minął"
+    }
+  },
+  "timeOff": {
+    "title": "Wolne",
+    "request": "Poproś o wolne",
+    "status": {
+      "pending": "Czeka na decyzję",
+      "approved": "Zatwierdzone",
+      "rejected": "Odmówione"
+    }
+  },
+  "week": {
+    "position": "Stanowisko",
+    "date": "Data",
+    "start": "Początek",
+    "end": "Koniec",
+    "time": "Godziny",
+    "employee": "Pracownik",
+    "free": "Bez pracownika",
+    "refusals": "Komu i dlaczego odmówiono",
+    "edit": "Zmień",
+    "save": "Zapisz",
+    "delete": "Usuń",
+    "previous": "Poprzedni tydzień",
+    "next": "Następny tydzień",
+    "status": {
+      "draft": "Szkic",
+      "published": "Opublikowany"
+    },
+    "fill": "Uzupełnij szkic",
+    "publish": "Opublikuj",
+    "grid": "Zmiany w tygodniu",
+    "add": "Dodaj zmianę",
+    "hours": "Godziny w tygodniu / z umowy",
+    "overtimeConfirmed": "Nadgodziny potwierdzone",
+    "confirmOvertime": "Potwierdź nadgodziny",
+    "revokeOvertime": "Cofnij potwierdzenie",
+    "demand": "Zapotrzebowanie i obsada",
+    "covered": "Obsadzone / potrzebne"
+  },
+  "requests": {
+    "swaps": "Zamiany",
+    "approve": "Zatwierdź",
+    "reject": "Odrzuć"
   }
 }

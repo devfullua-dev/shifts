@@ -17,6 +17,19 @@ export const forms = {
   signOut: { route: 'signOut', fields: {} },
   setLocale: { route: 'setLocale', fields: { locale: 'text' } },
   kioskPunch: { route: 'kioskPunch', fields: { pin: 'text', punch: 'text' } },
+  claimShift: { route: 'claimShift', fields: {} },
+  offerSwap: { route: 'offerSwap', fields: { shiftId: 'text', toEmployeeId: 'optional' } },
+  acceptSwap: { route: 'acceptSwap', fields: { returnShiftId: 'optional' } },
+  cancelSwap: { route: 'cancelSwap', fields: {} },
+  requestTimeOff: { route: 'requestTimeOff', fields: { from: 'text', to: 'text' } },
+  createShift: { route: 'createShift', fields: { position: 'text', date: 'text', startTime: 'text', endTime: 'text', employeeId: 'optional' } },
+  updateShift: { route: 'updateShift', fields: { position: 'text', date: 'text', startTime: 'text', endTime: 'text', employeeId: 'optional' } },
+  deleteShift: { route: 'deleteShift', fields: {} },
+  fillWeek: { route: 'fillWeek', fields: {} },
+  publishWeek: { route: 'publishWeek', fields: {} },
+  confirmOvertime: { route: 'confirmOvertime', fields: { employeeId: 'text', confirmed: 'boolean' } },
+  decideSwap: { route: 'decideSwap', fields: { approve: 'boolean' } },
+  decideTimeOff: { route: 'decideTimeOff', fields: { approve: 'boolean' } },
 } satisfies Record<string, FormSpec>
 
 export type FormName = keyof typeof forms
