@@ -1,5 +1,6 @@
 import { checkFileNames, checkStructure, checkSuppressions } from './files.ts'
 import { listRepoFiles, readRepoFile } from './repo.ts'
+import { checkTestChanges } from './test-changes.ts'
 import {
   checkLockedPackages,
   checkLockfiles,
@@ -16,6 +17,7 @@ const errors = [
   ...checkFileNames(files),
   ...checkStructure(files),
   ...files.flatMap((file) => checkSuppressions(file, readRepoFile(root, file))),
+  ...checkTestChanges(root),
   ...checkRootManifest(readManifest('package.json')),
   ...checkLockfiles(files),
   ...checkLockedPackages(readRepoFile(root, 'pnpm-lock.yaml')),
