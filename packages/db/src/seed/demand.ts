@@ -10,12 +10,12 @@ const daily: Slot[] = [
   [13 * 60, 19 * 60, 'cashier'],
 ]
 
-/** Friday and Saturday evenings stay open late, so some paid minutes are night ones. */
+/** Two points stay open late on Fridays and Saturdays, so some paid minutes are night ones. */
 const late: Slot = [17 * 60, 23 * 60, 'barista']
 
 export const seedTemplates = seedPoints.flatMap(({ code }) =>
   [1, 2, 3, 4, 5, 6, 7].flatMap((weekday) =>
-    [...daily, ...(weekday === 5 || weekday === 6 ? [late] : [])].map(
+    [...daily, ...(code !== 'pechersk' && (weekday === 5 || weekday === 6) ? [late] : [])].map(
       ([fromMinute, toMinute, position]) => ({
         pointId: pointId(code),
         weekday,

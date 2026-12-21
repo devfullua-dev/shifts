@@ -3,6 +3,7 @@ import { createRulebook } from '@shifts/domain'
 import { eq, inArray } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { loadRules } from './load-rules.js'
 import * as t from './schema.js'
 import { createTestDatabase } from './testing/index.js'
 
@@ -191,9 +192,7 @@ describe('closed payslip', () => {
 
 describe('stage 1 rules', () => {
   it('has every kind for both countries', async () => {
-    const rulebook = createRulebook(await database.db.select().from(t.rules).then((rows) =>
-      rows.map(({ kind, country, validFrom, value }) => ({ kind, country, validFrom, value })),
-    ))
+    const rulebook = createRulebook(await loadRules(database.db))
     for (const kind of ruleKindSchema.options) {
       for (const country of countrySchema.options) {
         expect(rulebook.value(kind, country, '2026-12-21')).toEqual(expect.any(Number))
