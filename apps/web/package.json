@@ -2,7 +2,22 @@
   "name": "@shifts/web",
   "private": true,
   "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
   "dependencies": {
-    "@shifts/contracts": "workspace:*"
+    "@shifts/contracts": "workspace:*",
+    "next": "16.5.3",
+    "next-intl": "4.17.4",
+    "pino": "10.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
   }
 }

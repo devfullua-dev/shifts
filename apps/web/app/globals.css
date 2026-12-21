@@ -1,0 +1,104 @@
+:root {
+  --ink: #1a1a1a;
+  --line: #6b6b6b;
+  --accent: #14532d;
+  --bad: #9b1c1c;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+body {
+  margin: 0;
+}
+header,
+main {
+  padding: 0.75rem 1rem;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+header form,
+.inline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: end;
+}
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: var(--accent);
+}
+.field {
+  display: inline-flex;
+  flex-direction: column;
+  margin: 0 0.5rem 0.5rem 0;
+}
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+button {
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.error {
+  color: var(--bad);
+}
+.done {
+  color: var(--accent);
+  font-weight: 600;
+}
+table {
+  border-collapse: collapse;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.scroll {
+  overflow-x: auto;
+}
+.cards {
+  list-style: none;
+  padding: 0;
+}
+.cards > li {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.kiosk {
+  max-width: 24rem;
+  margin: 0 auto;
+  font-size: 1.5rem;
+}
+.kiosk .field,
+.kiosk input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.kiosk button {
+  width: 100%;
+  padding: 1.25rem;
+  margin-bottom: 0.75rem;
+}
