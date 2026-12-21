@@ -21,8 +21,18 @@ const statusOf = (error: unknown): number | undefined => {
   return typeof error.status === 'number' ? error.status : undefined
 }
 
+/** Constraints and locks of the database that a concurrent request can run into. */
+const raced = new Set(['23505', '23P01', '40001', '40P01', '23001'])
+
+const databaseCode = (error: unknown): unknown => {
+  if (!(error instanceof Error)) return undefined
+  const cause = error.cause instanceof Error ? error.cause : error
+  return 'code' in cause ? cause.code : undefined
+}
+
 const asProblem = (error: unknown): ProblemError => {
   if (error instanceof ProblemError) return error
+  if (raced.has(String(databaseCode(error)))) return new ProblemError('conflict')
   const status = statusOf(error)
   if (status === undefined || status >= 500) return new ProblemError('internal')
   return new ProblemError(byHttpStatus[status] ?? 'validation')

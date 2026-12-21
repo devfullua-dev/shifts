@@ -30,10 +30,18 @@ export const Endpoint = (route: Route): MethodDecorator =>
     SetMetadata(routeKey, route),
   )
 
-export type ContractRequest = Request & { input?: RouteInput<Route> }
+export type ContractRequest = Request & {
+  input?: RouteInput<Route>
+  idempotencyKey?: string | undefined
+}
 
 /** The parameters, query and body after the route's schemas have accepted them. */
 export const Input = createParamDecorator(
   (_: unknown, context: ExecutionContext) =>
     context.switchToHttp().getRequest<ContractRequest>().input,
+)
+
+export const IdempotencyKey = createParamDecorator(
+  (_: unknown, context: ExecutionContext) =>
+    context.switchToHttp().getRequest<ContractRequest>().idempotencyKey,
 )

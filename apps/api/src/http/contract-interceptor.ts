@@ -5,7 +5,12 @@ import {
   type ExecutionContext,
   type NestInterceptor,
 } from '@nestjs/common'
-import type { FieldError, Route } from '@shifts/contracts'
+import {
+  idempotencyKeyHeader,
+  idempotencyKeySchema,
+  type FieldError,
+  type Route,
+} from '@shifts/contracts'
 import type { Logger } from 'pino'
 import { map, type Observable } from 'rxjs'
 import type { z } from 'zod'
@@ -41,6 +46,12 @@ export class ContractInterceptor implements NestInterceptor {
       params: read(route.params, request.params, 'params', errors),
       query: read(route.query, request.query, 'query', errors),
       body: read(route.body, body, 'body', errors),
+    }
+    const key = request.headers[idempotencyKeyHeader]
+    if (route.idempotent && key !== undefined) {
+      request.idempotencyKey = read(idempotencyKeySchema, key, idempotencyKeyHeader, errors) as
+        | string
+        | undefined
     }
     if (errors.length > 0) throw new ProblemError('validation', { fields: errors })
     return next.handle().pipe(map((value) => this.answer(route, value)))
