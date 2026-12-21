@@ -39,7 +39,12 @@ async function addLateShift(grid: Page, week: string, now: number) {
       .fill(localTime(start + shiftMs))
     await grid.getByRole('combobox', { name: 'Працівник' }).selectOption({ label: person.name })
     await grid.getByRole('button', { name: 'Додати зміну' }).click()
-    if (await outcome(grid)) return { ...person, start: localTime(start), lateFrom: start + lateMs }
+    if (await outcome(grid)) {
+      const [, month, day] = localDate(start).split('-')
+      // Past weeks hold shifts at the same hour, so the row is told apart by its day too.
+      const row = new RegExp(`${day}\\.${month}, ${localTime(start)}–.*${person.name}`)
+      return { ...person, row, lateFrom: start + lateMs }
+    }
   }
   throw new Error('No barista may take a shift that has just started')
 }
@@ -163,7 +168,7 @@ test('a week is filled, published, swapped, worked and paid', async ({ browser, 
     await kiosk.getByRole('button', { name: 'Прихід' }).click()
     await expect(kiosk.getByRole('status')).toContainText(`${late.name}: прихід відмічено`)
     await open(boss, 'Табель')
-    const row = boss.getByRole('listitem', { name: new RegExp(`${late.start}–.*${late.name}`) })
+    const row = boss.getByRole('listitem', { name: late.row })
     await expect(row).toContainText('Запізнення')
   })
 
