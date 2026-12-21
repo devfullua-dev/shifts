@@ -8,4 +8,6 @@ export const defaultExportFiles = [
   'apps/web/next.config.ts',
   'apps/web/app/**/{page,layout,error,not-found,loading,manifest,default,template}.{ts,tsx}',
 ]
+export const rawSqlFiles = ['packages/db/src/sql/**']
+export const redisFiles = ['packages/db/src/redis/**']
 export const timeZoneFiles = ['packages/domain/src/time.ts', 'packages/domain/src/time.test.ts']

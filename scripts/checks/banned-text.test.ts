@@ -17,6 +17,10 @@ describe('banned text', () => {
     join('process', '.env.PORT'),
     join('export ', 'default 1'),
     join('import { TZDate } fr', "om '@date-fns/tz'"),
+    join('const q = s', 'ql`select 1`'),
+    join('s', 'ql<number>`count(*)`'),
+    join('s', "ql.raw('1')"),
+    join('import { Redis } fr', "om 'ioredis'"),
   ])('is found even inside a string literal: %s', (code) => {
     expect(checkBannedText('apps/api/src/a.ts', quoted(code))).toHaveLength(1)
   })
@@ -26,6 +30,8 @@ describe('banned text', () => {
     ['apps/api/src/config.ts', join('process', '.env')],
     ['vitest.config.ts', join('export ', 'default {}')],
     ['apps/web/app/kiosk/[point]/page.tsx', join('export ', 'default Page')],
+    ['packages/db/src/sql/lock.ts', join('s', 'ql`select 1`')],
+    ['packages/db/src/redis/index.ts', join('import { Redis } fr', "om 'ioredis'")],
     ['docs/plan.md', join('new ', 'Date()')],
   ])('respects the documented exceptions in %s', (file, code) => {
     expect(checkBannedText(file, code)).toEqual([])

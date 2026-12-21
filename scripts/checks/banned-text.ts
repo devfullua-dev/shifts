@@ -1,5 +1,12 @@
 import { matchesGlob } from 'node:path'
-import { clockFiles, configFiles, defaultExportFiles, timeZoneFiles } from './exceptions.ts'
+import {
+  clockFiles,
+  configFiles,
+  defaultExportFiles,
+  rawSqlFiles,
+  redisFiles,
+  timeZoneFiles,
+} from './exceptions.ts'
 
 interface Ban {
   label: string
@@ -15,6 +22,16 @@ const bans: Ban[] = [
   { label: 'current time outside the clock', pattern: /Date\.now\s*\(/, allowedIn: clockFiles },
   { label: 'environment outside config', pattern: /process\.env/, allowedIn: configFiles },
   { label: 'zone library outside the time module', pattern: /from\s+['"]@date-fns\/tz/, allowedIn: timeZoneFiles },
+  {
+    label: 'raw SQL outside the sql directory',
+    pattern: /(^|[^`\w.])sql(<[^>\n]*>)?(`|\.raw\()/m,
+    allowedIn: rawSqlFiles,
+  },
+  {
+    label: 'Redis client outside the Redis module',
+    pattern: /(from\s+|import\(\s*|require\(\s*)['"](ioredis|redis)['"]/,
+    allowedIn: redisFiles,
+  },
   { label: 'default export', pattern: /export\s+default\b/, allowedIn: defaultExportFiles },
 ].map((ban) => ({ allowedIn: [], ...ban }))
 

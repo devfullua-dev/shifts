@@ -1,6 +1,7 @@
 import { checkCommit, readHeadCommit } from './commits.ts'
 import { checkDecisionRecord } from './adr.ts'
 import { checkBannedText } from './banned-text.ts'
+import { checkColumnTypes, checkMigrationsCurrent, checkMigrationsUntouched } from './database.ts'
 import { checkFileNames, checkStructure, checkSuppressions } from './files.ts'
 import { listRepoFiles, readRepoFile } from './repo.ts'
 import { checkTestChanges } from './test-changes.ts'
@@ -22,6 +23,9 @@ const errors = [
   ...files.flatMap((file) => checkSuppressions(file, readRepoFile(root, file))),
   ...files.flatMap((file) => checkBannedText(file, readRepoFile(root, file))),
   ...checkTestChanges(root),
+  ...files.flatMap((file) => checkColumnTypes(file, readRepoFile(root, file))),
+  ...checkMigrationsUntouched(root),
+  ...checkMigrationsCurrent(root),
   ...files.flatMap((file) => checkDecisionRecord(file, readRepoFile(root, file))),
   ...checkCommit(readHeadCommit(root)),
   ...checkRootManifest(readManifest('package.json')),
