@@ -31,7 +31,7 @@ const restrictImports = (regex, message) => ({
 })
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/.next/**', '**/coverage/**', '**/reports/**', '.stryker-tmp/**'] },
+  { ignores: ['**/dist/**', '**/.next/**', '**/coverage/**', '**/reports/**', '.stryker-tmp/**', '.claude/**'] },
   { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'error' } },
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
