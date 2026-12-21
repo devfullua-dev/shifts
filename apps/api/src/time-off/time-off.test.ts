@@ -59,4 +59,39 @@ describe('time off', () => {
       notifications: [{ type: 'shifts_released', shifts: [{ id: shiftId }] }],
     })
   })
+
+  it('does not deadlock with a manager changing the same published week', async () => {
+    for (const day of [2, 3, 4, 5, 6]) {
+      const date = `2027-01-0${day}`
+      await addShift(api.db, pointId, `${date}T06:00:00Z`, `${date}T14:00:00Z`, {
+        weekStart: day < 4 ? '2026-12-28' : '2027-01-04',
+        employeeId: people.other,
+      })
+      const other = await api.signIn(people.other)
+      const asked = await api.call(apiRoutes.requestTimeOff, {
+        body: { from: date, to: date },
+        cookie: other,
+      })
+      const [approved, added] = await Promise.all([
+        api.call(apiRoutes.decideTimeOff, {
+          params: { pointId, timeOffId: (asked.body as TimeOffView).id },
+          body: { approve: true },
+          cookie: cookies.manager,
+        }),
+        api.call(apiRoutes.createShift, {
+          params: { pointId, weekStart: day < 4 ? '2026-12-28' : '2027-01-04' },
+          body: {
+            position: 'barista',
+            date,
+            startTime: '18:00',
+            endTime: '22:00',
+            employeeId: people.other,
+          },
+          cookie: cookies.manager,
+        }),
+      ])
+      expect(approved.status).toBe(200)
+      expect(added.problem?.type ?? 'added').not.toBe('urn:shifts:problem:conflict')
+    }
+  })
 })

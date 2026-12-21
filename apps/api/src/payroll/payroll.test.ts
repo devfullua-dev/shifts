@@ -50,6 +50,12 @@ describe('timesheet and pay', () => {
     expect((await punch('out', 'punch-out-1')).status).toBe(200)
   })
 
+  it('does not let a worked shift be removed', async () => {
+    const params = { pointId, shiftId }
+    const answer = await api.call(apiRoutes.deleteShift, { params, cookie: cookies.manager })
+    expect(answer.problem?.type).toBe('urn:shifts:problem:conflict')
+  })
+
   it('keeps a closed payslip and carries a later fix as a correction', async () => {
     api.setTime('2026-12-01T09:00:00Z')
     const close = () =>

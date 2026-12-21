@@ -2,6 +2,7 @@ import type { RouteInput, apiRoutes } from '@shifts/contracts'
 import {
   assignments,
   currentRequestId,
+  punches,
   scheduleChanges,
   shifts,
   weeks,
@@ -163,6 +164,9 @@ async function existing(change: Change, shiftId: string, next: string | null) {
   if ((current?.employeeId ?? null) !== holder) throw new ProblemError('conflict')
   const [shift] = await loadShifts(tx, eq(shifts.id, shiftId))
   if (!shift) throw new ProblemError('not_found')
+  // Worked time hangs on the shift: once somebody punched, only the timesheet is corrected.
+  const [punched] = await tx.select().from(punches).where(eq(punches.shiftId, shiftId)).limit(1)
+  if (punched) throw new ProblemError('conflict')
   return { week, holder, shift }
 }
 

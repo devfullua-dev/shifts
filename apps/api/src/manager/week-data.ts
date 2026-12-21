@@ -24,7 +24,10 @@ export async function managedPoint(
   return point
 }
 
-/** The week row, made on first use and locked so that changes of one week go one by one. */
+/**
+ * The week row, made on first use and locked so that changes of one week go one by one. The lock
+ * leaves the key alone, so a journal row written by another flow does not wait for it.
+ */
 export async function lockWeek(db: Executor, pointId: string, weekStart: string) {
   await db
     .insert(weeks)
@@ -34,7 +37,7 @@ export async function lockWeek(db: Executor, pointId: string, weekStart: string)
     .select()
     .from(weeks)
     .where(and(eq(weeks.pointId, pointId), eq(weeks.weekStart, weekStart)))
-    .for('update')
+    .for('no key update')
   return week!
 }
 
