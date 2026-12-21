@@ -27,7 +27,8 @@ export function deductBreak(
   }
   const spare = Math.max(0, paid.end - paid.start - unpaid)
   const middle = paid.start + Math.floor(spare / 2 / minute) * minute
-  const start = markedAt ?? middle
+  // A mark near the end of the work still costs the whole break.
+  const start = Math.max(paid.start, Math.min(markedAt ?? middle, paid.end - unpaid))
   const end = start + unpaid
   const parts = [
     { start: paid.start, end: Math.min(start, paid.end) },

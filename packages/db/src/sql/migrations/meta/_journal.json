@@ -57,6 +57,13 @@
       "when": 1797894507257,
       "tag": "0007_stage-two-rules",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797894545597,
+      "tag": "0008_break-punch",
+      "breakpoints": true
     }
   ]
 }

@@ -9,7 +9,7 @@ import { depsToken, nowOf, type Deps } from '../shared/deps.js'
 import { spawnFreeShiftsJob } from '../shared/notify.js'
 import { once } from '../shared/once.js'
 import { isoOf, viewShifts } from '../shared/views.js'
-import { confirmOvertime, fillWeek, publishWeek } from './publish.js'
+import { confirmOvertime, fillWeek, publishWeek, standingViolations } from './publish.js'
 import { createShift, deleteShift, updateShift, type Change } from './shifts.js'
 import { managedPoint } from './week-data.js'
 import { weekView } from './week-view.js'
@@ -123,6 +123,18 @@ export class ManagerController {
       await confirmOvertime(change, weekStart, input.body)
       return weekView(change.tx, change.point, weekStart)
     })
+  }
+
+  @Endpoint(apiRoutes.listViolations)
+  async listViolations(
+    @Input() { params }: RouteInput<typeof apiRoutes.listViolations>,
+    @CurrentUser() user: SessionUser,
+  ) {
+    const point = await managedPoint(this.deps.db, user, params.pointId)
+    const now = nowOf(this.deps)
+    return this.deps.db.transaction(async (tx) => ({
+      violations: await standingViolations({ tx, user, point, now }),
+    }))
   }
 
   @Endpoint(apiRoutes.listChanges)

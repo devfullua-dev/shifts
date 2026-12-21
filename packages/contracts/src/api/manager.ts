@@ -10,6 +10,7 @@ import {
   weekStartSchema,
 } from '../common.js'
 import { defineRoute } from '../http.js'
+import { violationSchema } from '../errors.js'
 import { violationCodeSchema } from '../rules.js'
 import { swapSchema, timeOffSchema } from './schedule.js'
 import { shiftSchema } from './shift.js'
@@ -126,6 +127,14 @@ export const managerRoutes = {
         }),
       ),
     }),
+    problems: ['not_found'],
+  }),
+  listViolations: defineRoute({
+    method: 'get',
+    path: '/points/{pointId}/violations',
+    access: 'manager',
+    params: pointParams,
+    response: z.strictObject({ violations: z.array(violationSchema) }),
     problems: ['not_found'],
   }),
   listRequests: defineRoute({

@@ -101,7 +101,7 @@ export async function workedBy(
     })
     const { id, pointId, country, zone, position } = shift
     if (!paid) continue
-    for (const part of deductBreak(shift, paid, rules).parts) {
+    for (const part of deductBreak(shift, paid, rules, journal.of(shift.id, employeeId, 'break')?.at).parts) {
       worked.push({ shiftId: id, pointId, country, zone, position, ...part })
     }
   }

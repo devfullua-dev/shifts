@@ -43,6 +43,11 @@ describe('unpaid break', () => {
     expect([lengths(parts), automatic]).toEqual([[60, 390], false])
   })
 
+  it('takes the whole break when it is marked just before leaving', () => {
+    const item = shift(from, '08:00', '16:00')
+    expect(lengths(deductBreak(item, item, rules, item.end - 5 * minute).parts)).toEqual([450])
+  })
+
   it('follows the start date of a shift that crosses into March', () => {
     const item = shift('2027-02-28', '20:00', '04:00')
     expect(lengths(deductBreak(item, item, rules).parts)).toEqual([480])

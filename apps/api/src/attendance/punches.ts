@@ -88,7 +88,9 @@ export async function addKioskPunch(
       const arrived = journal.of(shift.id, employeeId, 'in') !== undefined
       const left = journal.of(shift.id, employeeId, 'out') !== undefined
       if (kind === 'in') return !arrived && !left && now >= punchInFrom && now < shift.end
-      return arrived && !left && now < autoOutAt
+      if (kind === 'out') return arrived && !left && now < autoOutAt
+      const marked = journal.of(shift.id, employeeId, 'break') !== undefined
+      return arrived && !left && !marked && now < shift.end
     })
     .sort((a, b) => a.start - b.start)
   // Arriving goes to the nearest shift, leaving to the latest one still open.

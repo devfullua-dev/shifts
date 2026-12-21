@@ -38,8 +38,15 @@ describe('stage 2 in the application', () => {
     expect(answer.problem?.violations?.map((item) => item.code)).toEqual(['rest', 'rest'])
   })
 
+  it('lists the standing violations to the manager', async () => {
+    const cookie = await api.signIn(await addUser(api.db, 'Nina', 'manager', pointId))
+    const answer = await api.call(apiRoutes.listViolations, { params: { pointId }, cookie })
+    const { violations } = answer.body as { violations: { code: string }[] }
+    expect(violations.map((item) => item.code)).toEqual(['rest', 'rest'])
+  })
+
   it('does not pay the break of a long shift from March', async () => {
-    const punch = (kind: 'in' | 'out') =>
+    const punch = (kind: 'in' | 'out' | 'break') =>
       api.call(apiRoutes.kioskPunch, {
         params: { pointId },
         body: { pin: '4321', punch: kind },
@@ -47,6 +54,13 @@ describe('stage 2 in the application', () => {
       })
     api.setTime('2027-03-01T11:00:00Z')
     expect((await punch('in')).status).toBe(200)
+    api.setTime('2027-03-01T13:00:00Z')
+    expect((await punch('break')).status).toBe(200)
+    expect((await api.call(apiRoutes.kioskPunch, {
+      params: { pointId },
+      body: { pin: '4321', punch: 'break' },
+      key: 'march-break-again',
+    })).status).toBe(409)
     api.setTime('2027-03-01T19:00:00Z')
     expect((await punch('out')).status).toBe(200)
     const cookie = await api.signIn(await addUser(api.db, 'Lidia', 'accountant'))

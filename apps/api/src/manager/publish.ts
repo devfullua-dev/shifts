@@ -51,7 +51,7 @@ function heldViolations(data: WeekData, holders: ReadonlyMap<string, string>) {
  * Faults of the shifts still ahead in the published weeks of the point. Publishing lets none
  * through, so they appear when rules change; nothing is moved, the manager has to fix them.
  */
-async function standingViolations(change: Change) {
+export async function standingViolations(change: Change) {
   const { tx, point, now } = change
   const published = await tx
     .selectDistinct({ weekStart: weeks.weekStart })

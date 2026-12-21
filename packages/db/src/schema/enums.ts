@@ -27,5 +27,5 @@ export const swapStatusEnum = pgEnum('swap_status', [
   'cancelled',
   'expired',
 ])
-export const punchKindEnum = pgEnum('punch_kind', ['in', 'out'])
+export const punchKindEnum = pgEnum('punch_kind', ['in', 'out', 'break'])
 export const punchSourceEnum = pgEnum('punch_source', ['kiosk', 'auto', 'manager'])

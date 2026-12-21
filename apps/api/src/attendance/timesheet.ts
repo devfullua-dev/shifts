@@ -1,6 +1,6 @@
 import type { TimesheetRow } from '@shifts/contracts'
 import { assignments, noShows, shifts, users, weeks, type Executor } from '@shifts/db'
-import { shiftDeadlines } from '@shifts/domain'
+import { deductBreak, paidInterval, shiftDeadlines } from '@shifts/domain'
 import { and, eq, inArray, isNull, type SQL } from 'drizzle-orm'
 import { loadRulebook, loadShifts } from '../shared/load.js'
 import { isoOf, viewShifts } from '../shared/views.js'
@@ -38,7 +38,13 @@ export async function timesheetRows(db: Executor, where: SQL | undefined): Promi
     const worker = assignment?.employeeId ?? absent!.id
     const arrived = journal.of(shift.id, worker, 'in')
     const left = journal.of(shift.id, worker, 'out')
+    const marked = journal.of(shift.id, worker, 'break')
     const span = starts.get(shift.id)!
+    const paid = paidInterval(span, {
+      ...(arrived && { in: arrived.at }),
+      ...(left && { out: left.at }),
+      earlyApproved: arrived?.earlyApproved ?? false,
+    })
     // Who takes an urgent shift after its start is late counting from then.
     const due = Math.max(span.start, assignment?.assignedAt ?? span.start)
     const { lateAfter } = shiftDeadlines(span, rulebook)
@@ -52,6 +58,8 @@ export async function timesheetRows(db: Executor, where: SQL | undefined): Promi
         absent: absent ? { id: absent.id, name: absent.name } : null,
         needsReview: left?.source === 'auto',
         earlyApproved: arrived?.earlyApproved ?? false,
+        breakAt: marked ? isoOf(marked.at) : null,
+        autoBreak: paid !== undefined && paid !== null && deductBreak(span, paid, rulebook, marked?.at).automatic,
         corrections: journal.all
           .filter((item) => item.shiftId === shift.id && item.source === 'manager')
           .map((item) => ({

@@ -12,7 +12,7 @@ import { defineRoute } from '../http.js'
 import { shiftSchema } from './shift.js'
 
 export const pinSchema = z.string().regex(/^\d{4}$/)
-export const punchKindSchema = z.enum(['in', 'out'])
+export const punchKindSchema = z.enum(['in', 'out', 'break'])
 
 const punchSchema = z.strictObject({
   at: instantSchema,
@@ -29,6 +29,10 @@ export const timesheetRowSchema = z.strictObject({
   absent: personSchema.nullable(),
   needsReview: z.boolean(),
   earlyApproved: z.boolean(),
+  /** When the unpaid break was marked on the tablet or set by the manager. */
+  breakAt: instantSchema.nullable(),
+  /** The break is taken off pay although nobody marked it. */
+  autoBreak: z.boolean(),
   corrections: z.array(
     z.strictObject({ at: instantSchema, by: personSchema, reason: z.string() }),
   ),
