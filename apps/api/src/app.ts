@@ -3,7 +3,9 @@ import { Controller, Module, type INestApplication, type ModuleMetadata } from '
 import { NestFactory } from '@nestjs/core'
 import type { NestExpressApplication } from '@nestjs/platform-express'
 import { apiRoutes } from '@shifts/contracts'
-import type { Logger } from 'pino'
+import { AuthController } from './auth/auth-controller.js'
+import { AuthGuard } from './auth/auth-guard.js'
+import { depsToken, type Deps } from './shared/deps.js'
 import { ContractInterceptor } from './http/contract-interceptor.js'
 import { Endpoint } from './http/endpoint.js'
 import { ProblemFilter, sendProblem } from './http/problem-filter.js'
@@ -18,8 +20,7 @@ class HealthController {
   }
 }
 
-export interface AppParts {
-  logger: Logger
+export interface AppParts extends Deps {
   controllers?: NonNullable<ModuleMetadata['controllers']>
   providers?: NonNullable<ModuleMetadata['providers']>
 }
@@ -28,8 +29,8 @@ export async function createApp(parts: AppParts): Promise<INestApplication> {
   const { logger } = parts
   class AppModule {}
   Module({
-    controllers: [HealthController, ...(parts.controllers ?? [])],
-    providers: parts.providers ?? [],
+    controllers: [HealthController, AuthController, ...(parts.controllers ?? [])],
+    providers: [{ provide: depsToken, useValue: parts }, ...(parts.providers ?? [])],
   })(AppModule)
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: false,
@@ -43,6 +44,7 @@ export async function createApp(parts: AppParts): Promise<INestApplication> {
     else sendProblem(response, error, logger)
   }
   app.use(parserErrors)
+  app.useGlobalGuards(new AuthGuard(parts))
   app.useGlobalInterceptors(new ContractInterceptor(logger))
   app.useGlobalFilters(new ProblemFilter(logger))
   return app

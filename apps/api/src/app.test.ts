@@ -1,6 +1,6 @@
 import { Controller, type INestApplication } from '@nestjs/common'
 import { defineRoute, problemSchema, requestIdHeader } from '@shifts/contracts'
-import { createLogger, currentRequestId } from '@shifts/db'
+import { createDatabase, createLogger, currentRequestId, systemClock } from '@shifts/db'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { createApp } from './app.js'
@@ -40,7 +40,9 @@ let app: INestApplication
 let url = ''
 
 beforeAll(async () => {
-  app = await createApp({ logger, controllers: [ProbeController] })
+  // Nothing here reads the database, so the pool never connects.
+  const { db } = createDatabase('postgres://nobody@127.0.0.1:1/none')
+  app = await createApp({ logger, db, clock: systemClock, controllers: [ProbeController] })
   await app.listen(0, '127.0.0.1')
   url = await app.getUrl()
 })
