@@ -5,6 +5,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express'
 import { apiRoutes } from '@shifts/contracts'
 import { AuthController } from './auth/auth-controller.js'
 import { AuthGuard } from './auth/auth-guard.js'
+import { ManagerController } from './manager/manager-controller.js'
 import { ScheduleController } from './schedule/schedule-controller.js'
 import { depsToken, type Deps } from './shared/deps.js'
 import { ContractInterceptor } from './http/contract-interceptor.js'
@@ -30,7 +31,7 @@ export async function createApp(parts: AppParts): Promise<INestApplication> {
   const { logger } = parts
   class AppModule {}
   Module({
-    controllers: [HealthController, AuthController, ScheduleController, ...(parts.controllers ?? [])],
+    controllers: [HealthController, AuthController, ScheduleController, ManagerController, ...(parts.controllers ?? [])],
     providers: [{ provide: depsToken, useValue: parts }, ...(parts.providers ?? [])],
   })(AppModule)
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
