@@ -98,3 +98,26 @@ describe('corrections', () => {
     expect(correctionAmount(lines(1000), [-200], lines(1100))).toBe(300)
   })
 })
+
+describe('limits of pay', () => {
+  it('uses the newest rate that has started, for the position worked', () => {
+    const rates = [
+      { position: 'barista', validFrom: '2027-01-04', perHour: 9000 },
+      { position: 'cashier', validFrom: '2027-01-01', perHour: 100 },
+      { position: 'barista', validFrom: '2026-06-01', perHour: 6000 },
+      { position: 'barista', validFrom: '2027-01-05', perHour: 12000 },
+    ] as const
+    const lines = pay([worked('2027-01-04', '09:00', '10:00')], { rates })[0]?.lines
+    expect(lines).toEqual([line('base', 60, 9000)])
+  })
+
+  it('refuses amounts that cannot be counted exactly', () => {
+    const rates = [{ position: 'barista', validFrom: '2026-01-01', perHour: 1e13 }] as const
+    expect(() => pay([worked('2027-01-04', '09:00', '17:00')], { rates })).toThrow('too large')
+  })
+
+  it('leaves out the days of other months', () => {
+    expect(pay([worked('2027-02-01', '09:00', '17:00'), worked('2026-12-31', '09:00', '17:00')]))
+      .toEqual([])
+  })
+})

@@ -42,3 +42,12 @@ describe('paid time', () => {
     expect(paid('2027-01-04T06:50:00Z', '2027-01-04T06:55:00Z')).toBeUndefined()
   })
 })
+
+describe('paid time boundaries', () => {
+  it('pays nothing for an empty interval and takes rules of the shift date and country', () => {
+    const same = { in: morning.start, out: morning.start + 59_999, earlyApproved: false }
+    expect(paidInterval(morning, same)).toBeUndefined()
+    const oneMinute = { ...same, out: morning.start + 60_000 }
+    expect(paidInterval(morning, oneMinute)).toEqual({ start: morning.start, end: oneMinute.out })
+  })
+})

@@ -74,3 +74,27 @@ describe('rest, overlap and days in a row', () => {
     expect(newViolations(after, after)).toEqual([])
   })
 })
+
+describe('runs of working days', () => {
+  const at = (day: number, id?: string): Shift =>
+    shift(`2027-01-${String(day).padStart(2, '0')}`, '09:00', '13:00', id ? { id } : {})
+
+  it('are built from dates in order, whatever the input order', () => {
+    const shifts = [10, 4, 7, 5, 9, 6, 8].map((day) => at(day))
+    expect(checkSchedule(employee(), shifts, rulebook)).toHaveLength(7)
+  })
+
+  it('report only the run that is too long', () => {
+    const shifts = [...[4, 5, 6, 7, 8, 9, 10].map((day) => at(day)), at(12, 'later')]
+    const flagged = checkSchedule(employee(), shifts, rulebook).map((item) => item.shiftId)
+    expect(flagged).not.toContain('later')
+    expect(flagged).toHaveLength(7)
+  })
+
+  it('ignore touching shifts that are far enough apart and order ties by id', () => {
+    const first = at(4, 'b')
+    const second = at(4, 'a')
+    expect(checkSchedule(employee(), [first, second], rulebook).map((item) => item.shiftId))
+      .toEqual(['a', 'b'])
+  })
+})
