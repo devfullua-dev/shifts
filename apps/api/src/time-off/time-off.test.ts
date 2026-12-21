@@ -60,6 +60,22 @@ describe('time off', () => {
     })
   })
 
+  it('gives only the notifications newer than the one already seen', async () => {
+    const list = async (query?: Record<string, string>) => {
+      const call = { cookie: cookies.manager, ...(query && { query }) }
+      const answer = await api.call(apiRoutes.listNotifications, call)
+      return (answer.body as { notifications: { id: string }[] }).notifications
+    }
+    const [latest] = await list()
+    expect(await list({ after: latest!.id })).toEqual([])
+    const unknown = { after: '00000000-0000-4000-8000-000000000000' }
+    const answer = await api.call(apiRoutes.listNotifications, {
+      query: unknown,
+      cookie: cookies.manager,
+    })
+    expect(answer.status).toBe(404)
+  })
+
   it('does not deadlock with a manager changing the same published week', async () => {
     for (const day of [2, 3, 4, 5, 6]) {
       const date = `2027-01-0${day}`

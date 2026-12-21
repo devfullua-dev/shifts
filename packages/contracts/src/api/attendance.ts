@@ -6,6 +6,7 @@ import {
   localTimeSchema,
   personSchema,
   reasonSchema,
+  timeZoneSchema,
 } from '../common.js'
 import { defineRoute } from '../http.js'
 import { shiftSchema } from './shift.js'
@@ -48,6 +49,14 @@ export const correctionSchema = z.discriminatedUnion('kind', [
 ])
 
 export const attendanceRoutes = {
+  getKioskPoint: defineRoute({
+    method: 'get',
+    path: '/kiosk/{pointId}',
+    access: 'public',
+    params: z.strictObject({ pointId: idSchema }),
+    response: z.strictObject({ name: z.string(), timeZone: timeZoneSchema }),
+    problems: ['not_found'],
+  }),
   kioskPunch: defineRoute({
     method: 'post',
     path: '/kiosk/{pointId}/punches',

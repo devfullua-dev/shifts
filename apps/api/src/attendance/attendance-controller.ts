@@ -1,11 +1,12 @@
 import { Controller, Inject } from '@nestjs/common'
 import { apiRoutes, type RouteInput } from '@shifts/contracts'
-import { shifts } from '@shifts/db'
+import { points, shifts } from '@shifts/db'
 import { addDays, dayStart } from '@shifts/domain'
 import { and, eq, gte, lt } from 'drizzle-orm'
 import { CurrentUser } from '../auth/auth-guard.js'
 import type { SessionUser } from '../auth/session.js'
 import { Endpoint, IdempotencyKey, Input } from '../http/endpoint.js'
+import { ProblemError } from '../http/problem.js'
 import { managedPoint } from '../manager/week-data.js'
 import { depsToken, nowOf, type Deps } from '../shared/deps.js'
 import { once } from '../shared/once.js'
@@ -17,6 +18,16 @@ import { timesheetRows } from './timesheet.js'
 @Controller()
 export class AttendanceController {
   constructor(@Inject(depsToken) private readonly deps: Deps) {}
+
+  @Endpoint(apiRoutes.getKioskPoint)
+  async getKioskPoint(@Input() { params }: RouteInput<typeof apiRoutes.getKioskPoint>) {
+    const [point] = await this.deps.db
+      .select({ name: points.name, timeZone: points.timeZone })
+      .from(points)
+      .where(eq(points.id, params.pointId))
+    if (!point) throw new ProblemError('not_found')
+    return point
+  }
 
   @Endpoint(apiRoutes.kioskPunch)
   async kioskPunch(

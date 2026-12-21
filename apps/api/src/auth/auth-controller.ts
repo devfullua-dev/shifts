@@ -12,7 +12,7 @@ import { closeSession, openSession, sessionMs, tokenOf, type SessionUser } from 
 const cookieOptions = { httpOnly: true, sameSite: 'lax', path: '/' } as const
 
 async function pointsOf(db: Executor, user: SessionUser) {
-  const columns = { id: points.id, code: points.code, name: points.name }
+  const columns = { id: points.id, code: points.code, name: points.name, timeZone: points.timeZone }
   const all = db.select(columns).from(points).orderBy(asc(points.code))
   if (user.role === 'accountant') return all
   if (user.role === 'manager') {

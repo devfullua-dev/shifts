@@ -198,12 +198,20 @@
                           },
                           "name": {
                             "type": "string"
+                          },
+                          "timeZone": {
+                            "type": "string",
+                            "enum": [
+                              "Europe/Kyiv",
+                              "Europe/Warsaw"
+                            ]
                           }
                         },
                         "required": [
                           "id",
                           "code",
-                          "name"
+                          "name",
+                          "timeZone"
                         ],
                         "additionalProperties": false
                       }
@@ -317,12 +325,20 @@
                           },
                           "name": {
                             "type": "string"
+                          },
+                          "timeZone": {
+                            "type": "string",
+                            "enum": [
+                              "Europe/Kyiv",
+                              "Europe/Warsaw"
+                            ]
                           }
                         },
                         "required": [
                           "id",
                           "code",
-                          "name"
+                          "name",
+                          "timeZone"
                         ],
                         "additionalProperties": false
                       }
@@ -524,12 +540,20 @@
                           },
                           "name": {
                             "type": "string"
+                          },
+                          "timeZone": {
+                            "type": "string",
+                            "enum": [
+                              "Europe/Kyiv",
+                              "Europe/Warsaw"
+                            ]
                           }
                         },
                         "required": [
                           "id",
                           "code",
-                          "name"
+                          "name",
+                          "timeZone"
                         ],
                         "additionalProperties": false
                       }
@@ -7172,6 +7196,82 @@
         }
       }
     },
+    "/kiosk/{pointId}": {
+      "get": {
+        "operationId": "getKioskPoint",
+        "parameters": [
+          {
+            "name": "pointId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "timeZone": {
+                      "type": "string",
+                      "enum": [
+                        "Europe/Kyiv",
+                        "Europe/Warsaw"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "timeZone"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "urn:shifts:problem:validation",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "urn:shifts:problem:not_found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "urn:shifts:problem:internal",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/kiosk/{pointId}/punches": {
       "post": {
         "operationId": "kioskPunch",
@@ -8842,7 +8942,18 @@
             "session": []
           }
         ],
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -9026,6 +9137,16 @@
           },
           "403": {
             "description": "urn:shifts:problem:forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "urn:shifts:problem:not_found",
             "content": {
               "application/problem+json": {
                 "schema": {

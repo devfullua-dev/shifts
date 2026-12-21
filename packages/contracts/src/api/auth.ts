@@ -1,8 +1,13 @@
 import { z } from 'zod'
-import { emptySchema, idSchema, localeSchema, personSchema, roleSchema } from '../common.js'
+import { emptySchema, idSchema, localeSchema, personSchema, roleSchema, timeZoneSchema } from '../common.js'
 import { defineRoute } from '../http.js'
 
-export const pointSchema = z.strictObject({ id: idSchema, code: z.string(), name: z.string() })
+export const pointSchema = z.strictObject({
+  id: idSchema,
+  code: z.string(),
+  name: z.string(),
+  timeZone: timeZoneSchema,
+})
 
 export const meSchema = personSchema.extend({
   role: roleSchema,

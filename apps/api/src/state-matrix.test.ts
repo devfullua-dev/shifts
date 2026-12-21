@@ -155,7 +155,7 @@ describe('state matrix', () => {
       const answer = await api.call(route, {
         params: { ...params, ...variant },
         cookie,
-        ...(route.query && { query: { from: '2026-11-01', to: '2027-01-31' } }),
+        ...(route === apiRoutes.getTimesheet && { query: { from: '2026-11-01', to: '2027-01-31' } }),
       })
       // The harness throws on any 5xx; a read of an existing thing must also succeed.
       expect(answer.status).toBe(200)

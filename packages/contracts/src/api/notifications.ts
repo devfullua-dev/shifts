@@ -23,6 +23,9 @@ export const notificationRoutes = {
     method: 'get',
     path: '/notifications',
     access: 'session',
+    /** Only what is newer than the notification the client already has. */
+    query: z.strictObject({ after: idSchema.optional() }),
+    problems: ['not_found'],
     response: z.strictObject({
       notifications: z.array(
         z.strictObject({
