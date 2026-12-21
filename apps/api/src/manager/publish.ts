@@ -1,9 +1,10 @@
 import { assignments, overtimeApprovals, shifts, weeks } from '@shifts/db'
+import { lockScheduleRows } from '@shifts/db'
 import { addDays, checkSchedule, fillDraft, openPlaces, type Shift } from '@shifts/domain'
 import { and, eq, inArray } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { ProblemError } from '../http/problem.js'
-import { lock } from '../shared/load.js'
+import {  } from '../shared/load.js'
 import { announceFree, notify } from '../shared/notify.js'
 import { violationViews } from '../shared/views.js'
 import { emptyShiftFaults } from './faults.js'
@@ -15,9 +16,9 @@ async function draftWeek({ tx, point }: Change, weekStart: string) {
   const week = await lockWeek(tx, point.id, weekStart)
   if (week.status !== 'draft') throw new ProblemError('week_state')
   const draft = await loadWeek(tx, point, weekStart)
-  await lock(tx, {
-    employees: draft.people.map((person) => person.employee.id),
-    shifts: draft.shifts.map((shift) => shift.id),
+  await lockScheduleRows(tx, {
+    employeeIds: draft.people.map((person) => person.employee.id),
+    shiftIds: draft.shifts.map((shift) => shift.id),
   })
   return { week, data: await loadWeek(tx, point, weekStart) }
 }
@@ -124,7 +125,7 @@ export async function confirmOvertime(
   { employeeId, confirmed }: { employeeId: string; confirmed: boolean },
 ): Promise<void> {
   const { tx, user, now } = change
-  await lock(tx, { employees: [employeeId] })
+  await lockScheduleRows(tx, { employeeIds: [employeeId] })
   const data = await loadWeek(tx, change.point, weekStart)
   const person = data.people.find((item) => item.employee.id === employeeId)
   if (!person) throw new ProblemError('not_found')

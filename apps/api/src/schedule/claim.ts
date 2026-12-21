@@ -1,9 +1,10 @@
 import type { ShiftView } from '@shifts/contracts'
 import { assignments, shifts, weeks, type Transaction } from '@shifts/db'
+import { lockScheduleRows } from '@shifts/db'
 import { localDate } from '@shifts/domain'
 import { eq } from 'drizzle-orm'
 import { ProblemError } from '../http/problem.js'
-import { brokenBy, loadPeople, loadRulebook, loadShifts, lock } from '../shared/load.js'
+import { brokenBy, loadPeople, loadRulebook, loadShifts } from '../shared/load.js'
 import { violationViews, viewShifts } from '../shared/views.js'
 import { stillOpen } from './open.js'
 
@@ -14,7 +15,7 @@ export async function claimShift(
   shiftId: string,
   now: number,
 ): Promise<ShiftView> {
-  await lock(tx, { employees: [employeeId], shifts: [shiftId] })
+  await lockScheduleRows(tx, { employeeIds: [employeeId], shiftIds: [shiftId] })
   const [row] = await tx
     .select({ urgent: shifts.urgent, status: weeks.status })
     .from(shifts)

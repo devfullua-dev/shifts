@@ -1,12 +1,13 @@
 import type { TimeOffView } from '@shifts/contracts'
 import { assignments, shifts, timeOff, users, weeks, type Executor } from '@shifts/db'
+import { lockScheduleRows } from '@shifts/db'
 import type { Transaction } from '@shifts/db'
 import { addDays, checkSchedule, dayStart } from '@shifts/domain'
 import { and, desc, eq, gt, inArray, ne, lte, gte, type SQL } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { ProblemError } from '../http/problem.js'
 import { record, type Change } from '../manager/shifts.js'
-import { loadPeople, loadRulebook, lock } from '../shared/load.js'
+import { loadPeople, loadRulebook } from '../shared/load.js'
 import { announceFree, notify, notifyManagers } from '../shared/notify.js'
 
 export async function viewTimeOff(db: Executor, where: SQL | undefined): Promise<TimeOffView[]> {
@@ -32,7 +33,7 @@ export async function requestTimeOff(
   { from, to }: { from: string; to: string },
   now: number,
 ): Promise<string> {
-  await lock(tx, { employees: [employeeId] })
+  await lockScheduleRows(tx, { employeeIds: [employeeId] })
   const clashes = await tx
     .select({ id: timeOff.id })
     .from(timeOff)
@@ -89,7 +90,7 @@ async function release(change: Change, employeeId: string, from: string, to: str
         gt(shifts.endsAt, now),
       ),
     )
-  await lock(tx, { shifts: published.map((row) => row.id) })
+  await lockScheduleRows(tx, { shiftIds: published.map((row) => row.id) })
   for (const row of published) {
     await tx.delete(assignments).where(eq(assignments.shiftId, row.id))
     await record(change, row.weekId, row.id, 'updated', [employeeId])
@@ -110,7 +111,7 @@ export async function decideTimeOff(change: Change, id: string, approve: boolean
   const { tx, user, point, now } = change
   const [seen] = await tx.select().from(timeOff).where(eq(timeOff.id, id))
   if (!seen) throw new ProblemError('not_found')
-  await lock(tx, { employees: [seen.employeeId] })
+  await lockScheduleRows(tx, { employeeIds: [seen.employeeId] })
   const [request] = await tx.select().from(timeOff).where(eq(timeOff.id, id)).for('update')
   const person = (
     await loadPeople(tx, [seen.employeeId], {

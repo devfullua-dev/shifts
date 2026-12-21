@@ -1,12 +1,13 @@
 import type { Correction } from '@shifts/contracts'
 import { assignments, currentRequestId, noShows, punches, shifts, weeks } from '@shifts/db'
+import { lockScheduleRows } from '@shifts/db'
 import { addDays, localDate, toInstant, weekStart } from '@shifts/domain'
 import { and, eq, isNull } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { ProblemError } from '../http/problem.js'
 import type { Change } from '../manager/shifts.js'
 import { carryCorrections } from '../payroll/close.js'
-import { loadShifts, lock } from '../shared/load.js'
+import { loadShifts } from '../shared/load.js'
 import { minuteOf } from '../shared/views.js'
 import { punchesInForce } from './punches.js'
 
@@ -17,7 +18,7 @@ const invalid = (path: string, message: string) =>
 
 /** A published shift of the point that the employee holds or missed, locked. */
 async function correctable({ tx, point }: Change, shiftId: string, employeeId: string) {
-  await lock(tx, { employees: [employeeId], shifts: [shiftId] })
+  await lockScheduleRows(tx, { employeeIds: [employeeId], shiftIds: [shiftId] })
   const [row] = await tx
     .select({ id: shifts.id })
     .from(shifts)

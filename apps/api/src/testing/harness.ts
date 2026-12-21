@@ -8,7 +8,7 @@ import {
 } from '@shifts/contracts'
 import {
   createLogger,
-  systemClock,
+  fixedClock,
   type Database,
 } from '@shifts/db'
 import { createTestDatabase } from '@shifts/db/testing'
@@ -42,13 +42,7 @@ export async function startApi(startAt: string): Promise<TestApi> {
   const database = await createTestDatabase()
   const db: Database = database.db
   let time = Date.parse(startAt)
-  const clock = {
-    now: () => {
-      const date = systemClock.now()
-      date.setTime(time)
-      return date
-    },
-  }
+  const clock = { now: () => fixedClock(time).now() }
   const errors: string[] = []
   const logger = createLogger(
     { service: 'api', level: 'error' },

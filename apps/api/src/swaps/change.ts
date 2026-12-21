@@ -1,4 +1,5 @@
 import { assignments, shifts, swaps, weeks, type Transaction } from '@shifts/db'
+import { lockScheduleRows } from '@shifts/db'
 import { localDate, shiftDeadlines, type Rulebook, type Shift } from '@shifts/domain'
 import { and, eq, isNull } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
@@ -6,7 +7,7 @@ import { ProblemError } from '../http/problem.js'
 import { record } from '../manager/shifts.js'
 import type { PointRow } from '../manager/week-data.js'
 import type { SessionUser } from '../auth/session.js'
-import { brokenBy, loadPeople, loadRulebook, loadShifts, lock } from '../shared/load.js'
+import { brokenBy, loadPeople, loadRulebook, loadShifts } from '../shared/load.js'
 import { notify } from '../shared/notify.js'
 import { violationViews } from '../shared/views.js'
 
@@ -42,7 +43,7 @@ export async function offerSwap(
   now: number,
 ): Promise<string> {
   if (toEmployeeId === employeeId) throw new ProblemError('swap_state')
-  await lock(tx, { employees: [employeeId], shifts: [shiftId] })
+  await lockScheduleRows(tx, { employeeIds: [employeeId], shiftIds: [shiftId] })
   const shift = await heldShift(tx, shiftId, employeeId)
   const expiresAt = expiryOf(shift, await loadRulebook(tx))
   if (now >= expiresAt) throw new ProblemError('swap_expired')
@@ -82,12 +83,17 @@ export async function offerSwap(
 }
 
 /** The swap, locked together with its people and shifts in the common order. */
-async function lockSwap(tx: Transaction, swapId: string, acceptor?: string): Promise<Swap> {
+async function lockSwap(
+  tx: Transaction,
+  swapId: string,
+  acceptor?: string,
+  offered?: string | null,
+): Promise<Swap> {
   const [seen] = await tx.select().from(swaps).where(eq(swaps.id, swapId))
   if (!seen) throw new ProblemError('not_found')
-  await lock(tx, {
-    employees: [seen.fromEmployeeId, seen.toEmployeeId, acceptor].filter((id) => !!id) as string[],
-    shifts: [seen.shiftId, seen.returnShiftId].filter((id) => id !== null),
+  await lockScheduleRows(tx, {
+    employeeIds: [seen.fromEmployeeId, seen.toEmployeeId, acceptor].filter((id) => !!id) as string[],
+    shiftIds: [seen.shiftId, seen.returnShiftId, offered].filter((id) => !!id) as string[],
   })
   const [swap] = await tx.select().from(swaps).where(eq(swaps.id, swapId)).for('update')
   if (swap!.toEmployeeId !== seen.toEmployeeId) throw new ProblemError('swap_state')
@@ -128,12 +134,11 @@ export async function acceptSwap(
   returnShiftId: string | null,
   now: number,
 ): Promise<void> {
-  const swap = await lockSwap(tx, swapId, employeeId)
+  const swap = await lockSwap(tx, swapId, employeeId, returnShiftId)
   const forMe = swap.toEmployeeId === null || swap.toEmployeeId === employeeId
   if (!forMe || swap.fromEmployeeId === employeeId) throw new ProblemError('not_found')
   if (swap.status !== 'offered') throw new ProblemError('swap_state')
   if (now >= swap.expiresAt) throw new ProblemError('swap_expired')
-  if (returnShiftId !== null) await lock(tx, { shifts: [returnShiftId] })
   const next = { ...swap, returnShiftId }
   const { taken, rulebook } = await tradeOf(tx, next, employeeId)
   // The offer lasts until twelve hours before the earlier of the two shifts.

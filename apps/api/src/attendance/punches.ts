@@ -12,11 +12,12 @@ import {
   type Executor,
   type Transaction,
 } from '@shifts/db'
+import { lockScheduleRows } from '@shifts/db'
 import { shiftDeadlines } from '@shifts/domain'
 import { and, asc, eq, inArray, isNull } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { ProblemError } from '../http/problem.js'
-import { loadRulebook, loadShifts, lock } from '../shared/load.js'
+import { loadRulebook, loadShifts } from '../shared/load.js'
 
 export type Punch = typeof punches.$inferSelect
 
@@ -58,7 +59,7 @@ export async function addKioskPunch(
   tx: Transaction,
   { pointId, employeeId, kind, now }: { pointId: string; employeeId: string; kind: PunchKind; now: number },
 ): Promise<void> {
-  await lock(tx, { employees: [employeeId] })
+  await lockScheduleRows(tx, { employeeIds: [employeeId] })
   const mine = await tx
     .select({ id: assignments.shiftId })
     .from(assignments)
@@ -88,7 +89,7 @@ export async function addKioskPunch(
   // Arriving goes to the nearest shift, leaving to the latest one still open.
   const shift = kind === 'in' ? awaiting[0] : awaiting.at(-1)
   if (!shift) throw new ProblemError('punch_not_allowed')
-  await lock(tx, { shifts: [shift.id] })
+  await lockScheduleRows(tx, { shiftIds: [shift.id] })
   await tx.insert(punches).values({
     id: randomUUID(),
     shiftId: shift.id,

@@ -6,11 +6,12 @@ import {
   type Executor,
   type Transaction,
 } from '@shifts/db'
+import { lockScheduleRows } from '@shifts/db'
 import { addDays, correctionAmount, dayStart, monthDates, type PointPay } from '@shifts/domain'
 import { and, eq } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { ProblemError } from '../http/problem.js'
-import { lock } from '../shared/load.js'
+import {  } from '../shared/load.js'
 import { payOf, payslipsOf, periodOf, pointById, workedBy, workersOf } from './calculate.js'
 
 export const nextMonth = (month: string): string =>
@@ -42,7 +43,7 @@ export async function closePeriod(
   }
   const workers = await workersOf(tx, pointId, month)
   // Employees before the period, the same order as a correction takes them (ADR 0007).
-  await lock(tx, { employees: workers })
+  await lockScheduleRows(tx, { employeeIds: workers })
   const period = await lockPeriod(tx, pointId, month)
   if (period.closedAt !== null) throw new ProblemError('period_closed')
   for (const employeeId of workers) {

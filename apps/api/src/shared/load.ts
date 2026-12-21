@@ -1,32 +1,21 @@
 import {
-  assignments,
-  employeePoints,
-  employees,
-  overtimeApprovals,
+  loadCandidates,
   points,
-  rates,
   rules,
   shifts,
-  timeOff,
-  unavailability,
-  users,
   type Executor,
 } from '@shifts/db'
 import {
   checkSchedule,
   createRulebook,
   newViolations,
-  type Employee,
+  type Candidate,
   type Rulebook,
   type Shift,
   type Violation,
 } from '@shifts/domain'
 import type { LocalDate } from '@shifts/contracts'
-import { and, eq, gt, inArray, isNull, lt, type SQL } from 'drizzle-orm'
-
-const dayMs = 24 * 60 * 60 * 1000
-/** Far enough for seven days in a row and the whole week on both sides. */
-const reach = 15 * dayMs
+import { and, eq, isNull, type SQL } from 'drizzle-orm'
 
 export const loadRulebook = async (db: Executor): Promise<Rulebook> => {
   const rows = await db.select().from(rules)
@@ -53,11 +42,7 @@ export const loadShifts = (db: Executor, where: SQL | undefined): Promise<Shift[
     .innerJoin(points, eq(points.id, shifts.pointId))
     .where(and(where, isNull(shifts.cancelledAt)))
 
-export interface Person {
-  name: string
-  employee: Employee
-  shifts: Shift[]
-}
+export type Person = Candidate & { name: string }
 
 export interface LoadScope {
   /** Instants the change touches; neighbouring shifts are loaded around them. */
@@ -67,74 +52,16 @@ export interface LoadScope {
   date: LocalDate
 }
 
-/** Everything `checkSchedule` needs about the employees, from the current rows. */
+/** Everything `checkSchedule` needs about the employees, keyed by id. */
 export async function loadPeople(
   db: Executor,
   ids: readonly string[],
   { from, to, date }: LoadScope,
 ): Promise<Map<string, Person>> {
-  if (ids.length === 0) return new Map()
-  const list = [...ids]
-  const rows = await db
-    .select({
-      id: employees.id,
-      name: users.name,
-      birthDate: employees.birthDate,
-      contractMinutes: employees.contractWeekMinutes,
-    })
-    .from(employees)
-    .innerJoin(users, eq(users.id, employees.id))
-    .where(inArray(employees.id, list))
-  const atPoints = await db
-    .select()
-    .from(employeePoints)
-    .where(inArray(employeePoints.employeeId, list))
-  const paid = await db.select().from(rates).where(inArray(rates.employeeId, list))
-  const weekly = await db
-    .select()
-    .from(unavailability)
-    .where(inArray(unavailability.employeeId, list))
-  const leaves = await db
-    .select()
-    .from(timeOff)
-    .where(and(inArray(timeOff.employeeId, list), eq(timeOff.status, 'approved')))
-  const overtime = await db
-    .select()
-    .from(overtimeApprovals)
-    .where(inArray(overtimeApprovals.employeeId, list))
-  const held = await db
-    .select({ employeeId: assignments.employeeId, shift: shiftColumns })
-    .from(assignments)
-    .innerJoin(shifts, eq(shifts.id, assignments.shiftId))
-    .innerJoin(points, eq(points.id, shifts.pointId))
-    .where(
-      and(
-        inArray(assignments.employeeId, list),
-        gt(assignments.endsAt, from - reach),
-        lt(assignments.startsAt, to + reach),
-      ),
-    )
-  return new Map(
-    rows.map((row) => {
-      const mine = <T extends { employeeId: string }>(all: T[]): T[] =>
-        all.filter((item) => item.employeeId === row.id)
-      const positions = mine(paid).filter((rate) => rate.validFrom <= date)
-      const employee: Employee = {
-        id: row.id,
-        birthDate: row.birthDate,
-        contractMinutes: row.contractMinutes,
-        positions: [...new Set(positions.map((rate) => rate.position))],
-        pointIds: mine(atPoints).map((item) => item.pointId),
-        unavailability: mine(weekly),
-        leaves: mine(leaves).map((item) => ({ from: item.fromDate, to: item.toDate })),
-        overtimeWeeks: mine(overtime).map((item) => item.weekStart),
-      }
-      const own = mine(held).map((item) => item.shift)
-      return [row.id, { name: row.name, employee, shifts: own }]
-    }),
-  )
+  const around = { start: from, end: to }
+  const found = await loadCandidates(db, { around, date, employeeIds: ids })
+  return new Map(found.map((person) => [person.employee.id, person]))
 }
-
 /** What a change of one person's shifts would break that is not broken now. */
 export function brokenBy(
   person: Person,
@@ -149,32 +76,4 @@ export function brokenBy(
     checkSchedule(employee, current, rulebook),
     checkSchedule(employee, next, rulebook),
   )
-}
-
-/**
- * The one lock order of every flow that changes who works when (ADR 0007): employees by id,
- * then shifts by id. Rules are checked after the locks, on what is current.
- */
-export async function lock(
-  db: Executor,
-  who: { employees?: readonly string[]; shifts?: readonly string[] },
-): Promise<void> {
-  const people = [...new Set(who.employees ?? [])]
-  if (people.length > 0) {
-    await db
-      .select({ id: employees.id })
-      .from(employees)
-      .where(inArray(employees.id, people))
-      .orderBy(employees.id)
-      .for('no key update')
-  }
-  const rows = [...new Set(who.shifts ?? [])]
-  if (rows.length > 0) {
-    await db
-      .select({ id: shifts.id })
-      .from(shifts)
-      .where(inArray(shifts.id, rows))
-      .orderBy(shifts.id)
-      .for('update')
-  }
 }

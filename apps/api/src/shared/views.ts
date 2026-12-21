@@ -1,10 +1,10 @@
 import type { ShiftView, Violation as ViolationView } from '@shifts/contracts'
 import {
   assignments,
+  fixedClock,
   noShows,
   points,
   shifts,
-  systemClock,
   users,
   weeks,
   type Executor,
@@ -12,12 +12,7 @@ import {
 import { localDate, localMinute, type Shift, type Violation } from '@shifts/domain'
 import { asc, eq, inArray, type SQL } from 'drizzle-orm'
 
-/** ISO text of an instant. The clock only lends a `Date` to format with; its time is not read. */
-export const isoOf = (instant: number): string => {
-  const date = systemClock.now()
-  date.setTime(instant)
-  return date.toISOString()
-}
+export const isoOf = (instant: number): string => fixedClock(instant).now().toISOString()
 
 export const timeText = (minuteOfDay: number): string =>
   `${String(Math.floor(minuteOfDay / 60)).padStart(2, '0')}:${String(minuteOfDay % 60).padStart(2, '0')}`

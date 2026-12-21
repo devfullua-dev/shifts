@@ -8,12 +8,13 @@ import {
   weeks,
   type Transaction,
 } from '@shifts/db'
+import { lockScheduleRows } from '@shifts/db'
 import { localDate, localInterval, weekStart as mondayOf, type Shift } from '@shifts/domain'
 import { and, eq, isNull } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import type { SessionUser } from '../auth/session.js'
 import { ProblemError } from '../http/problem.js'
-import { brokenBy, loadPeople, loadRulebook, loadShifts, lock } from '../shared/load.js'
+import { brokenBy, loadPeople, loadRulebook, loadShifts } from '../shared/load.js'
 import { announceFree, notify } from '../shared/notify.js'
 import { minuteOf, violationViews } from '../shared/views.js'
 import { emptyShiftFaults } from './faults.js'
@@ -126,7 +127,7 @@ export async function createShift(change: Change, weekStart: string, body: Shift
     position: body.position,
     ...intervalOf(point, body),
   }
-  await lock(tx, { employees: body.employeeId ? [body.employeeId] : [] })
+  await lockScheduleRows(tx, { employeeIds: body.employeeId ? [body.employeeId] : [] })
   const rulebook = await assertAllowed(change, shift, body.employeeId)
   await tx.insert(shifts).values({
     id: shift.id,
@@ -155,9 +156,9 @@ async function existing(change: Change, shiftId: string, next: string | null) {
   const week = await lockWeek(tx, point.id, found.weekStart)
   const [before] = await tx.select().from(assignments).where(eq(assignments.shiftId, shiftId))
   const holder = before?.employeeId ?? null
-  await lock(tx, {
-    employees: [holder, next].filter((id) => id !== null),
-    shifts: [shiftId],
+  await lockScheduleRows(tx, {
+    employeeIds: [holder, next].filter((id) => id !== null),
+    shiftIds: [shiftId],
   })
   const [current] = await tx.select().from(assignments).where(eq(assignments.shiftId, shiftId))
   // A claim or a swap may have changed the holder before the locks were taken.
