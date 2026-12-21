@@ -8,3 +8,4 @@
 | `moves only when a whole number of milliseconds is configured` (`runtime.test.ts`) | перевіряв `offsetClock` і `TEST_CLOCK_OFFSET_MS` | тест видалено | тестовий годинник прибрано: e2e обходяться без нього |
 | `turns an answer outside its contract into 500 and logs it without the address` (`app.test.ts`) | у лозі немає `1234` | у лозі немає `secret-in-address` | `1234` випадково траплявся у `requestId` і валив тест |
 | `does not fail while Redis is away` (`queue.test.ts`) | `stop()` завершується | `jobs.stop()` завершується, а постановка задачі не кидає | `startJobs` повертає об’єкт із постановкою задачі |
+| `run once when several copies start against an empty database` (`migrate.test.ts`) | 20 правил | 26 правил | міграція даних етапу 2 додала шість рядків |

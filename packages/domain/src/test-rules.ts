@@ -22,6 +22,10 @@ const values: Record<RuleKind, number> = {
   no_show_minutes: 30,
   auto_out_minutes: 120,
   swap_expiry_minutes: 720,
+  break_after_minutes: 360,
+  break_minutes: 0,
+  // Longer than any local day, so stage 1 has no daily overtime.
+  overtime_day_minutes: 1500,
 }
 
 export const testRules: Rule[] = Object.entries(values).map(([kind, value]) => ({

@@ -22,6 +22,9 @@ export const ruleKindSchema = z.enum([
   'no_show_minutes',
   'auto_out_minutes',
   'swap_expiry_minutes',
+  'break_after_minutes',
+  'break_minutes',
+  'overtime_day_minutes',
 ])
 
 export const ruleSchema = z.strictObject({
