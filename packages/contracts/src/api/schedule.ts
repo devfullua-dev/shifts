@@ -4,7 +4,6 @@ import {
   instantSchema,
   localDateSchema,
   personSchema,
-  reasonSchema,
 } from '../common.js'
 import { defineRoute } from '../http.js'
 import { shiftSchema } from './shift.js'
@@ -39,7 +38,6 @@ export const timeOffSchema = z.strictObject({
   employee: personSchema,
   from: localDateSchema,
   to: localDateSchema,
-  reason: z.string().nullable(),
   status: timeOffStatusSchema,
 })
 
@@ -116,7 +114,7 @@ export const scheduleRoutes = {
     path: '/time-off',
     access: 'employee',
     body: z
-      .strictObject({ from: localDateSchema, to: localDateSchema, reason: reasonSchema.nullable() })
+      .strictObject({ from: localDateSchema, to: localDateSchema })
       .refine((value) => value.from <= value.to, { path: ['to'], message: 'ends before start' }),
     response: timeOffSchema,
     problems: ['time_off_state'],
