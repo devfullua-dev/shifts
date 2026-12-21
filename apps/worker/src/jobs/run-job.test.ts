@@ -2,7 +2,7 @@ import { currentRequestId } from '@shifts/db'
 import { UnrecoverableError } from 'bullmq'
 import { describe, expect, it } from 'vitest'
 import { runJob, type Processors } from './run-job.js'
-import { describeError } from './start-worker.js'
+import { describeError } from './describe-error.js'
 
 const recorder = () => {
   const runs: string[] = []
