@@ -3,6 +3,7 @@ import { checkDecisionRecord } from './adr.ts'
 import { checkBannedText } from './banned-text.ts'
 import { checkColumnTypes, checkMigrationsCurrent, checkMigrationsUntouched } from './database.ts'
 import { checkFileNames, checkStructure, checkSuppressions } from './files.ts'
+import { checkOpenApi, generateOpenApi } from './openapi.ts'
 import { listRepoFiles, readRepoFile } from './repo.ts'
 import { checkTestChanges } from './test-changes.ts'
 import {
@@ -17,7 +18,12 @@ const root = process.cwd()
 const files = listRepoFiles(root)
 const readManifest = (file: string): Manifest => JSON.parse(readRepoFile(root, file)) as Manifest
 
+const committedOpenApi = files.includes('openapi.json')
+  ? readRepoFile(root, 'openapi.json')
+  : undefined
+
 const errors = [
+  ...checkOpenApi(committedOpenApi, await generateOpenApi(root)),
   ...checkFileNames(files),
   ...checkStructure(files),
   ...files.flatMap((file) => checkSuppressions(file, readRepoFile(root, file))),
