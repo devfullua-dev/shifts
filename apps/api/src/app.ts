@@ -10,6 +10,8 @@ import { ScheduleController } from './schedule/schedule-controller.js'
 import { SwapsController } from './swaps/swaps-controller.js'
 import { NotificationsController } from './notifications/notifications-controller.js'
 import { TimeOffController } from './time-off/time-off-controller.js'
+import { AttendanceController } from './attendance/attendance-controller.js'
+import { PayrollController } from './payroll/payroll-controller.js'
 import { depsToken, type Deps } from './shared/deps.js'
 import { ContractInterceptor } from './http/contract-interceptor.js'
 import { Endpoint } from './http/endpoint.js'
@@ -34,7 +36,7 @@ export async function createApp(parts: AppParts): Promise<INestApplication> {
   const { logger } = parts
   class AppModule {}
   Module({
-    controllers: [HealthController, AuthController, ScheduleController, ManagerController, SwapsController, TimeOffController, NotificationsController, ...(parts.controllers ?? [])],
+    controllers: [HealthController, AuthController, ScheduleController, ManagerController, SwapsController, TimeOffController, NotificationsController, AttendanceController, PayrollController, ...(parts.controllers ?? [])],
     providers: [{ provide: depsToken, useValue: parts }, ...(parts.providers ?? [])],
   })(AppModule)
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
