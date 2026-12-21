@@ -4,6 +4,7 @@ export const configFiles = ['apps/*/src/config.ts']
 export const defaultExportFiles = [
   'eslint.config.js',
   'vitest.config.ts',
+  'vitest.mutation.config.ts',
   'apps/web/next.config.ts',
   'apps/web/app/**/{page,layout,error,not-found,loading,manifest,default,template}.{ts,tsx}',
 ]

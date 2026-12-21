@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "mutate": [
+    "packages/domain/src/**/*.ts",
+    "!packages/domain/src/**/*.test.ts",
+    "!packages/domain/src/test-*.ts"
+  ],
+  "vitest": { "configFile": "vitest.mutation.config.ts", "related": false },
+  "reporters": ["clear-text", "progress-append-only"],
+  "tempDirName": ".stryker-tmp",
+  "thresholds": { "high": 90, "low": 85, "break": 85 }
+}
