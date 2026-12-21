@@ -4,11 +4,6 @@ export interface Clock {
 
 export const systemClock: Clock = { now: () => new Date() }
 
-/** System time moved by a fixed amount, for end-to-end tests that need another moment. */
-export const offsetClock = (offsetMs: number): Clock => ({
-  now: () => new Date(Date.now() + offsetMs),
-})
-
 /** A date, milliseconds since the Unix epoch or an ISO text with an offset. */
 export function fixedClock(instant: Date | number | string): Clock {
   const time = new Date(instant).getTime()

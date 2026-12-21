@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { fixedClock, offsetClock, systemClock } from './clock.js'
+import { fixedClock, systemClock } from './clock.js'
 import { backendEnvShape, parseEnv } from './env.js'
 import { createLogger, withRequestId } from './logger.js'
 
@@ -44,20 +44,6 @@ describe('logger', () => {
 })
 
 describe('clock', () => {
-  it('moves only when a whole number of milliseconds is configured', () => {
-    expect(parseEnv(schema, valid)).not.toHaveProperty('TEST_CLOCK_OFFSET_MS')
-    const moved = parseEnv(schema, { ...valid, TEST_CLOCK_OFFSET_MS: '-86400000' })
-    expect(moved.TEST_CLOCK_OFFSET_MS).toBe(-86_400_000)
-    for (const bad of ['', '1.5', 'tomorrow']) {
-      expect(() => parseEnv(schema, { ...valid, TEST_CLOCK_OFFSET_MS: bad })).toThrow(
-        'TEST_CLOCK_OFFSET_MS',
-      )
-    }
-    const day = 86_400_000
-    const ahead = offsetClock(day).now().getTime() - systemClock.now().getTime()
-    expect(Math.abs(ahead - day)).toBeLessThan(1000)
-  })
-
   it('accepts epoch milliseconds or ISO text and rejects anything else', () => {
     const iso = '2026-12-21T06:00:00.000Z'
     expect(fixedClock(Date.parse(iso)).now()).toEqual(fixedClock(iso).now())
