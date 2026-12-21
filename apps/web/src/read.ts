@@ -40,7 +40,7 @@ export async function read<R extends Route>(
     return await load()
   } catch (error) {
     if (error instanceof Refused && error.code === 'unauthenticated') redirect('/')
-    if (error instanceof Refused && error.code === 'not_found') notFound()
+    if (error instanceof Refused && (error.code === 'not_found' || error.code === 'forbidden')) notFound()
     throw error
   }
 }

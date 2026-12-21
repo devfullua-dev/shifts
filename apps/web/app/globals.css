@@ -92,6 +92,9 @@ td {
   margin: 0 auto;
   font-size: 1.5rem;
 }
+.masked {
+  -webkit-text-security: disc;
+}
 .kiosk .field,
 .kiosk input {
   width: 100%;

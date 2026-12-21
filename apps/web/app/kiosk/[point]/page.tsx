@@ -1,29 +1,36 @@
-import { idSchema } from '@shifts/contracts'
+import { apiRoutes, idSchema } from '@shifts/contracts'
 import { notFound } from 'next/navigation'
 import { Field } from '@/components/field'
 import { Form } from '@/components/form'
+import { callApi } from '@/api'
 import { getT } from '@/i18n'
 
 export default async function Kiosk({ params }: { params: Promise<{ point: string }> }) {
   const point = idSchema.safeParse((await params).point)
   if (!point.success) notFound()
-  const t = await getT()
+  const [place, t] = await Promise.all([
+    callApi(apiRoutes.getKioskPoint, { params: { pointId: point.data } }),
+    getT(),
+  ])
+  if (!place.ok && place.problem.code === 'not_found') notFound()
   return (
     <div className="kiosk">
       <h1>{t('kiosk.title')}</h1>
+      {place.ok && <p>{place.data.name}</p>}
       <Form
         target={{
           form: 'kioskPunch',
           params: { pointId: point.data },
           topics: ['timesheet', 'payroll', 'shifts'],
           points: [point.data],
+          ...(place.ok ? { zone: place.data.timeZone } : {}),
         }}
         idempotent
       >
         <Field
           name="pin"
           label={t('kiosk.pin')}
-          type="password"
+          masked
           inputMode="numeric"
           autoComplete="off"
           maxLength={4}

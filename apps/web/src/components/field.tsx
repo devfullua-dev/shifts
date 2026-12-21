@@ -12,12 +12,14 @@ interface Props {
   inputMode?: 'numeric'
   autoComplete?: string
   maxLength?: number
+  /** Hides the typed value while the field keeps the role of a text box. */
+  masked?: boolean
   /** `<option>` elements turn the field into a select. */
   children?: ReactNode
 }
 
 /** A labelled input with its error beside it. */
-export function Field({ name, label, type = 'text', defaultValue, children, ...rest }: Props) {
+export function Field({ name, label, type = 'text', defaultValue, children, masked, ...rest }: Props) {
   const state = use(FormContext)
   const t = useTranslations('form')
   const id = useId()
@@ -38,7 +40,7 @@ export function Field({ name, label, type = 'text', defaultValue, children, ...r
           {children}
         </select>
       ) : (
-        <input type={type} {...common} {...rest} />
+        <input type={type} {...common} {...rest} {...(masked ? { className: 'masked' } : {})} />
       )}
       {invalid && (
         <span id={`${id}-error`} className="error">
