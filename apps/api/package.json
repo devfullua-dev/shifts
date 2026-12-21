@@ -1,0 +1,10 @@
+{
+  "name": "@shifts/api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@shifts/contracts": "workspace:*",
+    "@shifts/db": "workspace:*",
+    "@shifts/domain": "workspace:*"
+  }
+}

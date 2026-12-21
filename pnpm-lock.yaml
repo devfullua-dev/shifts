@@ -198,6 +198,53 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@24.19.5)(vite@8.4.4(@types/node@24.19.5))
 
+  apps/api:
+    dependencies:
+      '@shifts/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@shifts/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@shifts/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
+
+  apps/web:
+    dependencies:
+      '@shifts/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+
+  apps/worker:
+    dependencies:
+      '@shifts/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@shifts/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@shifts/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
+
+  packages/contracts: {}
+
+  packages/db:
+    dependencies:
+      '@shifts/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@shifts/domain':
+        specifier: workspace:*
+        version: link:../domain
+
+  packages/domain:
+    dependencies:
+      '@shifts/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
 packages:
 
   '@jridgewell/resolve-uri@3.1.3':

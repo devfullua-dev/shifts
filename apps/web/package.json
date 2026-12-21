@@ -1,0 +1,8 @@
+{
+  "name": "@shifts/web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@shifts/contracts": "workspace:*"
+  }
+}

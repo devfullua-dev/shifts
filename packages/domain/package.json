@@ -1,0 +1,11 @@
+{
+  "name": "@shifts/domain",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "dependencies": {
+    "@shifts/contracts": "workspace:*"
+  }
+}

@@ -7,7 +7,7 @@
     "node": ">=24.0.0 <25.0.0"
   },
   "scripts": {
-    "typecheck": "tsc -p scripts/tsconfig.json",
+    "typecheck": "tsc -b && tsc -p apps/web && tsc -p scripts",
     "check": "node scripts/checks/run.ts",
     "test": "vitest run",
     "verify": "pnpm typecheck && pnpm check && pnpm test"
