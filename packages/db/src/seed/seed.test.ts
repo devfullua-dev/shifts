@@ -1,6 +1,7 @@
-import { checkSchedule, createRulebook, localDate, type Employee, type Shift } from '@shifts/domain'
+import { checkSchedule, createRulebook, localDate } from '@shifts/domain'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { Database } from '../client.js'
+import { loadCandidates } from '../load-candidates.js'
 import { loadRules } from '../load-rules.js'
 import * as t from '../schema.js'
 import { createTestDatabase } from '../testing/index.js'
@@ -71,43 +72,17 @@ describe('seed', () => {
   it('breaks no rule and leaves no published shift without an outcome', async () => {
     const { db } = one
     const rules = createRulebook(await loadRules(db))
-    const points = new Map((await db.select().from(t.points)).map((point) => [point.id, point]))
-    const shifts = await db.select().from(t.shifts)
     const assignments = await db.select().from(t.assignments)
-    const rates = await db.select().from(t.rates)
-    const links = await db.select().from(t.employeePoints)
     const punches = await db.select().from(t.punches)
-    const absences = await db.select().from(t.unavailability)
-    const leaves = await db.select().from(t.timeOff)
-    const byId = new Map(shifts.map((shift) => [shift.id, shift]))
-    for (const person of await db.select().from(t.employees)) {
-      const employee: Employee = {
-        id: person.id,
-        birthDate: person.birthDate,
-        positions: rates.filter((r) => r.employeeId === person.id).map((r) => r.position),
-        pointIds: links.filter((l) => l.employeeId === person.id).map((l) => l.pointId),
-        contractMinutes: person.contractWeekMinutes,
-        unavailability: absences.filter((a) => a.employeeId === person.id),
-        leaves: leaves
-          .filter((l) => l.employeeId === person.id && l.status === 'approved')
-          .map((l) => ({ from: l.fromDate, to: l.toDate })),
-        overtimeWeeks: [],
-      }
-      const held: Shift[] = assignments
-        .filter((item) => item.employeeId === person.id)
-        .map((item) => {
-          const shift = byId.get(item.shiftId)!
-          const point = points.get(shift.pointId)!
-          return {
-            id: shift.id,
-            pointId: shift.pointId,
-            position: shift.position,
-            country: point.country,
-            zone: point.timeZone,
-            start: shift.startsAt,
-            end: shift.endsAt,
-          }
-        })
+    const everyone = await db.select().from(t.employees)
+    const around = {
+      start: Math.min(...assignments.map((item) => item.startsAt)),
+      end: Math.max(...assignments.map((item) => item.endsAt)),
+    }
+    const employeeIds = everyone.map((person) => person.id)
+    const candidates = await loadCandidates(db, { employeeIds, around, date: anchorWeek })
+    expect(candidates.flatMap((candidate) => candidate.shifts)).toHaveLength(assignments.length)
+    for (const { employee, shifts: held } of candidates) {
       expect(checkSchedule(employee, held, rules)).toEqual([])
     }
     const past = assignments.filter(

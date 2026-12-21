@@ -4,6 +4,7 @@ import { eq, inArray } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { loadRules } from './load-rules.js'
+import { lockScheduleRows } from './lock-schedule-rows.js'
 import * as t from './schema.js'
 import { createTestDatabase } from './testing/index.js'
 
@@ -198,5 +199,20 @@ describe('stage 1 rules', () => {
         expect(rulebook.value(kind, country, '2026-12-21')).toEqual(expect.any(Number))
       }
     }
+  })
+})
+
+describe('lock order', () => {
+  it('lets flows that name the same rows in opposite order finish without a deadlock', async () => {
+    const shiftIds = [(await addShift(200, 204)).id, (await addShift(210, 214)).id]
+    const employeeIds = [ids.first, ids.second]
+    const flow = (people: string[], rows: string[]) =>
+      database.db.transaction((tx) => lockScheduleRows(tx, { employeeIds: people, shiftIds: rows }))
+    const flows = Array.from({ length: 20 }, (_, index) =>
+      index % 2 === 0
+        ? flow(employeeIds, shiftIds)
+        : flow(employeeIds.toReversed(), shiftIds.toReversed()),
+    )
+    await expect(Promise.all(flows)).resolves.toHaveLength(20)
   })
 })
