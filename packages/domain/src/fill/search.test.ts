@@ -126,6 +126,28 @@ describe('search', () => {
     expect(branchAndBound(problem)).toEqual([1])
   })
 
+  it('gives a place to the first of equal candidates, whatever order they arrive in', () => {
+    const people = ['e2', 'e0', 'e1'].map((id) => ({ employee: employee({ id }), shifts: [] }))
+    const problem = createProblem(
+      [shift('2027-01-04', '07:00', '15:00', { id: 'bar' })],
+      people,
+      week,
+      rulebook,
+    )
+    expect(branchAndBound(problem)).toEqual([0])
+    expect(problem.people[0]!.employee.id).toBe('e0')
+  })
+
+  it('takes places in the order of their start and then of their id', () => {
+    const places = [
+      shift('2027-01-05', '07:00', '15:00', { id: 'later' }),
+      shift('2027-01-04', '07:00', '15:00', { id: 'b' }),
+      shift('2027-01-04', '07:00', '15:00', { id: 'a' }),
+    ]
+    const problem = createProblem(places, [], week, rulebook)
+    expect(problem.slots.map((slot) => slot.id)).toEqual(['a', 'b', 'later'])
+  })
+
   it('counts only the minutes of the planned week', () => {
     const problem = createProblem(
       [shift('2027-01-10', '20:00', '04:00', { id: 'night' })],

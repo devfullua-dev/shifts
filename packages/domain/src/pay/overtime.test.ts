@@ -28,6 +28,18 @@ describe('weekly overtime', () => {
       .toEqual([[600, false], [120, true]])
   })
 
+  it('stops at midnight of Sunday for a shift that runs into the next week', () => {
+    const night = day('2027-01-10', '20:00', '04:00')
+    const before = [...week, ...day('2027-01-08'), ...night]
+    const marked = markOvertime(before, rulebook).filter((piece) => piece.shiftId === night[0]!.shiftId)
+    expect(marked.map((piece) => [piece.date, (piece.end - piece.start) / minute, piece.overtime]))
+      .toEqual([
+        ['2027-01-10', 120, true],
+        ['2027-01-10', 120, true],
+        ['2027-01-11', 240, false],
+      ])
+  })
+
   it('starts counting again on Monday', () => {
     const next = day('2027-01-11')
     const all = [...week, ...day('2027-01-08'), ...next]
