@@ -99,6 +99,20 @@ export function localInterval(
   return { start: toInstant(date, startMinute, zone), end: toInstant(endDate, endMinute, zone) }
 }
 
+/**
+ * A repeating local interval such as a demand template. Unlike a time somebody typed, it must
+ * exist every week, so an edge skipped by the spring transition moves forward.
+ */
+export function recurringInterval(
+  date: LocalDate,
+  startMinute: number,
+  endMinute: number,
+  zone: TimeZone,
+): Interval {
+  const endDate = endMinute > startMinute ? date : addDays(date, 1)
+  return { start: boundary(date, startMinute, zone), end: boundary(endDate, endMinute, zone) }
+}
+
 export const dayStart = (date: LocalDate, zone: TimeZone): Instant => toInstant(date, 0, zone)
 
 /** Cuts an interval at every local midnight of the zone. */

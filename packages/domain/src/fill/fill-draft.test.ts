@@ -29,6 +29,15 @@ describe('open places', () => {
   })
 })
 
+describe('open places on a transition night', () => {
+  it('moves a skipped edge of a template forward instead of failing', () => {
+    const night = { ...template(6), fromMinute: 1320, toMinute: 210 }
+    const [place] = openPlaces(point, '2027-03-22', [night], [])
+    expect(place?.start).toBe(Date.parse('2027-03-27T20:00:00Z'))
+    expect(place?.end).toBe(Date.parse('2027-03-28T01:30:00Z'))
+  })
+})
+
 describe('fill draft', () => {
   const places = openPlaces(point, week, [1, 2, 3].map((day) => template(day)), [])
 

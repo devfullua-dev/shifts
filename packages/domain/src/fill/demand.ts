@@ -1,6 +1,6 @@
 import type { Country, LocalDate, Position, TimeZone } from '@shifts/contracts'
 import type { Shift } from '../constraints/model.js'
-import { addDays, localInterval, weekday } from '../time.js'
+import { addDays, recurringInterval, weekday } from '../time.js'
 
 export interface DemandTemplate {
   pointId: string
@@ -29,7 +29,7 @@ export function openPlaces(
     return templates
       .filter((item) => item.pointId === point.id && item.weekday === weekday(date))
       .flatMap((item) => {
-        const interval = localInterval(date, item.fromMinute, item.toMinute, point.zone)
+        const interval = recurringInterval(date, item.fromMinute, item.toMinute, point.zone)
         const covered = existing.filter(
           (shift) =>
             shift.pointId === point.id &&
