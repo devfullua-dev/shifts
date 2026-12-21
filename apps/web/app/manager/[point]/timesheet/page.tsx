@@ -64,7 +64,7 @@ function Row({ row, locale, zone, pointId, back }: RowProps) {
   )
 
   return (
-    <li>
+    <li aria-labelledby={label}>
       <p id={label}>
         {shiftText(shift, locale)}, {person?.name ?? t('week.free')}
       </p>

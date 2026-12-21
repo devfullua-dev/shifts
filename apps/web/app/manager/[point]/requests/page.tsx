@@ -53,7 +53,7 @@ export default async function Requests({ params, searchParams }: Props) {
       {requests.swaps.length === 0 && <p>{t('schedule.none')}</p>}
       <ul className="cards">
         {requests.swaps.map((swap) => (
-          <li key={swap.id}>
+          <li key={swap.id} aria-labelledby={`swap-${swap.id}`}>
             <p id={`swap-${swap.id}`}>
               {shiftText(swap.shift, user.locale)} — {swap.from.name} →{' '}
               {swap.acceptedBy?.name ?? swap.to?.name ?? t('swap.anyone')}
@@ -79,7 +79,7 @@ export default async function Requests({ params, searchParams }: Props) {
       {requests.timeOff.length === 0 && <p>{t('schedule.none')}</p>}
       <ul className="cards">
         {requests.timeOff.map((request) => (
-          <li key={request.id}>
+          <li key={request.id} aria-labelledby={`off-${request.id}`}>
             <p id={`off-${request.id}`}>
               {request.employee.name}: {formatDay(request.from, user.locale)} –{' '}
               {formatDay(request.to, user.locale)}

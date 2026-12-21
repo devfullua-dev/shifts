@@ -39,7 +39,7 @@ export default async function Schedule({ searchParams }: { searchParams: Search 
   const ahead = mine.shifts.filter((shift) => shift.date >= today)
 
   const swapItem = (swap: SwapView, incoming: boolean) => (
-    <li key={swap.id}>
+    <li key={swap.id} aria-labelledby={`swap-${swap.id}`}>
       <p id={`swap-${swap.id}`}>
         {text(swap.shift)} — {swap.from.name} → {swap.to?.name ?? t('swap.anyone')}
         {swap.returnShift && ` (${t('swap.inReturn')}: ${text(swap.returnShift)})`}
@@ -102,7 +102,7 @@ export default async function Schedule({ searchParams }: { searchParams: Search 
       {mine.shifts.length === 0 && <p>{t('schedule.none')}</p>}
       <ul className="cards">
         {mine.shifts.map((shift) => (
-          <li key={shift.id}>
+          <li key={shift.id} aria-labelledby={`mine-${shift.id}`}>
             <p id={`mine-${shift.id}`}>{text(shift)}</p>
             {shift.date >= today && !offered.has(shift.id) && (
               <Form
@@ -136,7 +136,7 @@ export default async function Schedule({ searchParams }: { searchParams: Search 
       {open.shifts.length === 0 && <p>{t('schedule.none')}</p>}
       <ul className="cards">
         {open.shifts.map((shift) => (
-          <li key={shift.id}>
+          <li key={shift.id} aria-labelledby={`open-${shift.id}`}>
             <p id={`open-${shift.id}`}>
               {shift.urgent && <strong>{t('schedule.urgent')} </strong>}
               {text(shift)}

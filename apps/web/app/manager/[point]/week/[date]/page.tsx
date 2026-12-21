@@ -46,7 +46,7 @@ export default async function Week({ params, searchParams }: Props) {
     const label = `shift-${shift.id}`
     const target = { params: { pointId, shiftId: shift.id }, ...change, back }
     return (
-      <div key={shift.id}>
+      <div key={shift.id} role="group" aria-labelledby={label}>
         <p id={label}>
           {formatDay(shift.date, user.locale)} {shift.startTime}–{shift.endTime},{' '}
           {t(`position.${shift.position}`)}, {shift.employee?.name ?? t('week.free')}
@@ -153,7 +153,7 @@ export default async function Week({ params, searchParams }: Props) {
       <h2>{t('week.hours')}</h2>
       <ul className="cards">
         {week.employees.map((person) => (
-          <li key={person.id}>
+          <li key={person.id} aria-labelledby={`person-${person.id}`}>
             <p id={`person-${person.id}`}>
               {person.name}: {formatMinutes(person.minutes)} /{' '}
               {formatMinutes(person.contractMinutes)}
