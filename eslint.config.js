@@ -1,9 +1,7 @@
 import js from '@eslint/js'
 import { createNodeResolver, importX } from 'eslint-plugin-import-x'
 import tseslint from 'typescript-eslint'
-
-const clockFiles = ['packages/db/src/clock.ts']
-const configFiles = ['apps/*/src/config.ts']
+import { clockFiles, configFiles, defaultExportFiles } from './scripts/checks/exceptions.ts'
 
 const clockSyntax = [
   { selector: "NewExpression[callee.name='Date']", message: 'Use the clock module.' },
@@ -70,12 +68,7 @@ export default tseslint.config(
   },
   { files: configFiles, rules: { 'no-restricted-properties': ['error', clockProperty] } },
   {
-    files: [
-      'eslint.config.js',
-      'vitest.config.ts',
-      'apps/web/next.config.ts',
-      'apps/web/app/**/{page,layout,error,not-found,loading,manifest,default,template}.{ts,tsx}',
-    ],
+    files: defaultExportFiles,
     rules: { 'import-x/no-default-export': 'off' },
   },
   {
