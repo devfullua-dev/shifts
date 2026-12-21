@@ -31,7 +31,7 @@ Node 24 LTS, pnpm 12.30.1, TypeScript 6.0.3 (7.x ще не підтримує ty
 - [x] Заборони: `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `any`, `.skip/.only/.todo`, `test.fixme`, `new Date()`/`Date.now()` поза годинником, `process.env` поза конфігом
 - [x] Файли kebab-case (виняток — `README.md`, `Dockerfile`), default export лише там, де вимагають Next.js або інструменти (ADR 0001)
 - [x] `pnpm verify`: typecheck, lint, версії, файли, `test-changes.md`, ADR, пошук заборонених конструкцій у тексті, тести
-- [ ] `verify`: OpenAPI (1.4), міграції (1.3), `uk`/`pl` (1.6) — разом з артефактами
+- [ ] `verify`: OpenAPI (1.4), `uk`/`pl` (1.6) — разом з артефактами; міграції перевіряються з 1.3
 - [ ] `verify` до 6 хвилин на 4 ядрах і 8 ГБ (зараз секунди; заміряти в 1.7)
 - [x] Конфіг `api` і `worker` через Zod при старті, повний `.env.example`, pino JSON з `requestId`
 - [ ] Конфіг `web` (1.6), передавання `requestId` web → api → задачі (1.4–1.6)
@@ -81,20 +81,33 @@ Node 24 LTS, pnpm 12.30.1, TypeScript 6.0.3 (7.x ще не підтримує ty
 
 **Створені файли:** `packages/contracts/src/{common,rules,pay}.ts`, `packages/domain/src/{time,rules,attendance}.ts`, `packages/domain/src/{constraints,pay,fill}/*`, `packages/domain/src/properties.test.ts`, `scripts/checks/commits.ts`, `stryker.config.json`, `vitest.mutation.config.ts`, `docs/adr/{0003,0004,0005}-*.md`. Схеми помилок і задач з'являться в 1.4 і 1.5.
 
-### 1.3 База і сід
+### 1.3 База і сід — виконано
 
 **Мета:** схема, яка сама не допускає некоректних станів.
 
-- [ ] Схема лише в Drizzle; у базі тільки `timestamptz` і `date`; гроші цілими
-- [ ] Міграції drizzle-kit, наявні не редагуються; сирий SQL лише в `packages/db/src/sql/` з поясненням
-- [ ] База відхиляє: накладення змін одного працівника, двох на одну зміну, `UPDATE`/`DELETE` журналу відміток, зміну закритого листа
-- [ ] Правила етапу 1 — міграцією даних
-- [ ] Детермінований сід: 3 точки, 18 працівників (3 у двох київських, 2 по 17 років), 3 управляючих, бухгалтер, посади й ставки з дат, шаблони потреби, 4 опубліковані тижні з відмітками і 2 чернетки (~400 змін, ~700 відміток), свята UA і PL 2026–2027
-- [ ] Єдиний модуль Redis: `shifts:cache:` з TTL, черга лише `shifts:bull:`
-- [ ] `verify`: `sql` лише в `packages/db/src/sql/`, `ioredis` лише в модулі Redis, гроші без `float`/`numeric`, час лише `timestamptz`/`date`
-- [ ] Конфіг drizzle-kit: без default export або доповнення ADR 0001
+- [x] Схема лише в Drizzle; у базі тільки `timestamptz` і `date`; гроші цілими
+- [x] Міграції drizzle-kit, наявні не редагуються; сирий SQL лише в `packages/db/src/sql/` з поясненням
+- [x] База відхиляє: накладення змін одного працівника, двох на одну зміну, `UPDATE`/`DELETE` журналу відміток, зміну закритого листа
+- [x] Правила етапу 1 — міграцією даних
+- [x] Детермінований сід: 3 точки, 18 працівників (3 у двох київських, 2 по 17 років), 3 управляючих, бухгалтер, посади й ставки з дат, шаблони потреби, 4 опубліковані тижні з відмітками і 2 чернетки (~400 змін, ~700 відміток), свята UA і PL 2026–2027
+- [x] Єдиний модуль Redis: `shifts:cache:` з TTL, черга лише `shifts:bull:`
+- [x] `verify`: `sql` лише в `packages/db/src/sql/`, `ioredis` лише в модулі Redis, гроші без `float`/`numeric`, час лише `timestamptz`/`date`
+- [x] Конфіг drizzle-kit: без default export або доповнення ADR 0001
 
-**Файли:** `packages/db/src/{schema,sql,seed,redis,clock}/*`, `drizzle.config.ts`.
+**Як влаштовано**
+
+- `schema/`: таблиці; `timestamptz` у коді — `Instant` домену, `date` — рядок.
+- `sql/`: тіла `CHECK`, міграції, блокування; захисти — міграція `0002`, правила етапу 1 — `0003` (ADR 0006).
+- `seed/`: чотири опубліковані тижні й дві чернетки (пн–вт) заповнює домен; 400 змін, 690 відміток, 3 «не вийшов». `node packages/db/dist/cli.js <url>` мігрує й сідить порожню базу.
+- `redis/`: єдиний клієнт, кеш `shifts:cache:` з TTL і single-flight, префікс черги `shifts:bull`.
+- `@shifts/db/testing`: PostgreSQL і Redis у Testcontainers (один раз на прогін), своя база на кожен файл тестів.
+- drizzle-kit запускається з прапорцями (`pnpm db:generate`), файлу конфігурації немає.
+
+**Обмеження:** у минулих тижнях сіду 4 зміни лишилися без працівника; пізні зміни п'ятниці й суботи є лише в Подолі та Варшаві.
+
+**Створені файли:** `packages/db/src/{client,pin,load-rules,cli,schema}.ts`, `packages/db/src/{schema,sql,seed,redis,testing}/*`, `scripts/checks/database.ts`, `docs/adr/0006-database-guarantees.md`.
+
+**Перевірки (21.12.2026):** `pnpm verify` проходить; захисти перевірені на PostgreSQL у Testcontainers, сід дає однакові рядки у двох базах; зміна схеми без міграції валить перевірку.
 
 ### 1.4 API
 
