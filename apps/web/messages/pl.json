@@ -1,0 +1,59 @@
+{
+  "app": { "name": "Zmiany" },
+  "nav": {
+    "label": "Menu główne",
+    "schedule": "Mój grafik",
+    "week": "Tydzień lokalu",
+    "timesheet": "Ewidencja",
+    "requests": "Wnioski",
+    "payroll": "Rozliczenia",
+    "notifications": "Powiadomienia"
+  },
+  "language": { "uk": "Українською", "pl": "Po polsku" },
+  "auth": { "title": "Logowanie", "signInAs": "Zaloguj jako {name}", "signOut": "Wyloguj" },
+  "role": { "employee": "pracownik", "manager": "kierownik", "accountant": "księgowość" },
+  "form": { "invalid": "Sprawdź to pole", "saved": "Zapisano" },
+  "kiosk": {
+    "title": "Tablet do odbić",
+    "pin": "Kod PIN",
+    "in": "Wejście",
+    "out": "Wyjście",
+    "done": { "in": "{name}: wejście zapisane {time}", "out": "{name}: wyjście zapisane {time}" }
+  },
+  "problem": {
+    "validation": "Dane są wypełnione błędnie",
+    "unauthenticated": "Zaloguj się ponownie",
+    "invalid_pin": "Błędny kod PIN",
+    "forbidden": "Brak dostępu",
+    "not_found": "Nie znaleziono",
+    "rule_violation": "Naruszone są zasady grafiku",
+    "shift_taken": "Zmiana jest już zajęta",
+    "week_state": "Stan tygodnia już się zmienił",
+    "swap_state": "Stan zamiany już się zmienił",
+    "swap_expired": "Termin zamiany minął",
+    "time_off_state": "Wniosek o wolne ma już inny stan lub nakłada się na istniejący",
+    "period_closed": "Okres jest już zamknięty",
+    "period_not_finished": "Okres jeszcze się nie skończył",
+    "punch_not_allowed": "Teraz nie ma zmiany dla tego odbicia",
+    "conflict": "Dane się zmieniły, spróbuj ponownie",
+    "idempotency_conflict": "Odśwież stronę i powtórz",
+    "payload_too_large": "Żądanie jest zbyt duże",
+    "too_many_requests": "Zbyt wiele prób, poczekaj",
+    "internal": "Nieoczekiwany błąd",
+    "unavailable": "Brak połączenia z serwerem, spróbuj ponownie"
+  },
+  "violation": {
+    "shift_length": "Zmiana musi trwać od 4 do 12 godzin",
+    "not_qualified": "Brak uprawnień do stanowiska",
+    "not_at_point": "Nie pracuje w tym lokalu",
+    "overlap": "Nakłada się na inną zmianę",
+    "rest": "Za krótki odpoczynek między zmianami",
+    "consecutive_days": "Zbyt wiele dni z rzędu",
+    "week_limit": "Przekroczony tygodniowy limit godzin",
+    "overtime_unconfirmed": "Nadgodziny niepotwierdzone",
+    "unavailable_weekly": "Stała niedostępność w tym dniu",
+    "unavailable_leave": "Wolne w tym dniu",
+    "minor_night": "Niepełnoletni nie mogą pracować w nocy",
+    "minor_day_limit": "Niepełnoletni nie mogą pracować ponad 8 godzin na dobę"
+  }
+}
