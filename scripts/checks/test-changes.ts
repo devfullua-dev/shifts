@@ -50,8 +50,16 @@ export function hasChangedExpectations(before: string, after: string): boolean {
   })
 }
 
+/**
+ * The repository is named explicitly: `git rebase --exec` and hooks export `GIT_DIR`, which would
+ * otherwise win over the directory given here.
+ */
 const git = (root: string, args: string[]): string =>
-  execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+  execFileSync('git', ['--git-dir=.git', '--work-tree=.', ...args], {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  })
 
 function checkDiff(root: string, base: string, target?: string): string[] {
   const range = target ? [base, target] : [base]

@@ -8,18 +8,23 @@ import { checkTestChanges, hasChangedExpectations } from './test-changes.ts'
 const spec = (value: number): string => `it('sum', () => { expect(sum()).toBe(${value}) })`
 let repository = ''
 
+/** Never touches the real repository, even when `GIT_DIR` is inherited from a rebase or a hook. */
+function git(...args: string[]): void {
+  execFileSync('git', ['--git-dir=.git', '--work-tree=.', ...args], { cwd: repository })
+}
+
 function commit(files: Record<string, string>): void {
   for (const [name, content] of Object.entries(files)) {
     writeFileSync(join(repository, name), content)
   }
   const identity = ['-c', 'user.name=check', '-c', 'user.email=check@localhost']
-  execFileSync('git', ['add', '-A'], { cwd: repository })
-  execFileSync('git', [...identity, 'commit', '-qm', 'step'], { cwd: repository })
+  git('add', '-A')
+  git(...identity, 'commit', '-qm', 'step')
 }
 
 function createRepository(): void {
   repository = mkdtempSync(join(tmpdir(), 'test-changes-'))
-  execFileSync('git', ['init', '-q'], { cwd: repository })
+  git('init', '-q')
   mkdirSync(join(repository, 'docs'))
   commit({ 'sum.test.ts': spec(1) })
 }
