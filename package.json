@@ -9,13 +9,14 @@
   "scripts": {
     "typecheck": "tsc -b && tsc -p apps/web && tsc -p scripts",
     "check": "node scripts/checks/run.ts",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "verify": "pnpm typecheck && pnpm lint && pnpm check && pnpm test",
     "lint": "eslint . --max-warnings 0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/node": "24.19.5",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-plugin-import-x": "4.20.4",
     "typescript": "6.0.3",
