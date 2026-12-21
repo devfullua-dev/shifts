@@ -1,9 +1,18 @@
 import type { Rulebook } from '../rules.js'
+import { availability, minorLimits, weekLimits } from './limit-checks.js'
 import { factsOf, type Check, type Employee, type Shift, type Violation } from './model.js'
 import { consecutiveDays, restAndOverlap } from './sequence-checks.js'
 import { qualification, shiftLength } from './shift-checks.js'
 
-const checks: Check[] = [shiftLength, qualification, restAndOverlap, consecutiveDays]
+const checks: Check[] = [
+  shiftLength,
+  qualification,
+  restAndOverlap,
+  consecutiveDays,
+  weekLimits,
+  minorLimits,
+  availability,
+]
 
 const key = (item: Violation): string => `${item.shiftId}:${item.code}`
 
