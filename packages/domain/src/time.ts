@@ -46,6 +46,20 @@ const offsetAt = (instant: Instant, zone: TimeZone): number =>
  * a time repeated by the autumn transition means its first occurrence.
  */
 export function toInstant(date: LocalDate, minuteOfDay: number, zone: TimeZone): Instant {
+  const { matches } = resolve(date, minuteOfDay, zone)
+  if (matches.length === 0) {
+    throw new RangeError(`Local time ${date} ${minuteOfDay} does not exist in ${zone}`)
+  }
+  return Math.min(...matches)
+}
+
+/** Edge of a daily window: a skipped time moves forward instead of failing. */
+function boundary(date: LocalDate, minuteOfDay: number, zone: TimeZone): Instant {
+  const { matches, skipped } = resolve(date, minuteOfDay, zone)
+  return matches.length > 0 ? Math.min(...matches) : skipped
+}
+
+function resolve(date: LocalDate, minuteOfDay: number, zone: TimeZone) {
   if (!Number.isInteger(minuteOfDay) || minuteOfDay < 0 || minuteOfDay >= 24 * 60) {
     throw new RangeError(`Invalid minute of day: ${minuteOfDay}`)
   }
@@ -53,10 +67,18 @@ export function toInstant(date: LocalDate, minuteOfDay: number, zone: TimeZone):
   const matches = [wall - day, wall + day]
     .map((probe) => wall - offsetAt(probe, zone))
     .filter((instant) => instant + offsetAt(instant, zone) === wall)
-  if (matches.length === 0) {
-    throw new RangeError(`Local time ${date} ${minuteOfDay} does not exist in ${zone}`)
-  }
-  return Math.min(...matches)
+  return { matches, skipped: wall - offsetAt(wall - day, zone) }
+}
+
+/** A local interval; an end that is not after the start belongs to the next day. */
+export function localInterval(
+  date: LocalDate,
+  startMinute: number,
+  endMinute: number,
+  zone: TimeZone,
+): Interval {
+  const endDate = endMinute > startMinute ? date : addDays(date, 1)
+  return { start: toInstant(date, startMinute, zone), end: toInstant(endDate, endMinute, zone) }
 }
 
 export const dayStart = (date: LocalDate, zone: TimeZone): Instant => toInstant(date, 0, zone)
@@ -84,7 +106,7 @@ export function windowOnDay(
   toMinute: number,
 ): Interval[] {
   const at = (value: number): Instant =>
-    value >= 24 * 60 ? dayStart(addDays(date, 1), zone) : toInstant(date, value, zone)
+    value >= 24 * 60 ? dayStart(addDays(date, 1), zone) : boundary(date, value, zone)
   if (fromMinute < toMinute) return [{ start: at(fromMinute), end: at(toMinute) }]
   return [
     { start: at(0), end: at(toMinute) },
