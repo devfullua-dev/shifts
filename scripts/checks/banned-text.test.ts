@@ -16,6 +16,7 @@ describe('banned text', () => {
     join('Date', '.now()'),
     join('process', '.env.PORT'),
     join('export ', 'default 1'),
+    join('import { TZDate } fr', "om '@date-fns/tz'"),
   ])('is found even inside a string literal: %s', (code) => {
     expect(checkBannedText('apps/api/src/a.ts', quoted(code))).toHaveLength(1)
   })

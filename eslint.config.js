@@ -1,7 +1,7 @@
 import js from '@eslint/js'
 import { createNodeResolver, importX } from 'eslint-plugin-import-x'
 import tseslint from 'typescript-eslint'
-import { clockFiles, configFiles, defaultExportFiles } from './scripts/checks/exceptions.ts'
+import { clockFiles, configFiles, defaultExportFiles, timeZoneFiles } from './scripts/checks/exceptions.ts'
 
 const clockSyntax = [
   { selector: "NewExpression[callee.name='Date']", message: 'Use the clock module.' },
@@ -70,6 +70,16 @@ export default tseslint.config(
   {
     files: defaultExportFiles,
     rules: { 'import-x/no-default-export': 'off' },
+  },
+  {
+    files: ['**/*.ts', '**/*.tsx'],
+    ignores: timeZoneFiles,
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        { paths: [{ name: '@date-fns/tz', message: 'Only the domain time module converts zones.' }] },
+      ],
+    },
   },
   {
     files: ['apps/web/**'],

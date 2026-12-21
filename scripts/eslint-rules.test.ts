@@ -25,6 +25,7 @@ describe('lint boundaries and bans', { timeout: 60_000 }, () => {
     [api, "import '@shifts/worker'", 'no-restricted-imports'],
     [worker, "import '@shifts/api'", 'no-restricted-imports'],
     [domain, "import '@shifts/db'", 'no-restricted-imports'],
+    [domain, "import '@date-fns/tz'", '@typescript-eslint/no-restricted-imports'],
     [domain, "import 'node:fs'", 'no-restricted-imports'],
     [api, "import '../../../packages/db/src/index.js'", 'import-x/no-relative-packages'],
     [api, `export const a = new ${date}()`, 'no-restricted-syntax'],

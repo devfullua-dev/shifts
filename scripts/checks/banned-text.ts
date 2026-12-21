@@ -1,5 +1,5 @@
 import { matchesGlob } from 'node:path'
-import { clockFiles, configFiles, defaultExportFiles } from './exceptions.ts'
+import { clockFiles, configFiles, defaultExportFiles, timeZoneFiles } from './exceptions.ts'
 
 interface Ban {
   label: string
@@ -14,6 +14,7 @@ const bans: Ban[] = [
   { label: 'current date outside the clock', pattern: /new\s+Date\s*\(/, allowedIn: clockFiles },
   { label: 'current time outside the clock', pattern: /Date\.now\s*\(/, allowedIn: clockFiles },
   { label: 'environment outside config', pattern: /process\.env/, allowedIn: configFiles },
+  { label: 'zone library outside the time module', pattern: /from\s+['"]@date-fns\/tz/, allowedIn: timeZoneFiles },
   { label: 'default export', pattern: /export\s+default\b/, allowedIn: defaultExportFiles },
 ].map((ban) => ({ allowedIn: [], ...ban }))
 
