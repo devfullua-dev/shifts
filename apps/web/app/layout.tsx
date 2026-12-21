@@ -21,6 +21,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
       [`/manager/${point}/week`, t('nav.week')],
       [`/manager/${point}/timesheet`, t('nav.timesheet')],
       [`/manager/${point}/requests`, t('nav.requests')],
+      [`/manager/${point}/violations`, t('nav.violations')],
     ],
     accountant: [['/payroll', t('nav.payroll')]],
   }

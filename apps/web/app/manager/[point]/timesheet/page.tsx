@@ -46,6 +46,7 @@ function Row({ row, locale, zone, pointId, back }: RowProps) {
     row.noShow && `${t('timesheet.noShow')}${row.absent ? `: ${row.absent.name}` : ''}`,
     row.needsReview && t('timesheet.needsReview'),
     row.earlyApproved && t('timesheet.earlyApproved'),
+    row.autoBreak && t('timesheet.autoBreak'),
   ].filter(Boolean)
   const target = {
     form: 'correctAttendance' as const,
@@ -71,6 +72,11 @@ function Row({ row, locale, zone, pointId, back }: RowProps) {
       <p>
         {t('kiosk.in')}: {punch(row.in)}; {t('kiosk.out')}: {punch(row.out)}
       </p>
+      {row.breakAt && (
+        <p>
+          {t('timesheet.break')}: {formatInstant(row.breakAt, locale, zone)}
+        </p>
+      )}
       {flags.length > 0 && <p className="error">{flags.join('. ')}</p>}
       {row.corrections.length > 0 && (
         <ul>

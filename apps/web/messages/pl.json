@@ -8,6 +8,7 @@
     "week": "Tydzień lokalu",
     "timesheet": "Ewidencja",
     "requests": "Wnioski",
+    "violations": "Naruszenia",
     "payroll": "Rozliczenia",
     "notifications": "Powiadomienia"
   },
@@ -36,9 +37,11 @@
     "pin": "Kod PIN",
     "in": "Wejście",
     "out": "Wyjście",
+    "break": "Przerwa",
     "done": {
       "in": "{name}: wejście zapisane {time}",
-      "out": "{name}: wyjście zapisane {time}"
+      "out": "{name}: wyjście zapisane {time}",
+      "break": "{name}: przerwa zapisana {time}"
     },
     "offline": "Brak połączenia",
     "offlineHint": "Bez połączenia odbicia nie są przyjmowane: czas liczy tylko serwer. Spróbuj później."
@@ -157,6 +160,9 @@
     "approve": "Zatwierdź",
     "reject": "Odrzuć"
   },
+  "violations": {
+    "none": "Brak naruszeń"
+  },
   "timesheet": {
     "show": "Pokaż",
     "badRange": "Błędny zakres dat",
@@ -164,6 +170,8 @@
     "noShow": "Nieobecność",
     "needsReview": "Wymaga sprawdzenia",
     "earlyApproved": "Wcześniejsze przyjście zatwierdzone",
+    "break": "Przerwa",
+    "autoBreak": "Przerwa potrącona automatycznie",
     "source": {
       "kiosk": "tablet",
       "auto": "automatycznie",

@@ -49,6 +49,9 @@ export default async function Kiosk({ params }: { params: Promise<{ point: strin
           <button type="submit" name="punch" value="out">
             {t('kiosk.out')}
           </button>
+          <button type="submit" name="punch" value="break">
+            {t('kiosk.break')}
+          </button>
         </Form>
       </Connection>
       <Script src="/register-sw.js" />
