@@ -7,6 +7,10 @@ describe('file checks', () => {
     expect(checkFileNames(files)).toEqual([])
   })
 
+  it('accepts a route group of Next.js', () => {
+    expect(checkFileNames(['apps/web/app/(staff)/page.tsx'])).toEqual([])
+  })
+
   it('rejects camelCase and snake_case names', () => {
     expect(checkFileNames(['apps/api/src/shiftService.ts', 'docs/my_notes.md'])).toHaveLength(2)
   })

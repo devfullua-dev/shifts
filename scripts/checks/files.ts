@@ -8,7 +8,11 @@ const workspaces = ['apps/web', 'apps/api', 'apps/worker']
 
 function isKebab(segment: string): boolean {
   if (conventionalNames.has(segment)) return true
-  const name = segment.replace(/^\./, '').replace(/^\[{1,2}(\.\.\.)?(.+?)\]{1,2}$/, '$2')
+  // Next.js writes dynamic segments as [name] and route groups as (name).
+  const name = segment
+    .replace(/^\./, '')
+    .replace(/^\[{1,2}(\.\.\.)?(.+?)\]{1,2}$/, '$2')
+    .replace(/^\((.+)\)$/, '$1')
   return name.split('.').every((part) => kebabPart.test(part))
 }
 

@@ -13,6 +13,7 @@ import {
   checkRootManifest,
   type Manifest,
 } from './versions.ts'
+import { checkEffects, checkJsxText, checkMessages } from './web.ts'
 
 const root = process.cwd()
 const files = listRepoFiles(root)
@@ -34,6 +35,12 @@ const errors = [
   ...checkMigrationsCurrent(root),
   ...files.flatMap((file) => checkDecisionRecord(file, readRepoFile(root, file))),
   ...checkCommit(readHeadCommit(root)),
+  ...files.flatMap((file) => checkJsxText(file, readRepoFile(root, file))),
+  ...files.flatMap((file) => checkEffects(file, readRepoFile(root, file))),
+  ...checkMessages(
+    readRepoFile(root, 'apps/web/messages/uk.json'),
+    readRepoFile(root, 'apps/web/messages/pl.json'),
+  ),
   ...checkRootManifest(readManifest('package.json')),
   ...checkLockfiles(files),
   ...checkLockedPackages(readRepoFile(root, 'pnpm-lock.yaml')),
