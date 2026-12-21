@@ -1,17 +1,23 @@
 import type { Correction } from '@shifts/contracts'
-import { assignments, currentRequestId, noShows, punches, shifts, weeks } from '@shifts/db'
-import { lockScheduleRows } from '@shifts/db'
+import {
+  assignments,
+  currentRequestId,
+  noShows,
+  punches,
+  shifts,
+  weeks,
+  lockScheduleRows,
+} from '@shifts/db'
 import { addDays, localDate, toInstant, weekStart } from '@shifts/domain'
 import { and, eq, isNull } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { ProblemError } from '../http/problem.js'
 import type { Change } from '../manager/shifts.js'
 import { carryCorrections } from '../payroll/close.js'
+import { dayMs } from '../shared/durations.js'
 import { loadShifts } from '../shared/load.js'
 import { minuteOf } from '../shared/views.js'
 import { punchesInForce } from './punches.js'
-
-const dayMs = 24 * 60 * 60 * 1000
 
 const invalid = (path: string, message: string) =>
   new ProblemError('validation', { fields: [{ path, message }] })

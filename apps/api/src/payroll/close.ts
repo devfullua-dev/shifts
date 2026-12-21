@@ -5,13 +5,12 @@ import {
   payslips,
   type Executor,
   type Transaction,
+  lockScheduleRows,
 } from '@shifts/db'
-import { lockScheduleRows } from '@shifts/db'
 import { addDays, correctionAmount, dayStart, monthDates, type PointPay } from '@shifts/domain'
 import { and, eq } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
 import { ProblemError } from '../http/problem.js'
-import {  } from '../shared/load.js'
 import { payOf, payslipsOf, periodOf, pointById, workedBy, workersOf } from './calculate.js'
 
 export const nextMonth = (month: string): string =>

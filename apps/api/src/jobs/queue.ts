@@ -25,7 +25,8 @@ export function startJobs(redisUrl: string, logger: Logger, refreshMs = schedule
   async function schedule(): Promise<void> {
     try {
       for (const { name, every } of jobSchedulers) {
-        await queue.upsertJobScheduler(name, { every }, { name, data: jobDataSchemas[name].parse({}), opts: jobOptions })
+        const template = { name, data: jobDataSchemas[name].parse({}), opts: jobOptions }
+        await queue.upsertJobScheduler(name, { every }, template)
       }
     } catch (error) {
       report(error)

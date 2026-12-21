@@ -1,5 +1,4 @@
-import { assignments, shifts, swaps, weeks, type Transaction } from '@shifts/db'
-import { lockScheduleRows } from '@shifts/db'
+import { assignments, shifts, swaps, weeks, type Transaction, lockScheduleRows } from '@shifts/db'
 import { localDate, shiftDeadlines, type Rulebook, type Shift } from '@shifts/domain'
 import { and, eq, isNull } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'

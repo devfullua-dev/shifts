@@ -6,12 +6,13 @@ import { CurrentUser } from '../auth/auth-guard.js'
 import type { SessionUser } from '../auth/session.js'
 import { Endpoint, IdempotencyKey, Input } from '../http/endpoint.js'
 import { depsToken, nowOf, type Deps } from '../shared/deps.js'
+import { dayMs } from '../shared/durations.js'
 import { once } from '../shared/once.js'
 import { viewShifts } from '../shared/views.js'
 import { claimShift } from './claim.js'
 import { openShiftsFor } from './open.js'
 
-const weekMs = 7 * 24 * 60 * 60 * 1000
+const weekMs = 7 * dayMs
 
 @Controller()
 export class ScheduleController {

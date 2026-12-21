@@ -36,7 +36,18 @@ export async function createApp(parts: AppParts): Promise<INestApplication> {
   const { logger } = parts
   class AppModule {}
   Module({
-    controllers: [HealthController, AuthController, ScheduleController, ManagerController, SwapsController, TimeOffController, NotificationsController, AttendanceController, PayrollController, ...(parts.controllers ?? [])],
+    controllers: [
+      HealthController,
+      AuthController,
+      ScheduleController,
+      ManagerController,
+      SwapsController,
+      TimeOffController,
+      NotificationsController,
+      AttendanceController,
+      PayrollController,
+      ...(parts.controllers ?? []),
+    ],
     providers: [{ provide: depsToken, useValue: parts }, ...(parts.providers ?? [])],
   })(AppModule)
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {

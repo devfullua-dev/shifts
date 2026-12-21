@@ -1,7 +1,15 @@
 import type { TimeOffView } from '@shifts/contracts'
-import { assignments, punches, shifts, timeOff, users, weeks, type Executor } from '@shifts/db'
-import { lockScheduleRows } from '@shifts/db'
-import type { Transaction } from '@shifts/db'
+import {
+  assignments,
+  punches,
+  shifts,
+  timeOff,
+  users,
+  weeks,
+  type Executor,
+  type Transaction,
+  lockScheduleRows,
+} from '@shifts/db'
 import { addDays, checkSchedule, dayStart } from '@shifts/domain'
 import { and, desc, eq, gt, inArray, ne, lte, gte, type SQL } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
@@ -114,11 +122,11 @@ async function release(change: Change, employeeId: string, from: string, to: str
   const freed = candidates.filter((shift) => published.some((row) => row.id === shift.id))
   await announceFree(tx, now, freed, rulebook, to)
   for (const pointId of new Set(freed.map((shift) => shift.pointId))) {
-    const [shift] = freed.filter((item) => item.pointId === pointId)
+    const shiftIds = freed.filter((shift) => shift.pointId === pointId).map((shift) => shift.id)
     await notifyManagers(tx, now, pointId, {
       kind: 'shifts_released',
-      payload: { shiftIds: freed.filter((item) => item.pointId === pointId).map((item) => item.id) },
-      dedupeKey: `shifts_released:${shift!.id}:${change.now}`,
+      payload: { shiftIds },
+      dedupeKey: `shifts_released:${shiftIds[0]}:${now}`,
     })
   }
 }
@@ -141,7 +149,10 @@ export async function decideTimeOff(change: Change, id: string, approve: boolean
   }
   if (request!.status !== 'pending') throw new ProblemError('time_off_state')
   const status = approve ? 'approved' : 'rejected'
-  await tx.update(timeOff).set({ status, decidedBy: user.id, decidedAt: now }).where(eq(timeOff.id, id))
+  await tx
+    .update(timeOff)
+    .set({ status, decidedBy: user.id, decidedAt: now })
+    .where(eq(timeOff.id, id))
   if (approve) await release(change, seen.employeeId, seen.fromDate, seen.toDate)
   const kind = approve ? 'time_off_approved' : 'time_off_declined'
   await notify(tx, now, [

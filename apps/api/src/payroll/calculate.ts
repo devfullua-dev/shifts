@@ -26,9 +26,8 @@ import {
 } from '@shifts/domain'
 import { and, asc, eq, gte, inArray, lt } from 'drizzle-orm'
 import { punchesInForce } from '../attendance/punches.js'
+import { dayMs } from '../shared/durations.js'
 import { loadRulebook, loadShifts } from '../shared/load.js'
-
-const dayMs = 24 * 60 * 60 * 1000
 
 /** Instants that surely hold the month in any zone of the network, from its first Monday. */
 const spanOf = (month: string) => {

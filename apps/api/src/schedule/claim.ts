@@ -1,6 +1,5 @@
 import type { ShiftView } from '@shifts/contracts'
-import { assignments, shifts, weeks, type Transaction } from '@shifts/db'
-import { lockScheduleRows } from '@shifts/db'
+import { assignments, shifts, weeks, type Transaction, lockScheduleRows } from '@shifts/db'
 import { localDate } from '@shifts/domain'
 import { eq } from 'drizzle-orm'
 import { ProblemError } from '../http/problem.js'

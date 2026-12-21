@@ -11,8 +11,8 @@ import {
   weeks,
   type Executor,
   type Transaction,
+  lockScheduleRows,
 } from '@shifts/db'
-import { lockScheduleRows } from '@shifts/db'
 import { shiftDeadlines } from '@shifts/domain'
 import { and, asc, eq, inArray, isNull } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
@@ -57,7 +57,12 @@ export async function employeeByPin(db: Executor, pointId: string, pin: string) 
 /** Records an arrival or a departure at the server's time on the shift that awaits it. */
 export async function addKioskPunch(
   tx: Transaction,
-  { pointId, employeeId, kind, now }: { pointId: string; employeeId: string; kind: PunchKind; now: number },
+  {
+    pointId,
+    employeeId,
+    kind,
+    now,
+  }: { pointId: string; employeeId: string; kind: PunchKind; now: number },
 ): Promise<void> {
   await lockScheduleRows(tx, { employeeIds: [employeeId] })
   const mine = await tx

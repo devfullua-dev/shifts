@@ -7,8 +7,8 @@ import {
   shifts,
   weeks,
   type Transaction,
+  lockScheduleRows,
 } from '@shifts/db'
-import { lockScheduleRows } from '@shifts/db'
 import { localDate, localInterval, weekStart as mondayOf, type Shift } from '@shifts/domain'
 import { and, eq, isNull } from 'drizzle-orm'
 import { randomUUID } from 'node:crypto'
