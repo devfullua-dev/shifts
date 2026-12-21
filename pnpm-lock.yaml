@@ -291,6 +291,9 @@ importers:
       bullmq:
         specifier: 6.9.0
         version: 6.9.0(ioredis@6.1.1)(pg@8.23.1)
+      drizzle-orm:
+        specifier: 0.45.4
+        version: 0.45.4(@types/pg@8.23.1)(pg@8.23.1)
       ioredis:
         specifier: 6.1.1
         version: 6.1.1
