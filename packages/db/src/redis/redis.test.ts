@@ -24,7 +24,7 @@ describe('cache', () => {
     await cache.invalidate(key)
     expect(await cache.read(key, schema)).toBeUndefined()
     await expect(cache.write(key, { n: 1 }, 0)).rejects.toThrow(RangeError)
-    expect([cachePrefix, queuePrefix]).toEqual(['shifts:cache:', 'shifts:bull'])
+    expect([cachePrefix, queuePrefix]).toEqual(['shifts:cache:v2:', 'shifts:bull'])
   })
 
   it('loads once for simultaneous misses and reloads a value of the wrong shape', async () => {

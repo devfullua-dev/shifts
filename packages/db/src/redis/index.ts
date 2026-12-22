@@ -6,7 +6,13 @@ import { jobQueuePrefix } from '@shifts/contracts'
 import { Redis, type RedisOptions } from 'ioredis'
 import type { z } from 'zod'
 
-export const cachePrefix = 'shifts:cache:'
+/**
+ * Bumped whenever a cached value changes shape or a data migration changes what is cached: entries of
+ * an older release then sit under another prefix, are never read and expire by their own TTL. The
+ * value of a key is only checked against its schema, which cannot see rows that are missing.
+ */
+export const cacheVersion = 'v2'
+export const cachePrefix = `shifts:cache:${cacheVersion}:`
 /** BullMQ appends `:<queue>:...`, so queue keys stay under `shifts:bull:`. */
 export const queuePrefix = jobQueuePrefix
 
