@@ -15,12 +15,20 @@ import {
   type Shift,
   type Violation,
 } from '@shifts/domain'
-import { ruleSchema, type LocalDate } from '@shifts/contracts'
+import { ruleKindSchema, ruleSchema, type LocalDate } from '@shifts/contracts'
 import { and, eq, isNull, type SQL } from 'drizzle-orm'
 
 export const rulesKey = 'rules'
 /** A rule changes by a data migration, so a minute of delay after a release is within what is allowed. */
 export const rulesTtlSeconds = 60
+/**
+ * Every row passes `ruleSchema`, so a set that stopped at an older release is valid row by row. The set
+ * is only usable with a row of each kind: the rulebook throws for a kind without one.
+ */
+const completeRules = ruleSchema.array().refine(
+  (rows) => ruleKindSchema.options.every((kind) => rows.some((row) => row.kind === kind)),
+  { error: 'The cached rules lack a kind' },
+)
 let rulesCache: Cache | undefined
 
 /** Where the rules are kept between requests; without one every request reads them from the database. */
@@ -37,7 +45,7 @@ export const loadRulebook = async (db: Executor): Promise<Rulebook> => {
       value,
     }))
   const rows = rulesCache
-    ? await rulesCache.remember(rulesKey, ruleSchema.array(), rulesTtlSeconds, read)
+    ? await rulesCache.remember(rulesKey, completeRules, rulesTtlSeconds, read)
     : await read()
   return createRulebook(rows)
 }

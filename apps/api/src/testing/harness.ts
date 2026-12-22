@@ -9,6 +9,7 @@ import {
 import {
   createLogger,
   fixedClock,
+  type Cache,
   type Database,
 } from '@shifts/db'
 import { createTestDatabase } from '@shifts/db/testing'
@@ -40,7 +41,7 @@ export interface TestApi {
 }
 
 /** A real API over its own database of a real PostgreSQL with a clock the test sets. Any 5xx fails the test. */
-export async function startApi(startAt: string): Promise<TestApi> {
+export async function startApi(startAt: string, parts: { cache?: Cache } = {}): Promise<TestApi> {
   const database = await createTestDatabase()
   const db: Database = database.db
   let time = Date.parse(startAt)
@@ -52,7 +53,7 @@ export async function startApi(startAt: string): Promise<TestApi> {
   )
   const jobRequests: string[] = []
   const jobs = { notifyFreeShifts: (requestId: string) => void jobRequests.push(requestId) }
-  const app: INestApplication = await createApp({ db, clock, logger, jobs })
+  const app: INestApplication = await createApp({ db, clock, logger, jobs, ...(parts.cache && { cache: parts.cache }) })
   await app.listen(0, '127.0.0.1')
   const url = await app.getUrl()
 
